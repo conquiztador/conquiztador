@@ -275,7 +275,7 @@ describe("connection routing", () => {
         try {
             c.send({ type: "auth", token: "broken-token", protocol: PROTOCOL_VERSION });
             assert.equal(((await c.next()) as { code: string }).code, "internal");
-            assert.equal(await c.closed, CloseCode.authFailed);
+            assert.equal(await c.closed, CloseCode.unavailable);
         } finally {
             console.error = logged;
         }

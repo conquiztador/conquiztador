@@ -11,6 +11,8 @@ export const CloseCode = {
     protocolMismatch: 4003,
     /** The same user connected again elsewhere. */
     replaced: 4004,
+    /** Django couldn't be reached: the token may be fine, so try again. */
+    unavailable: 4005,
 } as const;
 
 /**
@@ -133,7 +135,7 @@ export class Connection implements Member {
             if (previous instanceof Connection) previous.replace();
         } catch (e) {
             console.error("auth: Django unavailable", e);
-            this.fail("internal", "Accounts service unavailable", CloseCode.authFailed);
+            this.fail("internal", "Accounts service unavailable", CloseCode.unavailable);
         } finally {
             this.authenticating = false;
         }
