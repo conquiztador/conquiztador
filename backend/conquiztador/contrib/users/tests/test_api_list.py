@@ -49,7 +49,7 @@ class UserListTestCase(APITestCase, TestMixin):
     def test_post(self):
         url = reverse("user-list")
 
-        data = {"email": "john.doe@example.com", "password": "password"}
+        data = {"email": "john.doe@example.com", "password": "plovdiv-4000"}
 
         response = self.client.post(url, data=data, format="json")
 
@@ -73,7 +73,7 @@ class UserListTestCase(APITestCase, TestMixin):
 
     def test_post_with_username(self):
         url = reverse("user-list")
-        data = {"email": "jane@example.com", "username": "Jane", "password": "pw"}
+        data = {"email": "jane@example.com", "username": "Jane", "password": "plovdiv-4000"}
 
         response = self.client.post(url, data=data, format="json")
 
@@ -82,7 +82,7 @@ class UserListTestCase(APITestCase, TestMixin):
         self.assertEqual(User.objects.get(email="jane@example.com").display_name, "Jane")
 
         # Usernames are unique.
-        data = {"email": "other@example.com", "username": "Jane", "password": "pw"}
+        data = {"email": "other@example.com", "username": "Jane", "password": "plovdiv-4000"}
         response = self.client.post(url, data=data, format="json")
         self.assertEqual(response.status_code, 400)
         self.assertIn("username", response.json())
@@ -90,7 +90,7 @@ class UserListTestCase(APITestCase, TestMixin):
     def test_post_blank_username_is_stored_as_null(self):
         url = reverse("user-list")
         for email in ("a@example.com", "b@example.com"):
-            data = {"email": email, "username": "", "password": "pw"}
+            data = {"email": email, "username": "", "password": "plovdiv-4000"}
             response = self.client.post(url, data=data, format="json")
             self.assertEqual(response.status_code, 201)
         self.assertEqual(User.objects.filter(username__isnull=True).count(), 2)

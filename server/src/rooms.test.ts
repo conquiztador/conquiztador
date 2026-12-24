@@ -2,7 +2,7 @@ import { ALL_POWER_UPS, Difficulty, NO_POWER_UPS, RoomSettings, RoomView, Server
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { Lobby, Member, Room, RoomError } from "./rooms.js";
+import { Lobby, Member, PASSWORD_ATTEMPTS, Room, RoomError } from "./rooms.js";
 
 class FakeMember implements Member {
     inbox: ServerMessage[] = [];
@@ -84,6 +84,22 @@ describe("lobby rooms", () => {
         await rejects(lobby.join(bob, room.id, "guess"), "wrong_password");
         await lobby.join(carol, room.id, "secret");
         assert.equal(lobby.roomOfUser("u-carol"), room);
+    });
+
+    it("blocks a player who keeps guessing the password, for a minute", async (t) => {
+        t.mock.timers.enable({ apis: ["Date"], now: 1000 });
+        const { lobby, alice, bob, carol } = setup();
+        const room = await lobby.create(alice, { name: "r", password: "secret", settings: SETTINGS });
+        // In parallel, so guesses count before their check finishes.
+        await Promise.all(
+            Array.from({ length: PASSWORD_ATTEMPTS }, () => rejects(lobby.join(bob, room.id, "guess"), "wrong_password"))
+        );
+        await rejects(lobby.join(bob, room.id, "secret"), "too_many_attempts");
+        await lobby.join(carol, room.id, "secret");
+
+        t.mock.timers.tick(60_000);
+        await lobby.join(bob, room.id, "secret");
+        assert.equal(lobby.roomOfUser("u-bob"), room);
     });
 
     it("only the author changes settings and seats", async () => {

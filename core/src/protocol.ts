@@ -237,6 +237,8 @@ export const ErrorCode = z.enum([
     "replaced",
     "room_not_found",
     "wrong_password",
+    /** Too many wrong room passwords; wait a while. */
+    "too_many_attempts",
     "room_full",
     "room_locked",
     "already_in_room",

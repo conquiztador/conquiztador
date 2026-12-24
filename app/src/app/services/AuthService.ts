@@ -11,6 +11,7 @@ const TokenResponse = z.object({ token: z.string() });
 export type RegisterProblem = "email" | "username" | "password";
 
 export class LoginFailedError extends Error {}
+export class TooManyLoginsError extends Error {}
 export class RegisterFailedError extends Error {
     constructor(readonly problems: RegisterProblem[]) {
         super("Registration failed");
@@ -47,6 +48,8 @@ export async function login(email: string, password: string): Promise<string> {
     } catch (e) {
         if (axios.isAxiosError(e) && e.response?.status === 400)
             throw new LoginFailedError();
+        if (axios.isAxiosError(e) && e.response?.status === 429)
+            throw new TooManyLoginsError();
         throw e;
     }
 }

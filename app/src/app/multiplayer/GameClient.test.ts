@@ -214,17 +214,20 @@ describe("accounts", () => {
         });
     });
 
-    it("explains a failed login", async () => {
+    it.each([
+        [400, en.account.loginFailed],
+        [429, en.account.tooManyLogins],
+    ])("explains a failed login (%i)", async (status, message) => {
         post.mockRejectedValueOnce({
             isAxiosError: true,
-            response: { status: 400, data: {} },
+            response: { status, data: {} },
         });
         gameClient.open();
 
         await gameClient.login("a@example.com", "bad");
 
         expect(state()).toMatchObject({ busy: false, screen: "login" });
-        expect(notice()).toBe(en.account.loginFailed);
+        expect(notice()).toBe(message);
         expect(FakeSocket.all).toHaveLength(0);
     });
 

@@ -9,10 +9,10 @@ from ..permissions import IsHimself, IsNotAuthenticated
 
 
 class UserManagerTestCase(TestCase):
-    def test_create_user_normalizes_email_and_hashes_password(self):
+    def test_create_user_lowercases_email_and_hashes_password(self):
         user = User.objects.create_user(email="Jane@EXAMPLE.com", password="secret")
 
-        self.assertEqual(user.email, "Jane@example.com")
+        self.assertEqual(user.email, "jane@example.com")
         self.assertTrue(user.check_password("secret"))
         self.assertNotEqual(user.password, "secret")
         self.assertFalse(user.is_staff)

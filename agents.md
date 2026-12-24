@@ -103,7 +103,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 ### 2.6 Multiplayer Rooms
 
 1. **Room list:** Players can see the existing rooms and create new ones.
-2. **Access:** A room is either **open** (anyone can join) or **protected with a password** (joining requires the password).
+2. **Access:** A room is either **open** (anyone can join) or **protected with a password** (joining requires the password). After 5 wrong passwords for a room, a player must wait up to a minute before trying again.
 3. **Joining:** Players join a room by taking a free seat that is open for players.
 4. **Room author (host):** The player who created the room controls it:
    - **Settings:** match length, placement mode, number of seats (2–5), power-ups (§2.5) and **question language** (all players in a room get questions from the same language pool; each player still sees the UI in their own language).
@@ -115,7 +115,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 
 ### 2.7 Points & Rewards
 
-- **Accounts:** Multiplayer and single-player both require a logged-in account. Single-player is a private room with bots only, run by the game server like any other match, so its points can't be faked.
+- **Accounts:** Multiplayer and single-player both require a logged-in account. Single-player is a private room with bots only, run by the game server like any other match, so its points can't be faked. Email case never matters. Passwords must pass Django's validators (at least 8 characters, not common, not all digits, not like the email). After 10 wrong passwords in a minute, logins to that account are refused until the minute is over.
 - **Point values** (human players only; bots earn nothing):
 
   | Event | Points |

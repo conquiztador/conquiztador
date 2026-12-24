@@ -27,9 +27,11 @@ export const bg: Messages = {
         haveAccount: "Вече имаш профил? Влез",
         noAccount: "Нов си? Създай профил",
         loginFailed: "Грешен имейл или парола.",
+        tooManyLogins: "Твърде много опити. Изчакай минута и опитай пак.",
         emailProblem: "Имейлът е невалиден или вече е регистриран.",
         usernameProblem: "Името на играча е заето или невалидно.",
-        passwordProblem: "Избери друга парола.",
+        passwordProblem:
+            "Избери по-сигурна парола: поне 8 знака, не само цифри, да не е често срещана или като имейла ти.",
         serverUnreachable: "Сървърът не отговаря. Опитай пак по-късно.",
         loggedInAs: (name: string) => `Влязъл си като ${name}`,
         points: (n: string) => `${n} точки`,
@@ -86,6 +88,8 @@ export const bg: Messages = {
         errors: {
             room_not_found: "Тази стая вече не съществува.",
             wrong_password: "Грешна парола.",
+            too_many_attempts:
+                "Твърде много грешни пароли. Изчакай минута и опитай пак.",
             room_full: "Стаята е пълна.",
             room_locked: "Стаята е заключена.",
             already_in_room: "Първо напусни сегашната си стая.",

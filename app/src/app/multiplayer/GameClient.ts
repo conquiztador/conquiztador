@@ -22,6 +22,7 @@ import {
     register,
     RegisterFailedError,
     savedToken,
+    TooManyLoginsError,
 } from "app/services/AuthService";
 import { createStore } from "app/ui/store";
 
@@ -163,6 +164,8 @@ class GameClient {
             (e) =>
                 e instanceof LoginFailedError
                     ? (m) => m.account.loginFailed
+                    : e instanceof TooManyLoginsError
+                    ? (m) => m.account.tooManyLogins
                     : null
         );
     }

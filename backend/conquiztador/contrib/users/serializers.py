@@ -1,8 +1,19 @@
 from django.contrib.auth import authenticate, get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import gettext_lazy as _
-from rest_framework import serializers
+from rest_framework import exceptions, serializers
+
+from .backends import too_many_logins
 
 UserModel = get_user_model()
+
+
+def check_password_rules(password, user, field):
+    try:
+        validate_password(password, user)
+    except DjangoValidationError as error:
+        raise serializers.ValidationError({field: error.messages})
 
 
 class UserSerializer(serializers.HyperlinkedModelSerializer):
@@ -17,6 +28,11 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
     def validate_username(self, value):
         # Optional: blank means "show the email's local part" (display_name).
         return value or None
+
+    def validate(self, attrs):
+        user = UserModel(email=attrs["email"], username=attrs.get("username"))
+        check_password_rules(attrs["password"], user, "password")
+        return attrs
 
     def create(self, validated_data):
         password = validated_data.pop("password", None)
@@ -54,6 +70,16 @@ class UserUpdateSerializer(serializers.HyperlinkedModelSerializer):
         )
         extra_kwargs = {"email": {"read_only": True}}
 
+    def validate(self, attrs):
+        # PATCH makes every field optional, but neither may be left out.
+        missing = {"current_password", "new_password"} - attrs.keys()
+        if missing:
+            raise serializers.ValidationError(
+                {field: _("This field is required.") for field in missing}
+            )
+        check_password_rules(attrs["new_password"], self.instance, "new_password")
+        return attrs
+
     def update(self, instance, validated_data):
         new_password = validated_data.get("new_password")
         instance.set_password(new_password)
@@ -90,6 +116,8 @@ class AuthTokenSerializer(serializers.Serializer):
             # users. (Assuming the default ModelBackend authentication
             # backend.)
             if not user:
+                if too_many_logins(email):
+                    raise exceptions.Throttled()
                 msg = _("Unable to log in with provided credentials.")
                 raise serializers.ValidationError(msg, code="authorization")
         else:

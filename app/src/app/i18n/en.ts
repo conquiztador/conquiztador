@@ -38,9 +38,11 @@ export const en = {
         haveAccount: "Already have an account? Log in",
         noAccount: "New here? Create an account",
         loginFailed: "Wrong email or password.",
+        tooManyLogins: "Too many attempts. Wait a minute and try again.",
         emailProblem: "That email is invalid or already registered.",
         usernameProblem: "That player name is taken or invalid.",
-        passwordProblem: "Choose a different password.",
+        passwordProblem:
+            "Choose a stronger password: at least 8 characters, not only digits, not a common one or like your email.",
         serverUnreachable: "Can't reach the server. Try again later.",
         loggedInAs: (name: string) => `Logged in as ${name}`,
         points: (n: string) => `${n} points`,
@@ -95,6 +97,8 @@ export const en = {
         errors: {
             room_not_found: "That room no longer exists.",
             wrong_password: "Wrong password.",
+            too_many_attempts:
+                "Too many wrong passwords. Wait a minute and try again.",
             room_full: "That room is full.",
             room_locked: "That room is locked.",
             already_in_room: "Leave your current room first.",

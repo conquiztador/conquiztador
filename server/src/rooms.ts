@@ -62,6 +62,8 @@ export interface Room {
     countdownEndsAt: number | null;
     countdownTimer: NodeJS.Timeout | null;
     match: Match | null;
+    /** Password attempts by user uuid. */
+    attempts: Map<string, { count: number; resetsAt: number }>;
     /** Players offline mid-match, with the timer that hands their seat to a bot. */
     offline: Map<string, NodeJS.Timeout>;
 }
@@ -96,6 +98,10 @@ function checkSettings(settings: RoomSettingsInput): RoomSettings {
 
 /** agents.md §2.8 */
 export const RECONNECT_MS = 60_000;
+
+/** agents.md §2.6 */
+export const PASSWORD_ATTEMPTS = 5;
+const ATTEMPTS_WINDOW_MS = 60_000;
 
 const KEY_LENGTH = 32;
 
@@ -224,6 +230,7 @@ export class Lobby {
             countdownEndsAt: null,
             countdownTimer: null,
             match: null,
+            attempts: new Map(),
             offline: new Map(),
         };
         room.seats[0] = { kind: "open", player: playerOf(member) };
@@ -259,9 +266,11 @@ export class Lobby {
         const room = this.findRoom(roomId);
         if (room.password) {
             if (!password) throw new RoomError("wrong_password", "This room needs a password");
+            countAttempt(room, member.user.uuid);
             const hash = await hashPassword(password, room.password.salt);
             if (!timingSafeEqual(hash, room.password.hash))
                 throw new RoomError("wrong_password", "Wrong password");
+            room.attempts.delete(member.user.uuid);
             // The room may have changed while hashing.
             this.assertNotInRoom(member);
             if (this.rooms.get(roomId) !== room) throw new RoomError("room_not_found", "Room is gone");
@@ -589,6 +598,15 @@ export class Lobby {
             for (const uuid of this.watchers) this.members.get(uuid)?.send(message);
         });
     }
+}
+
+/** Counts before the password is checked, so parallel guesses count too. */
+function countAttempt(room: Room, uuid: string): void {
+    const now = Date.now();
+    const tries = room.attempts.get(uuid);
+    if (!tries || tries.resetsAt <= now) room.attempts.set(uuid, { count: 1, resetsAt: now + ATTEMPTS_WINDOW_MS });
+    else if (++tries.count > PASSWORD_ATTEMPTS)
+        throw new RoomError("too_many_attempts", "Too many wrong passwords");
 }
 
 function isFilled(seat: Seat): boolean {

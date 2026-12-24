@@ -113,6 +113,31 @@ class UserDetailTestCase(APITestCase, TestMixin):
             {"current_password": "Invalid current password"},
         )
 
+    def test_password_change_needs_both_passwords(self):
+        url = reverse("user-detail", args=[self.user.pk])
+
+        for sent, missing in [
+            ({"new_password": "plovdiv-4000"}, "current_password"),
+            ({"current_password": "password"}, "new_password"),
+        ]:
+            with self.subTest(missing=missing):
+                response = self.client.patch(url, data=sent, format="json")
+
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(set(response.json()), {missing})
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("password"))
+
+    def test_rejects_a_weak_new_password(self):
+        response = self.client.patch(
+            reverse("user-detail", args=[self.user.pk]),
+            data={"current_password": "password", "new_password": "123"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(set(response.json()), {"new_password"})
+
     def test_cannot_patch_other_fields(self):
         url = reverse("user-detail", args=[self.user.pk])
 

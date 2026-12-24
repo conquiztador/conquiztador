@@ -5,6 +5,7 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from .fields import LowercaseEmailField
 from .managers import UserManager
 
 
@@ -13,7 +14,7 @@ class User(AbstractUser):
 
     username_validator = UnicodeUsernameValidator()
 
-    email = models.EmailField(verbose_name="Email", max_length=255, unique=True)
+    email = LowercaseEmailField(verbose_name="Email", max_length=255, unique=True)
     username = models.CharField(
         _("Username"),
         max_length=150,
