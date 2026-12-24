@@ -8,6 +8,7 @@ from django.test import override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
+from conquiztador.contrib.questions.management.commands.seed_questions import SEED_FILE
 from conquiztador.contrib.questions.models import Question
 from conquiztador.mixins import TestMixin
 
@@ -131,3 +132,19 @@ class SeedQuestionsTestCase(APITestCase):
             Question.objects.filter(language="en").count(),
             Question.objects.filter(language="bg").count(),
         )
+
+    def test_seed_file_is_playable(self):
+        questions = json.loads(SEED_FILE.read_text(encoding="utf-8"))["questions"]
+        for key in ("id", "text"):
+            values = [q[key] for q in questions]
+            self.assertEqual(len(values), len(set(values)), f"duplicate {key}")
+
+        for q in questions:
+            with self.subTest(question=q["id"]):
+                # SQLite doesn't enforce the columns' length.
+                self.assertLessEqual(len(q["text"]), 254)
+                if q["kind"] == "numeric":
+                    # The game's number pad only types up to 9 digits.
+                    self.assertRegex(str(q["numeric_answer"]), r"^\d{1,9}$")
+                else:
+                    self.assertEqual(len(set(q["answers"])), 4)

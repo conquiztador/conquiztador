@@ -995,6 +995,2206 @@
       "category": "Наука",
       "text": "Колко дни има във високосна година?",
       "numeric_answer": 366
+    },
+    {
+      "id": "mcq-026-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the second-largest city in Bulgaria by population?",
+      "answers": [
+        "Plovdiv",
+        "Varna",
+        "Burgas",
+        "Ruse"
+      ]
+    },
+    {
+      "id": "mcq-026-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой е вторият по население град в България?",
+      "answers": [
+        "Пловдив",
+        "Варна",
+        "Бургас",
+        "Русе"
+      ]
+    },
+    {
+      "id": "mcq-027-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which of these Bulgarian cities lies on the Danube?",
+      "answers": [
+        "Ruse",
+        "Pleven",
+        "Shumen",
+        "Dobrich"
+      ]
+    },
+    {
+      "id": "mcq-027-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой от тези български градове е на река Дунав?",
+      "answers": [
+        "Русе",
+        "Плевен",
+        "Шумен",
+        "Добрич"
+      ]
+    },
+    {
+      "id": "mcq-028-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which mountain range is Vihren peak?",
+      "answers": [
+        "Pirin",
+        "Rila",
+        "Rhodopes",
+        "Vitosha"
+      ]
+    },
+    {
+      "id": "mcq-028-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "В коя планина се намира връх Вихрен?",
+      "answers": [
+        "Пирин",
+        "Рила",
+        "Родопи",
+        "Витоша"
+      ]
+    },
+    {
+      "id": "mcq-029-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which mountains is the cave known as the Devil's Throat?",
+      "answers": [
+        "Rhodopes",
+        "Pirin",
+        "Rila",
+        "Strandzha"
+      ]
+    },
+    {
+      "id": "mcq-029-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "В коя планина се намира пещерата Дяволското гърло?",
+      "answers": [
+        "Родопи",
+        "Пирин",
+        "Рила",
+        "Странджа"
+      ]
+    },
+    {
+      "id": "mcq-030-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Into which sea does the river Maritsa flow?",
+      "answers": [
+        "Aegean Sea",
+        "Black Sea",
+        "Sea of Marmara",
+        "Adriatic Sea"
+      ]
+    },
+    {
+      "id": "mcq-030-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "В кое море се влива река Марица?",
+      "answers": [
+        "Егейско море",
+        "Черно море",
+        "Мраморно море",
+        "Адриатическо море"
+      ]
+    },
+    {
+      "id": "mcq-031-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Australia?",
+      "answers": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ]
+    },
+    {
+      "id": "mcq-031-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Австралия?",
+      "answers": [
+        "Канбера",
+        "Сидни",
+        "Мелбърн",
+        "Пърт"
+      ]
+    },
+    {
+      "id": "mcq-032-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Canada?",
+      "answers": [
+        "Ottawa",
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ]
+    },
+    {
+      "id": "mcq-032-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Канада?",
+      "answers": [
+        "Отава",
+        "Торонто",
+        "Монреал",
+        "Ванкувър"
+      ]
+    },
+    {
+      "id": "mcq-033-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Turkey?",
+      "answers": [
+        "Ankara",
+        "Istanbul",
+        "Izmir",
+        "Antalya"
+      ]
+    },
+    {
+      "id": "mcq-033-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Турция?",
+      "answers": [
+        "Анкара",
+        "Истанбул",
+        "Измир",
+        "Анталия"
+      ]
+    },
+    {
+      "id": "mcq-034-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the largest country in the world by area?",
+      "answers": [
+        "Russia",
+        "Canada",
+        "China",
+        "United States"
+      ]
+    },
+    {
+      "id": "mcq-034-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е най-голямата по площ държава в света?",
+      "answers": [
+        "Русия",
+        "Канада",
+        "Китай",
+        "САЩ"
+      ]
+    },
+    {
+      "id": "mcq-035-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the smallest country in the world by area?",
+      "answers": [
+        "Vatican City",
+        "Monaco",
+        "San Marino",
+        "Malta"
+      ]
+    },
+    {
+      "id": "mcq-035-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е най-малката по площ държава в света?",
+      "answers": [
+        "Ватикан",
+        "Монако",
+        "Сан Марино",
+        "Малта"
+      ]
+    },
+    {
+      "id": "mcq-036-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the largest hot desert in the world?",
+      "answers": [
+        "Sahara",
+        "Arabian Desert",
+        "Kalahari",
+        "Great Victoria Desert"
+      ]
+    },
+    {
+      "id": "mcq-036-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е най-голямата гореща пустиня в света?",
+      "answers": [
+        "Сахара",
+        "Арабската пустиня",
+        "Калахари",
+        "Голямата пустиня Виктория"
+      ]
+    },
+    {
+      "id": "mcq-037-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which country is the city of Timbuktu?",
+      "answers": [
+        "Mali",
+        "Niger",
+        "Chad",
+        "Senegal"
+      ]
+    },
+    {
+      "id": "mcq-037-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "В коя държава се намира град Тимбукту?",
+      "answers": [
+        "Мали",
+        "Нигер",
+        "Чад",
+        "Сенегал"
+      ]
+    },
+    {
+      "id": "mcq-038-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which strait separates Spain from Morocco?",
+      "answers": [
+        "Strait of Gibraltar",
+        "Bosporus",
+        "Dardanelles",
+        "Strait of Hormuz"
+      ]
+    },
+    {
+      "id": "mcq-038-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой проток разделя Испания и Мароко?",
+      "answers": [
+        "Гибралтарският",
+        "Босфорът",
+        "Дарданелите",
+        "Ормузкият"
+      ]
+    },
+    {
+      "id": "mcq-039-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which country is Machu Picchu?",
+      "answers": [
+        "Peru",
+        "Bolivia",
+        "Chile",
+        "Mexico"
+      ]
+    },
+    {
+      "id": "mcq-039-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "В коя държава се намира Мачу Пикчу?",
+      "answers": [
+        "Перу",
+        "Боливия",
+        "Чили",
+        "Мексико"
+      ]
+    },
+    {
+      "id": "mcq-040-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the largest island in the world?",
+      "answers": [
+        "Greenland",
+        "New Guinea",
+        "Borneo",
+        "Madagascar"
+      ]
+    },
+    {
+      "id": "mcq-040-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой е най-големият остров в света?",
+      "answers": [
+        "Гренландия",
+        "Нова Гвинея",
+        "Борнео",
+        "Мадагаскар"
+      ]
+    },
+    {
+      "id": "mcq-041-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which ruler is traditionally regarded as the founder of the First Bulgarian state on the Danube?",
+      "answers": [
+        "Asparuh",
+        "Krum",
+        "Tervel",
+        "Omurtag"
+      ]
+    },
+    {
+      "id": "mcq-041-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой владетел традиционно се смята за основател на Първата българска държава на Дунав?",
+      "answers": [
+        "Аспарух",
+        "Крум",
+        "Тервел",
+        "Омуртаг"
+      ]
+    },
+    {
+      "id": "mcq-042-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Under which ruler did Bulgaria adopt Christianity?",
+      "answers": [
+        "Boris I",
+        "Krum",
+        "Simeon I",
+        "Samuil"
+      ]
+    },
+    {
+      "id": "mcq-042-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "При кой владетел България приема християнството?",
+      "answers": [
+        "Борис I",
+        "Крум",
+        "Симеон I",
+        "Самуил"
+      ]
+    },
+    {
+      "id": "mcq-043-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Whose reign is known as the Golden Age of medieval Bulgarian culture?",
+      "answers": [
+        "Simeon I",
+        "Peter I",
+        "Samuil",
+        "Krum"
+      ]
+    },
+    {
+      "id": "mcq-043-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Чие управление е известно като Златния век на българската култура?",
+      "answers": [
+        "Симеон I",
+        "Петър I",
+        "Самуил",
+        "Крум"
+      ]
+    },
+    {
+      "id": "mcq-044-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which was the first capital of the First Bulgarian state on the Danube?",
+      "answers": [
+        "Pliska",
+        "Preslav",
+        "Veliko Tarnovo",
+        "Ohrid"
+      ]
+    },
+    {
+      "id": "mcq-044-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Коя е първата столица на Първата българска държава на Дунав?",
+      "answers": [
+        "Плиска",
+        "Преслав",
+        "Велико Търново",
+        "Охрид"
+      ]
+    },
+    {
+      "id": "mcq-045-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Bulgarian uprising against Ottoman rule broke out in 1876?",
+      "answers": [
+        "April Uprising",
+        "Ilinden Uprising",
+        "Kresna Uprising",
+        "Chiprovtsi Uprising"
+      ]
+    },
+    {
+      "id": "mcq-045-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кое българско въстание срещу османската власт избухва през 1876 г.?",
+      "answers": [
+        "Априлското",
+        "Илинденското",
+        "Кресненското",
+        "Чипровското"
+      ]
+    },
+    {
+      "id": "mcq-046-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who completed the 'Slavonic-Bulgarian History' in 1762?",
+      "answers": [
+        "Paisius of Hilendar",
+        "Sophronius of Vratsa",
+        "Neofit Rilski",
+        "Petar Beron"
+      ]
+    },
+    {
+      "id": "mcq-046-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой завършва „История славянобългарска“ през 1762 г.?",
+      "answers": [
+        "Паисий Хилендарски",
+        "Софроний Врачански",
+        "Неофит Рилски",
+        "Петър Берон"
+      ]
+    },
+    {
+      "id": "mcq-047-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first prince of Bulgaria after the Liberation?",
+      "answers": [
+        "Alexander of Battenberg",
+        "Ferdinand I",
+        "Boris III",
+        "Stefan Stambolov"
+      ]
+    },
+    {
+      "id": "mcq-047-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият княз на България след Освобождението?",
+      "answers": [
+        "Александър Батенберг",
+        "Фердинанд I",
+        "Борис III",
+        "Стефан Стамболов"
+      ]
+    },
+    {
+      "id": "mcq-048-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first Bulgarian in space?",
+      "answers": [
+        "Georgi Ivanov",
+        "Aleksandar Aleksandrov",
+        "Krasimir Stoyanov",
+        "Assen Jordanoff"
+      ]
+    },
+    {
+      "id": "mcq-048-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият българин в космоса?",
+      "answers": [
+        "Георги Иванов",
+        "Александър Александров",
+        "Красимир Стоянов",
+        "Асен Йорданов"
+      ]
+    },
+    {
+      "id": "mcq-049-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which ancient people built the Kazanlak Tomb?",
+      "answers": [
+        "Thracians",
+        "Romans",
+        "Slavs",
+        "Persians"
+      ]
+    },
+    {
+      "id": "mcq-049-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой древен народ е построил Казанлъшката гробница?",
+      "answers": [
+        "Траките",
+        "Римляните",
+        "Славяните",
+        "Персите"
+      ]
+    },
+    {
+      "id": "mcq-050-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first president of the United States?",
+      "answers": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Abraham Lincoln",
+        "John Adams"
+      ]
+    },
+    {
+      "id": "mcq-050-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият президент на САЩ?",
+      "answers": [
+        "Джордж Вашингтон",
+        "Томас Джеферсън",
+        "Ейбрахам Линкълн",
+        "Джон Адамс"
+      ]
+    },
+    {
+      "id": "mcq-051-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first human in space?",
+      "answers": [
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "Gherman Titov",
+        "Alan Shepard"
+      ]
+    },
+    {
+      "id": "mcq-051-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият човек в космоса?",
+      "answers": [
+        "Юрий Гагарин",
+        "Нийл Армстронг",
+        "Герман Титов",
+        "Алън Шепърд"
+      ]
+    },
+    {
+      "id": "mcq-052-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "In which city was Archduke Franz Ferdinand assassinated in 1914?",
+      "answers": [
+        "Sarajevo",
+        "Vienna",
+        "Belgrade",
+        "Budapest"
+      ]
+    },
+    {
+      "id": "mcq-052-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "В кой град е убит ерцхерцог Франц Фердинанд през 1914 г.?",
+      "answers": [
+        "Сараево",
+        "Виена",
+        "Белград",
+        "Будапеща"
+      ]
+    },
+    {
+      "id": "mcq-053-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which 1919 treaty formally ended the war between Germany and the Allies?",
+      "answers": [
+        "Treaty of Versailles",
+        "Treaty of Neuilly",
+        "Treaty of Trianon",
+        "Treaty of Sèvres"
+      ]
+    },
+    {
+      "id": "mcq-053-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой договор от 1919 г. официално слага край на войната между Германия и Антантата?",
+      "answers": [
+        "Версайският",
+        "Ньойският",
+        "Трианонският",
+        "Севърският"
+      ]
+    },
+    {
+      "id": "mcq-054-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which ship carried the Pilgrims to North America in 1620?",
+      "answers": [
+        "Mayflower",
+        "Santa Maria",
+        "Beagle",
+        "Victoria"
+      ]
+    },
+    {
+      "id": "mcq-054-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "С кой кораб английските заселници, наричани „пилигрими“, стигат до Северна Америка през 1620 г.?",
+      "answers": [
+        "„Мейфлауър“",
+        "„Санта Мария“",
+        "„Бигъл“",
+        "„Виктория“"
+      ]
+    },
+    {
+      "id": "mcq-055-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "What did Johannes Gutenberg introduce to Europe in the 15th century?",
+      "answers": [
+        "Printing with movable type",
+        "Gunpowder",
+        "The compass",
+        "Paper"
+      ]
+    },
+    {
+      "id": "mcq-055-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Какво въвежда Йоханес Гутенберг в Европа през XV век?",
+      "answers": [
+        "Книгопечатане с подвижни букви",
+        "Барут",
+        "Компас",
+        "Хартия"
+      ]
+    },
+    {
+      "id": "mcq-056-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who created the character Bay Ganyo?",
+      "answers": [
+        "Aleko Konstantinov",
+        "Ivan Vazov",
+        "Elin Pelin",
+        "Chudomir"
+      ]
+    },
+    {
+      "id": "mcq-056-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е създал героя Бай Ганьо?",
+      "answers": [
+        "Алеко Константинов",
+        "Иван Вазов",
+        "Елин Пелин",
+        "Чудомир"
+      ]
+    },
+    {
+      "id": "mcq-057-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote the novel 'Tobacco'?",
+      "answers": [
+        "Dimitar Dimov",
+        "Dimitar Talev",
+        "Emilian Stanev",
+        "Yordan Radichkov"
+      ]
+    },
+    {
+      "id": "mcq-057-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на романа „Тютюн“?",
+      "answers": [
+        "Димитър Димов",
+        "Димитър Талев",
+        "Емилиян Станев",
+        "Йордан Радичков"
+      ]
+    },
+    {
+      "id": "mcq-058-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote the novel 'The Iron Candlestick'?",
+      "answers": [
+        "Dimitar Talev",
+        "Dimitar Dimov",
+        "Emilian Stanev",
+        "Ivan Vazov"
+      ]
+    },
+    {
+      "id": "mcq-058-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на романа „Железният светилник“?",
+      "answers": [
+        "Димитър Талев",
+        "Димитър Димов",
+        "Емилиян Станев",
+        "Иван Вазов"
+      ]
+    },
+    {
+      "id": "mcq-059-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "On which date do Bulgarians traditionally give each other martenitsi?",
+      "answers": [
+        "1 March",
+        "3 March",
+        "8 March",
+        "1 April"
+      ]
+    },
+    {
+      "id": "mcq-059-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "На коя дата по традиция си подаряваме мартеници?",
+      "answers": [
+        "1 март",
+        "3 март",
+        "8 март",
+        "1 април"
+      ]
+    },
+    {
+      "id": "mcq-060-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Whose recording of a Bulgarian folk song travels on the Voyager Golden Record?",
+      "answers": [
+        "Valya Balkanska",
+        "Yanka Rupkina",
+        "Nadka Karadzhova",
+        "Kremena Stancheva"
+      ]
+    },
+    {
+      "id": "mcq-060-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Чие изпълнение на българска народна песен пътува в космоса със златната плоча на „Вояджър“?",
+      "answers": [
+        "Валя Балканска",
+        "Янка Рупкина",
+        "Надка Караджова",
+        "Кремена Станчева"
+      ]
+    },
+    {
+      "id": "mcq-061-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "What kind of instrument is the Bulgarian gadulka?",
+      "answers": [
+        "A bowed string instrument",
+        "A bagpipe",
+        "A drum",
+        "A flute"
+      ]
+    },
+    {
+      "id": "mcq-061-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Какъв инструмент е гъдулката?",
+      "answers": [
+        "Струнен лъков",
+        "Духов",
+        "Ударен",
+        "Клавишен"
+      ]
+    },
+    {
+      "id": "mcq-062-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which dairy product is the base of the cold soup tarator?",
+      "answers": [
+        "Yogurt",
+        "Butter",
+        "White brined cheese",
+        "Cream"
+      ]
+    },
+    {
+      "id": "mcq-062-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой млечен продукт е основата на таратора?",
+      "answers": [
+        "Кисело мляко",
+        "Масло",
+        "Сирене",
+        "Сметана"
+      ]
+    },
+    {
+      "id": "mcq-063-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'Romeo and Juliet'?",
+      "answers": [
+        "William Shakespeare",
+        "Christopher Marlowe",
+        "Charles Dickens",
+        "Oscar Wilde"
+      ]
+    },
+    {
+      "id": "mcq-063-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал „Ромео и Жулиета“?",
+      "answers": [
+        "Уилям Шекспир",
+        "Кристофър Марлоу",
+        "Чарлз Дикенс",
+        "Оскар Уайлд"
+      ]
+    },
+    {
+      "id": "mcq-064-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Hamlet is the prince of which country?",
+      "answers": [
+        "Denmark",
+        "Norway",
+        "England",
+        "Scotland"
+      ]
+    },
+    {
+      "id": "mcq-064-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "На коя държава е принц Хамлет?",
+      "answers": [
+        "Дания",
+        "Норвегия",
+        "Англия",
+        "Шотландия"
+      ]
+    },
+    {
+      "id": "mcq-065-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'Don Quixote'?",
+      "answers": [
+        "Miguel de Cervantes",
+        "Lope de Vega",
+        "Dante Alighieri",
+        "Federico García Lorca"
+      ]
+    },
+    {
+      "id": "mcq-065-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал „Дон Кихот“?",
+      "answers": [
+        "Мигел де Сервантес",
+        "Лопе де Вега",
+        "Данте Алигиери",
+        "Федерико Гарсия Лорка"
+      ]
+    },
+    {
+      "id": "mcq-066-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'War and Peace'?",
+      "answers": [
+        "Leo Tolstoy",
+        "Fyodor Dostoevsky",
+        "Anton Chekhov",
+        "Ivan Turgenev"
+      ]
+    },
+    {
+      "id": "mcq-066-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал „Война и мир“?",
+      "answers": [
+        "Лев Толстой",
+        "Фьодор Достоевски",
+        "Антон Чехов",
+        "Иван Тургенев"
+      ]
+    },
+    {
+      "id": "mcq-067-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who painted 'The Starry Night'?",
+      "answers": [
+        "Vincent van Gogh",
+        "Claude Monet",
+        "Paul Cézanne",
+        "Paul Gauguin"
+      ]
+    },
+    {
+      "id": "mcq-067-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е нарисувал „Звездна нощ“ (1889 г.)?",
+      "answers": [
+        "Винсент ван Гог",
+        "Клод Моне",
+        "Пол Сезан",
+        "Пол Гоген"
+      ]
+    },
+    {
+      "id": "mcq-068-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who painted the ceiling of the Sistine Chapel?",
+      "answers": [
+        "Michelangelo",
+        "Raphael",
+        "Leonardo da Vinci",
+        "Caravaggio"
+      ]
+    },
+    {
+      "id": "mcq-068-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е изписал тавана на Сикстинската капела?",
+      "answers": [
+        "Микеланджело",
+        "Рафаело",
+        "Леонардо да Винчи",
+        "Караваджо"
+      ]
+    },
+    {
+      "id": "mcq-069-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who composed the violin concertos 'The Four Seasons'?",
+      "answers": [
+        "Antonio Vivaldi",
+        "Johann Sebastian Bach",
+        "George Frideric Handel",
+        "Giuseppe Verdi"
+      ]
+    },
+    {
+      "id": "mcq-069-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е композирал концертите за цигулка „Годишните времена“?",
+      "answers": [
+        "Антонио Вивалди",
+        "Йохан Себастиан Бах",
+        "Георг Фридрих Хендел",
+        "Джузепе Верди"
+      ]
+    },
+    {
+      "id": "mcq-070-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which museum is home to the Mona Lisa?",
+      "answers": [
+        "The Louvre",
+        "The Uffizi",
+        "The Prado",
+        "The Hermitage"
+      ]
+    },
+    {
+      "id": "mcq-070-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "В кой музей се намира „Мона Лиза“?",
+      "answers": [
+        "Лувъра",
+        "Уфици",
+        "Прадо",
+        "Ермитажа"
+      ]
+    },
+    {
+      "id": "mcq-071-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which planet is closest to the Sun?",
+      "answers": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ]
+    },
+    {
+      "id": "mcq-071-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя планета е най-близо до Слънцето?",
+      "answers": [
+        "Меркурий",
+        "Венера",
+        "Марс",
+        "Земята"
+      ]
+    },
+    {
+      "id": "mcq-072-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which planet has the highest average surface temperature?",
+      "answers": [
+        "Venus",
+        "Mercury",
+        "Mars",
+        "Jupiter"
+      ]
+    },
+    {
+      "id": "mcq-072-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя планета има най-висока средна температура на повърхността?",
+      "answers": [
+        "Венера",
+        "Меркурий",
+        "Марс",
+        "Юпитер"
+      ]
+    },
+    {
+      "id": "mcq-073-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which gas makes up most of the Earth's atmosphere?",
+      "answers": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon"
+      ]
+    },
+    {
+      "id": "mcq-073-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой газ съставлява най-голямата част от земната атмосфера?",
+      "answers": [
+        "Азот",
+        "Кислород",
+        "Въглероден диоксид",
+        "Аргон"
+      ]
+    },
+    {
+      "id": "mcq-074-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which gas do plants take in for photosynthesis?",
+      "answers": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen"
+      ]
+    },
+    {
+      "id": "mcq-074-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой газ поглъщат растенията при фотосинтезата?",
+      "answers": [
+        "Въглероден диоксид",
+        "Кислород",
+        "Азот",
+        "Водород"
+      ]
+    },
+    {
+      "id": "mcq-075-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which element has the chemical symbol Na?",
+      "answers": [
+        "Sodium",
+        "Nitrogen",
+        "Nickel",
+        "Neon"
+      ]
+    },
+    {
+      "id": "mcq-075-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой елемент има химичен символ Na?",
+      "answers": [
+        "Натрий",
+        "Азот",
+        "Никел",
+        "Неон"
+      ]
+    },
+    {
+      "id": "mcq-076-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the pH of pure water at 25 °C?",
+      "answers": [
+        "7",
+        "0",
+        "5",
+        "14"
+      ]
+    },
+    {
+      "id": "mcq-076-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Какво е pH на чистата вода при 25 °C?",
+      "answers": [
+        "7",
+        "0",
+        "5",
+        "14"
+      ]
+    },
+    {
+      "id": "mcq-077-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the unit of electrical resistance?",
+      "answers": [
+        "Ohm",
+        "Volt",
+        "Ampere",
+        "Watt"
+      ]
+    },
+    {
+      "id": "mcq-077-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя е мерната единица за електрическо съпротивление?",
+      "answers": [
+        "Ом",
+        "Волт",
+        "Ампер",
+        "Ват"
+      ]
+    },
+    {
+      "id": "mcq-078-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which force keeps the planets in orbit around the Sun?",
+      "answers": [
+        "Gravity",
+        "Magnetism",
+        "Friction",
+        "Centrifugal force"
+      ]
+    },
+    {
+      "id": "mcq-078-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя сила задържа планетите в орбита около Слънцето?",
+      "answers": [
+        "Гравитацията",
+        "Магнитната сила",
+        "Триенето",
+        "Центробежната сила"
+      ]
+    },
+    {
+      "id": "mcq-079-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which part of the cell produces most of its energy (ATP)?",
+      "answers": [
+        "Mitochondria",
+        "Nucleus",
+        "Ribosomes",
+        "Cell membrane"
+      ]
+    },
+    {
+      "id": "mcq-079-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя част на животинската клетка произвежда най-много от нейната енергия (АТФ)?",
+      "answers": [
+        "Митохондриите",
+        "Ядрото",
+        "Рибозомите",
+        "Клетъчната мембрана"
+      ]
+    },
+    {
+      "id": "mcq-080-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the largest organ of the human body?",
+      "answers": [
+        "Skin",
+        "Liver",
+        "Lungs",
+        "Brain"
+      ]
+    },
+    {
+      "id": "mcq-080-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой е най-големият орган на човешкото тяло?",
+      "answers": [
+        "Кожата",
+        "Черният дроб",
+        "Белите дробове",
+        "Мозъкът"
+      ]
+    },
+    {
+      "id": "mcq-081-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which is the largest animal on Earth?",
+      "answers": [
+        "Blue whale",
+        "African elephant",
+        "Whale shark",
+        "Giant squid"
+      ]
+    },
+    {
+      "id": "mcq-081-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кое е най-голямото животно на Земята?",
+      "answers": [
+        "Синият кит",
+        "Африканският слон",
+        "Китовата акула",
+        "Гигантският калмар"
+      ]
+    },
+    {
+      "id": "mcq-082-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Who wrote 'On the Origin of Species'?",
+      "answers": [
+        "Charles Darwin",
+        "Gregor Mendel",
+        "Jean-Baptiste Lamarck",
+        "Carl Linnaeus"
+      ]
+    },
+    {
+      "id": "mcq-082-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой е написал „Произход на видовете“?",
+      "answers": [
+        "Чарлз Дарвин",
+        "Грегор Мендел",
+        "Жан-Батист Ламарк",
+        "Карл Линей"
+      ]
+    },
+    {
+      "id": "mcq-083-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Who discovered penicillin in 1928?",
+      "answers": [
+        "Alexander Fleming",
+        "Louis Pasteur",
+        "Robert Koch",
+        "Marie Curie"
+      ]
+    },
+    {
+      "id": "mcq-083-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой открива пеницилина през 1928 г.?",
+      "answers": [
+        "Александър Флеминг",
+        "Луи Пастьор",
+        "Роберт Кох",
+        "Мария Кюри"
+      ]
+    },
+    {
+      "id": "mcq-084-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which computer pioneer had a Bulgarian father?",
+      "answers": [
+        "John Atanasoff",
+        "Alan Turing",
+        "Konrad Zuse",
+        "John von Neumann"
+      ]
+    },
+    {
+      "id": "mcq-084-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой пионер в компютрите има баща българин?",
+      "answers": [
+        "Джон Атанасов",
+        "Алън Тюринг",
+        "Конрад Цузе",
+        "Джон фон Нойман"
+      ]
+    },
+    {
+      "id": "mcq-085-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Who discovered the bacterium that turns milk into Bulgarian yogurt?",
+      "answers": [
+        "Stamen Grigorov",
+        "Ilya Mechnikov",
+        "Louis Pasteur",
+        "Asen Zlatarov"
+      ]
+    },
+    {
+      "id": "mcq-085-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой открива бактерията, която превръща прясното мляко в българско кисело мляко?",
+      "answers": [
+        "Стамен Григоров",
+        "Иля Мечников",
+        "Луи Пастьор",
+        "Асен Златаров"
+      ]
+    },
+    {
+      "id": "num-020-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Vihren, the highest peak in Pirin (in metres)?",
+      "numeric_answer": 2914
+    },
+    {
+      "id": "num-020-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок Вихрен, първенецът на Пирин (в метри)?",
+      "numeric_answer": 2914
+    },
+    {
+      "id": "num-021-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Botev Peak, the highest in the Balkan Mountains (in metres)?",
+      "numeric_answer": 2376
+    },
+    {
+      "id": "num-021-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок връх Ботев, първенецът на Стара планина (в метри)?",
+      "numeric_answer": 2376
+    },
+    {
+      "id": "num-022-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Cherni Vrah, the highest peak of Vitosha (in metres)?",
+      "numeric_answer": 2290
+    },
+    {
+      "id": "num-022-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок Черни връх, първенецът на Витоша (в метри)?",
+      "numeric_answer": 2290
+    },
+    {
+      "id": "num-023-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "What is the area of Bulgaria, to the nearest thousand km²?",
+      "numeric_answer": 111000
+    },
+    {
+      "id": "num-023-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Каква е площта на България, закръглена до хиляда кв. км?",
+      "numeric_answer": 111000
+    },
+    {
+      "id": "num-024-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Kilimanjaro, Africa's highest mountain (in metres)?",
+      "numeric_answer": 5895
+    },
+    {
+      "id": "num-024-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок Килиманджаро, най-високият връх в Африка (в метри)?",
+      "numeric_answer": 5895
+    },
+    {
+      "id": "num-025-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Angel Falls, the world's highest waterfall (in metres)?",
+      "numeric_answer": 979
+    },
+    {
+      "id": "num-025-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок Анхел, най-високият водопад в света (в метри)?",
+      "numeric_answer": 979
+    },
+    {
+      "id": "num-026-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How long is the Earth's equator (in km)?",
+      "numeric_answer": 40075
+    },
+    {
+      "id": "num-026-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е дълъг земният екватор (в км)?",
+      "numeric_answer": 40075
+    },
+    {
+      "id": "num-027-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "Roughly how long is the Suez Canal today, including its approach channels (in km)?",
+      "numeric_answer": 193
+    },
+    {
+      "id": "num-027-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко приблизително е дълъг днес Суецкият канал заедно с подходите към него (в км)?",
+      "numeric_answer": 193
+    },
+    {
+      "id": "num-028-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many states make up the United States?",
+      "numeric_answer": 50
+    },
+    {
+      "id": "num-028-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "От колко щата се състоят САЩ?",
+      "numeric_answer": 50
+    },
+    {
+      "id": "num-029-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many African countries are members of the United Nations?",
+      "numeric_answer": 54
+    },
+    {
+      "id": "num-029-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко африкански държави членуват в ООН?",
+      "numeric_answer": 54
+    },
+    {
+      "id": "num-030-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many countries share a land border with Germany?",
+      "numeric_answer": 9
+    },
+    {
+      "id": "num-030-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "С колко държави има сухопътна граница Германия?",
+      "numeric_answer": 9
+    },
+    {
+      "id": "num-031-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many stars are there on the flag of the European Union?",
+      "numeric_answer": 12
+    },
+    {
+      "id": "num-031-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко звезди има на знамето на Европейския съюз?",
+      "numeric_answer": 12
+    },
+    {
+      "id": "num-032-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year is Bulgaria's adoption of Christianity traditionally dated?",
+      "numeric_answer": 864
+    },
+    {
+      "id": "num-032-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "Коя година традиционно се посочва за покръстването на българите?",
+      "numeric_answer": 864
+    },
+    {
+      "id": "num-033-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the Battle of Kleidion, after which Samuil's soldiers were blinded?",
+      "numeric_answer": 1014
+    },
+    {
+      "id": "num-033-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е битката при Ключ, след която са ослепени Самуиловите войници?",
+      "numeric_answer": 1014
+    },
+    {
+      "id": "num-034-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the uprising of Asen and Peter begin?",
+      "numeric_answer": 1185
+    },
+    {
+      "id": "num-034-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година започва въстанието на Асен и Петър?",
+      "numeric_answer": 1185
+    },
+    {
+      "id": "num-035-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did Tarnovo fall to the Ottomans?",
+      "numeric_answer": 1393
+    },
+    {
+      "id": "num-035-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година Търново пада под османска власт?",
+      "numeric_answer": 1393
+    },
+    {
+      "id": "num-036-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the Principality of Bulgaria unite with Eastern Rumelia?",
+      "numeric_answer": 1885
+    },
+    {
+      "id": "num-036-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година Княжество България се съединява с Източна Румелия?",
+      "numeric_answer": 1885
+    },
+    {
+      "id": "num-037-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did Bulgaria join NATO?",
+      "numeric_answer": 2004
+    },
+    {
+      "id": "num-037-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година България става член на НАТО?",
+      "numeric_answer": 2004
+    },
+    {
+      "id": "num-038-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did Constantinople fall to the Ottomans?",
+      "numeric_answer": 1453
+    },
+    {
+      "id": "num-038-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година Константинопол е превзет от османците?",
+      "numeric_answer": 1453
+    },
+    {
+      "id": "num-039-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the French Revolution begin?",
+      "numeric_answer": 1789
+    },
+    {
+      "id": "num-039-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година започва Френската революция?",
+      "numeric_answer": 1789
+    },
+    {
+      "id": "num-040-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did World War I begin?",
+      "numeric_answer": 1914
+    },
+    {
+      "id": "num-040-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година започва Първата световна война?",
+      "numeric_answer": 1914
+    },
+    {
+      "id": "num-041-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did Yuri Gagarin fly into space?",
+      "numeric_answer": 1961
+    },
+    {
+      "id": "num-041-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година Юрий Гагарин лети в космоса?",
+      "numeric_answer": 1961
+    },
+    {
+      "id": "num-042-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "How many years did the Hundred Years' War last, from 1337 to its end?",
+      "numeric_answer": 116
+    },
+    {
+      "id": "num-042-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "Колко години продължава Стогодишната война, започнала през 1337 г.?",
+      "numeric_answer": 116
+    },
+    {
+      "id": "num-043-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many letters are there in the modern Bulgarian alphabet?",
+      "numeric_answer": 30
+    },
+    {
+      "id": "num-043-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко букви има съвременната българска азбука?",
+      "numeric_answer": 30
+    },
+    {
+      "id": "num-044-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "In which year was the poet Nikola Vaptsarov born?",
+      "numeric_answer": 1909
+    },
+    {
+      "id": "num-044-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "През коя година е роден поетът Никола Вапцаров?",
+      "numeric_answer": 1909
+    },
+    {
+      "id": "num-045-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many sonnets are in Shakespeare's 1609 collection?",
+      "numeric_answer": 154
+    },
+    {
+      "id": "num-045-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко сонета има в сборника на Шекспир от 1609 г.?",
+      "numeric_answer": 154
+    },
+    {
+      "id": "num-046-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "In which year were the first modern Olympic Games held in Athens?",
+      "numeric_answer": 1896
+    },
+    {
+      "id": "num-046-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "През коя година в Атина се провеждат първите съвременни олимпийски игри?",
+      "numeric_answer": 1896
+    },
+    {
+      "id": "num-047-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "In which year did the Lumière brothers hold their first paid public film screening in Paris?",
+      "numeric_answer": 1895
+    },
+    {
+      "id": "num-047-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "През коя година братята Люмиер правят първата си платена публична прожекция в Париж?",
+      "numeric_answer": 1895
+    },
+    {
+      "id": "num-048-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How long is a marathon (in metres)?",
+      "numeric_answer": 42195
+    },
+    {
+      "id": "num-048-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко е дълъг маратонът (в метри)?",
+      "numeric_answer": 42195
+    },
+    {
+      "id": "num-049-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many squares are there on a chessboard?",
+      "numeric_answer": 64
+    },
+    {
+      "id": "num-049-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко полета има на шахматната дъска?",
+      "numeric_answer": 64
+    },
+    {
+      "id": "num-050-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many dots are there in total on a standard six-sided die?",
+      "numeric_answer": 21
+    },
+    {
+      "id": "num-050-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко точки общо има върху стандартно зарче с шест страни?",
+      "numeric_answer": 21
+    },
+    {
+      "id": "num-051-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "What is the atomic number of gold?",
+      "numeric_answer": 79
+    },
+    {
+      "id": "num-051-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Какъв е атомният номер на златото?",
+      "numeric_answer": 79
+    },
+    {
+      "id": "num-052-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many teeth does an adult human normally have, including wisdom teeth?",
+      "numeric_answer": 32
+    },
+    {
+      "id": "num-052-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко зъба обикновено има възрастният човек, заедно с мъдреците?",
+      "numeric_answer": 32
+    },
+    {
+      "id": "num-053-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many chromosomes are there in a normal human body cell?",
+      "numeric_answer": 46
+    },
+    {
+      "id": "num-053-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко хромозоми има в нормална телесна клетка на човека?",
+      "numeric_answer": 46
+    },
+    {
+      "id": "num-054-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many minutes are there in a day?",
+      "numeric_answer": 1440
+    },
+    {
+      "id": "num-054-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко минути има в едно денонощие?",
+      "numeric_answer": 1440
+    },
+    {
+      "id": "num-055-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "What is the sum of the interior angles of a hexagon (in degrees)?",
+      "numeric_answer": 720
+    },
+    {
+      "id": "num-055-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко е сборът от вътрешните ъгли на шестоъгълник (в градуси)?",
+      "numeric_answer": 720
+    },
+    {
+      "id": "num-056-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "At what temperature does pure iron melt (in °C)?",
+      "numeric_answer": 1538
+    },
+    {
+      "id": "num-056-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "При каква температура се топи чистото желязо (в °C)?",
+      "numeric_answer": 1538
+    },
+    {
+      "id": "num-057-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "Roughly how many seconds does sunlight take to reach the Earth?",
+      "numeric_answer": 499
+    },
+    {
+      "id": "num-057-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "За колко приблизително секунди слънчевата светлина стига до Земята?",
+      "numeric_answer": 499
+    },
+    {
+      "id": "num-058-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "What is the mean radius of the Earth (in km)?",
+      "numeric_answer": 6371
+    },
+    {
+      "id": "num-058-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Какъв е средният радиус на Земята (в км)?",
+      "numeric_answer": 6371
+    },
+    {
+      "id": "num-059-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many bytes are there in a kibibyte (KiB)?",
+      "numeric_answer": 1024
+    },
+    {
+      "id": "num-059-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко байта има в един кибибайт (KiB)?",
+      "numeric_answer": 1024
     }
   ]
 }
