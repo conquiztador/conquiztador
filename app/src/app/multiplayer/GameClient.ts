@@ -138,9 +138,12 @@ class GameClient {
         else this.connect(token);
     }
 
-    /** Back to the main menu; closing the socket leaves any room too. */
+    /** Back to the main menu, leaving any room or match. */
     exit(): void {
         this.pendingSolo = null;
+        // Mid-match, just closing the socket would hold the seat for a reconnect.
+        const s = multiplayerStore.get();
+        if (s.room || s.screen === "solo") this.leaveRoom();
         this.disconnect();
         patch({ ...INITIAL, user: multiplayerStore.get().user });
         this.onExit();

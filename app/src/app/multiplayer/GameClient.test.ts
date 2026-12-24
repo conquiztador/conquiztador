@@ -289,6 +289,18 @@ describe("accounts", () => {
         expect(state()).toMatchObject({ screen: "login", user: null });
     });
 
+    it("keeps the login when the accounts service is unavailable", () => {
+        storage.set(TOKEN_KEY, "tok");
+        gameClient.open();
+        socket().open();
+
+        socket().drop(4005);
+
+        expect(storage.get(TOKEN_KEY)).toBe("tok");
+        expect(state().screen).toBe("rooms");
+        expect(state().lost(en)).toBe(en.rooms.disconnected);
+    });
+
     it("a rejected token sends the player back to the login", () => {
         openRooms();
 
@@ -618,6 +630,18 @@ describe("single player", () => {
         socket().receive({ type: "roomLeft", roomId: "r1", reason: "closed" });
 
         expect(state()).toMatchObject({ screen: "solo", room: null });
+    });
+
+    it("quitting mid-match gives up the seat before closing", () => {
+        storage.set(TOKEN_KEY, "tok");
+        gameClient.startSolo(settings);
+        socket().welcome();
+        socket().receive({ type: "room", room: room() });
+
+        gameClient.quitMatch();
+
+        expect(socket().types().slice(-1)).toEqual(["leaveRoom"]);
+        expect(socket().closedWith).toBe(1000);
     });
 
     it("quitting or playing again leaves the server's screens", () => {

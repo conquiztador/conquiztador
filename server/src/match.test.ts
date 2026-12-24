@@ -163,6 +163,21 @@ describe("matches", () => {
         assert.equal(lobby.rooms.size, 0);
     });
 
+    it("quitting single-player frees the player for a new match", async () => {
+        const { lobby, human } = setup();
+        const alice = human("alice");
+        const settings = { rounds: 3, placement: "draft" as const, language: "en" as const, bots: [Difficulty.Easy] };
+        const first = await lobby.startSolo(alice, settings);
+        await new Promise((r) => setTimeout(r, 5));
+        assert.ok(first.match, "match running");
+
+        lobby.leave(alice);
+        const second = await lobby.startSolo(alice, settings);
+
+        assert.deepEqual([...lobby.rooms.values()], [second]);
+        await alice.done();
+    });
+
     it("picks for a human whose time runs out", async () => {
         const { lobby, human } = setup();
         const alice = human("alice");
