@@ -152,6 +152,19 @@ describe("lobby rooms", () => {
         assert.equal(alice.lastRoom()!.seats[1].kind, "bot");
     });
 
+    it("refuses fewer seats than players without touching the room", async () => {
+        const { lobby, alice, bob, carol } = setup();
+        const room = await lobby.create(alice, { name: "r", settings: { ...SETTINGS, seats: 5 } });
+        await lobby.join(bob, room.id);
+        await lobby.join(carol, room.id);
+        lobby.setSeat(alice, 3, { kind: "bot", difficulty: Difficulty.Easy });
+        const before = lobby.view(room);
+
+        await rejects(() => lobby.updateSettings(alice, { seats: 2 }), "invalid");
+
+        assert.deepEqual(lobby.view(room), before);
+    });
+
     it("resizes seats, keeping players", async () => {
         const { lobby, alice, bob } = setup();
         const room = await lobby.create(alice, { name: "r", settings: { ...SETTINGS, seats: 5 } });

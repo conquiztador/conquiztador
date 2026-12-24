@@ -524,14 +524,14 @@ export class Lobby {
     }
 
     private resizeSeats(room: Room, count: number): void {
+        if (this.playersIn(room).length > count)
+            throw new RoomError("invalid", "Too many players for that many seats");
         while (room.seats.length < count) room.seats.push({ kind: "open", player: null });
         // Shrink from the end, skipping seats that hold players.
         for (let i = room.seats.length - 1; room.seats.length > count && i >= 0; i--) {
             const s = room.seats[i];
             if (s.kind === "bot" || s.player === null) room.seats.splice(i, 1);
         }
-        if (room.seats.length > count)
-            throw new RoomError("invalid", "Too many players for that many seats");
     }
 
     private freeBotName(room: Room): string {
