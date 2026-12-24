@@ -129,7 +129,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 
 - Points are computed by the game server, never trusted from the client, and saved to the player's account as ledger entries (with a running balance).
 - "Correct answer" counts multiple-choice answers only; a tie-breaker counts as a win only for the closer (or, if equal, faster) player.
-- Each player's points are saved once at the end of the match, with a per-event breakdown, and the game-over screen shows what they earned. A player who leaves early keeps what they earned so far but gets no victory bonus; once a bot plays their seat, the seat earns nothing more. The same match is never credited twice (the ledger is unique per player, match and event).
+- Each player's points are saved once at the end of the match, with a per-event breakdown, and the game-over screen shows what they earned. A player who leaves early keeps what they earned so far but gets no victory bonus; once a bot plays their seat, the seat earns nothing more. If a player deletes their account mid-match, only their points are dropped; everyone else is still credited. The same match is never credited twice (the ledger is unique per player, match and event).
 - Saved points will be spent on purchases later (not designed yet).
 
 ### 2.8 Multiplayer Timing & Connection Rules
@@ -149,7 +149,7 @@ When writing code, designing schemas, or implementing features for Conquiztador,
 ### 3.1 Authoritative State Machine
 
 - **Server-Authoritative Logic:** All game state transitions, timer validations, answer checks, and adjacency verifications must be enforced by a central state machine (or backend server in multiplayer) to prevent cheating (e.g., inspecting network payloads for correct answers).
-- **Where it runs:** matches run on the **Node game server** (`server/`, TypeScript, WebSockets), which uses the same `core` engine package as the client. **Django** owns accounts, questions and the points ledger. The game server fetches questions (with solutions) from Django using a shared secret; that endpoint is never callable from browsers.
+- **Where it runs:** matches run on the **Node game server** (`server/`, TypeScript, WebSockets), which uses the same `core` engine package as the client. **Django** owns accounts, questions and the points ledger. The game server fetches questions (with solutions) from Django using a shared secret; that endpoint is never callable from browsers, and no public endpoint checks answers. If Django can't be reached while a player connects, the game server closes with its own code (not "auth failed"), so the client keeps the login and can retry.
 - **Never expose `correctAnswer` to the client** until the round timer expires or both players have submitted their answers.
 - **Server-paced matches:** the game server drives the match and waits a fixed time for each step (`MATCH_TIMING` in `core/src/protocol.ts`): capital reveals, bot thinking, question reveals, battle results. The client plays the server's events in order, fitting each animation inside that time; if it falls behind (e.g. the tab was in the background) it skips animations to catch up. Change client animation lengths and `MATCH_TIMING` together.
 - **Protocol:** every WebSocket message is typed in `core/src/protocol.ts` and validated with zod on the server. Bump `PROTOCOL_VERSION` on incompatible changes.
