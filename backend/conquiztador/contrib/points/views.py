@@ -1,5 +1,4 @@
-from django.contrib.auth import get_user_model
-from rest_framework import mixins, permissions, status, viewsets
+from rest_framework import mixins, permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -7,8 +6,6 @@ from conquiztador.permissions import IsGameServer
 
 from . import serializers, services
 from .models import PointsEntry
-
-UserModel = get_user_model()
 
 
 class PointsViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
@@ -33,11 +30,8 @@ class PointsViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     def award(self, request):
         serializer = serializers.AwardSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        try:
-            balances = services.award_match_points(
-                serializer.validated_data["match_id"],
-                serializer.validated_data["players"],
-            )
-        except UserModel.DoesNotExist as error:
-            return Response({"detail": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+        balances = services.award_match_points(
+            serializer.validated_data["match_id"],
+            serializer.validated_data["players"],
+        )
         return Response({"balances": balances})

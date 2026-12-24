@@ -74,13 +74,17 @@ class AwardPointsTestCase(APITestCase, TestMixin):
     def test_refuses_everything_without_a_configured_secret(self):
         self.assertEqual(self.award(self.payload(), secret="").status_code, 403)
 
-    def test_rejects_unknown_users_without_partial_awards(self):
+    def test_a_deleted_account_does_not_cost_the_others_their_points(self):
         data = self.payload()
         data["players"].append(
             {"user": str(uuid.uuid4()), "entries": [{"reason": "victory", "count": 1, "amount": 200}]}
         )
-        self.assertEqual(self.award(data).status_code, 400)
-        self.assertEqual(PointsEntry.objects.count(), 0)
+        response = self.award(data)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["balances"],
+            {str(self.alice.uuid): 230, str(self.bob.uuid): 50},
+        )
 
     def test_rejects_negative_amounts_and_duplicate_reasons(self):
         bad = self.payload(players=[{"user": str(self.alice.uuid), "entries": [{"reason": "victory", "count": 1, "amount": -5}]}])

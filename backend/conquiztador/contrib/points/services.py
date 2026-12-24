@@ -14,7 +14,8 @@ def award_match_points(match_id, players):
 
     `players` is a list of {"user": <uuid>, "entries": [{"reason", "count",
     "amount"}, ...]}. Idempotent per (user, match, reason): entries that
-    already exist are skipped, so the game server can safely retry.
+    already exist are skipped, so the game server can safely retry. Users who
+    deleted their account during the match are skipped too.
     Returns {user uuid: new balance}.
     """
     users = {
@@ -23,12 +24,11 @@ def award_match_points(match_id, players):
             uuid__in=[p["user"] for p in players]
         )
     }
-    missing = {str(p["user"]) for p in players} - users.keys()
-    if missing:
-        raise UserModel.DoesNotExist(f"Unknown users: {sorted(missing)}")
 
     for player in players:
-        user = users[str(player["user"])]
+        user = users.get(str(player["user"]))
+        if user is None:
+            continue
         for entry in player["entries"]:
             if entry["amount"] == 0:
                 continue
