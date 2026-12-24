@@ -2,6 +2,8 @@ module.exports = {
     preset: "ts-jest",
     testEnvironment: "node",
     moduleNameMapper: {
+        "\\.css$": "<rootDir>/src/app/testing/styleStub.ts",
+        "^pixi\\.js$": "<rootDir>/src/app/testing/pixiStub.ts",
         "^src/(.*)": "<rootDir>/src/$1",
         "^assets/(.*)": "<rootDir>/public/assets/$1",
         "^app/(.*)": "<rootDir>/src/app/$1",

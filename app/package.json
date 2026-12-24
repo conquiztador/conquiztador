@@ -19,14 +19,17 @@
   "author": "Hristo Gatsinski",
   "license": "MIT",
   "dependencies": {
+    "@conquiztador/core": "*",
     "axios": "^0.21.4",
     "pixi.js": "^8.23.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zod": "^4.6.7",
-    "@conquiztador/core": "*"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/jest": "^29.5.14",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -36,6 +39,7 @@
     "eslint": "^8.57.1",
     "husky": "^7.0.0",
     "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "prettier": "2.2.1",
     "ts-jest": "^29.4.15",
     "typescript": "^6.0.3",
