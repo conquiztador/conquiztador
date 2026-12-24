@@ -27,3 +27,11 @@ steps:
     depends_on: [install]
     commands:
       - npm test
+
+  - name: e2e
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    depends_on: [install]
+    environment:
+      CI: "true"
+    commands:
+      - npm run e2e --workspace app -- --trace off

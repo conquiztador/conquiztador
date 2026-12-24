@@ -37,8 +37,12 @@ export default defineConfig(({ mode }) => ({
         // (http://<lan-ip>:8080) reach the backend too.
         proxy: {
             "/api": "http://127.0.0.1:8000",
-            // The game server (server/, `npm start`).
-            "/ws": { target: "ws://127.0.0.1:8090", ws: true },
+            // The game server (server/, `npm start`); the browser tests run
+            // their own.
+            "/ws": {
+                target: process.env.GAME_SERVER_URL ?? "ws://127.0.0.1:8090",
+                ws: true,
+            },
         },
         // No HMR host/port override: the client reconnects to whichever
         // host served the page (nginx proxies the WebSocket upgrade).
