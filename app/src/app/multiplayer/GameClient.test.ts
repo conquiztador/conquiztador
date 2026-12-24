@@ -74,9 +74,9 @@ class FakeSocket {
     }
 
     /** Opens the socket and welcomes the user, as after a good token. */
-    welcome() {
+    welcome(inRoom = false) {
         this.open();
-        this.receive({ type: "welcome", user: USER });
+        this.receive({ type: "welcome", user: USER, inRoom });
     }
 
     types() {
@@ -92,6 +92,7 @@ function room(overrides: Partial<RoomView> = {}): RoomView {
     return ({
         id: "r1",
         name: "Room",
+        status: "waiting",
         countdownMs: null,
         seats: [],
         ...overrides,
@@ -163,7 +164,7 @@ describe("opening multiplayer", () => {
             protocol: PROTOCOL_VERSION,
         });
 
-        socket().receive({ type: "welcome", user: USER });
+        socket().receive({ type: "welcome", user: USER, inRoom: false });
         expect(state()).toMatchObject({ connection: "online", user: USER });
         expect(socket().types()).toEqual(["auth", "watchRooms"]);
     });
@@ -476,7 +477,10 @@ describe("matches", () => {
     it("keeps the match screen while the room updates in the background", () => {
         inMatch();
 
-        socket().receive({ type: "room", room: room({ name: "Renamed" }) });
+        socket().receive({
+            type: "room",
+            room: room({ name: "Renamed", status: "playing" }),
+        });
         expect(state()).toMatchObject({ screen: "match" });
         expect(state().room.name).toBe("Renamed");
 
@@ -521,7 +525,9 @@ describe("matches", () => {
 
         jest.advanceTimersByTime(1500);
         expect(socket()).not.toBe(first);
-        socket().welcome();
+        socket().welcome(true);
+        socket().receive({ type: "room", room: room({ status: "playing" }) });
+        expect(state().screen).toBe("match");
         expect(state()).toMatchObject({
             connection: "online",
             reconnecting: false,
@@ -532,7 +538,7 @@ describe("matches", () => {
     it("gives up on the match after the reconnect window", () => {
         inMatch();
 
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 60; i++) {
             socket().drop(1006);
             jest.advanceTimersByTime(1500);
         }
@@ -545,6 +551,74 @@ describe("matches", () => {
         });
         expect(state().lost(en)).toBe(en.rooms.disconnected);
         expect(gameClient.onMatchLost).toHaveBeenCalled();
+    });
+
+    it("notices a connection that went silent", () => {
+        inMatch();
+        const first = socket();
+
+        jest.advanceTimersByTime(10_000);
+        expect(first.types().slice(-1)).toEqual(["ping"]);
+        first.receive({ type: "pong" });
+        jest.advanceTimersByTime(10_000);
+        expect(state().reconnecting).toBe(false);
+
+        jest.advanceTimersByTime(10_000);
+        expect(state()).toMatchObject({ screen: "match", reconnecting: true });
+        expect(first.closedWith).toBe(1000);
+        jest.advanceTimersByTime(1500);
+        expect(socket()).not.toBe(first);
+    });
+
+    it("retries a connection attempt that hangs", () => {
+        inMatch();
+        socket().drop(1006);
+        jest.advanceTimersByTime(1500);
+        const hanging = socket();
+
+        jest.advanceTimersByTime(10_000 + 1500);
+
+        expect(socket()).not.toBe(hanging);
+    });
+
+    it("goes to the room list when the match is gone after a reconnect", () => {
+        inMatch();
+        socket().drop(1006);
+        jest.advanceTimersByTime(1500);
+
+        socket().welcome(false);
+
+        expect(gameClient.onMatchLost).toHaveBeenCalled();
+        expect(state()).toMatchObject({ screen: "rooms", room: null });
+        expect(notice()).toBe(en.rooms.gone);
+        expect(socket().types().slice(-1)).toEqual(["watchRooms"]);
+    });
+
+    it("goes back to the room when the match ended while offline", () => {
+        inMatch();
+        socket().drop(1006);
+        jest.advanceTimersByTime(1500);
+
+        socket().welcome(true);
+        socket().receive({ type: "room", room: room() });
+
+        expect(gameClient.onMatchLost).toHaveBeenCalled();
+        expect(state().screen).toBe("room");
+    });
+
+    it("keeps the results on screen when the room is gone", () => {
+        inMatch();
+        socket().receive({
+            type: "match",
+            event: { kind: "gameOver" } as MatchEvent,
+        });
+        socket().drop(1006);
+        jest.advanceTimersByTime(1500);
+
+        socket().welcome(false);
+
+        expect(gameClient.onMatchLost).not.toHaveBeenCalled();
+        expect(state()).toMatchObject({ screen: "match", room: null });
     });
 
     it("doesn't fight another window that took over", () => {

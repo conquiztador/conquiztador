@@ -29,9 +29,16 @@ import { createStore } from "app/ui/store";
 /** Must match the server's CloseCode. */
 const CLOSE_AUTH_FAILED = 4001;
 const CLOSE_REPLACED = 4004;
-/** Mid-match, keep trying for a little longer than the server's 60 s window. */
+/** What browsers report for a connection that broke. */
+const CLOSE_NO_ANSWER = 1006;
 const RECONNECT_DELAY_MS = 1500;
-const RECONNECT_ATTEMPTS = 45;
+/**
+ * How long to keep trying: the server holds the seat for 60 s, counted from
+ * when it notices, which can take it two heartbeats.
+ */
+const RECONNECT_WINDOW_MS = 90_000;
+/** The server must be heard from between two checks (agents.md §2.8). */
+const HEARTBEAT_MS = 10_000;
 
 type Text = (m: Messages) => string;
 
@@ -102,7 +109,11 @@ function gameServerUrl(): string {
 class GameClient {
     private socket: WebSocket | null = null;
     private pendingSolo: SoloSettings | null = null;
-    private reconnectAttempts = 0;
+    /** When to give up reconnecting; null while connected. */
+    private reconnectUntil: number | null = null;
+    private heartbeat: ReturnType<typeof setInterval> | null = null;
+    /** From a match's start to its end, as far as the server told us. */
+    private matchRunning = false;
     private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
     /** Called when the player goes back to the main menu. */
@@ -142,6 +153,7 @@ class GameClient {
     /** Back to the main menu, leaving any room or match. */
     exit(): void {
         this.pendingSolo = null;
+        this.reconnectUntil = null;
         // Mid-match, just closing the socket would hold the seat for a reconnect.
         const s = multiplayerStore.get();
         if (s.room || s.screen === "solo") this.leaveRoom();
@@ -321,7 +333,19 @@ class GameClient {
 
         socket.onopen = () =>
             this.send({ type: "auth", token, protocol: PROTOCOL_VERSION });
+        let heard = false;
+        this.heartbeat = setInterval(() => {
+            if (heard) {
+                heard = false;
+                this.send({ type: "ping" });
+                return;
+            }
+            // Dead or never connected; the browser may take minutes to say so.
+            this.disconnect();
+            this.onClosed(CLOSE_NO_ANSWER);
+        }, HEARTBEAT_MS);
         socket.onmessage = (event) => {
+            heard = true;
             let message: ServerMessage;
             try {
                 message = JSON.parse(event.data as string) as ServerMessage;
@@ -332,7 +356,7 @@ class GameClient {
         };
         socket.onclose = (event) => {
             if (this.socket !== socket) return; // we closed it on purpose
-            this.socket = null;
+            this.disconnect();
             this.onClosed(event.code);
         };
     }
@@ -347,13 +371,13 @@ class GameClient {
         const s = multiplayerStore.get();
         const inGame =
             s.screen === "match" || s.screen === "room" || s.screen === "solo";
+        if (inGame) this.reconnectUntil ??= Date.now() + RECONNECT_WINDOW_MS;
         if (
             code !== CLOSE_REPLACED &&
             inGame &&
-            this.reconnectAttempts < RECONNECT_ATTEMPTS
+            Date.now() < this.reconnectUntil
         ) {
             // Keep the screen; the server holds the seat for a while.
-            this.reconnectAttempts++;
             patch({ connection: "offline", reconnecting: true });
             this.reconnectTimer = setTimeout(() => {
                 this.reconnectTimer = null;
@@ -362,6 +386,7 @@ class GameClient {
             }, RECONNECT_DELAY_MS);
             return;
         }
+        this.reconnectUntil = null;
         patch({
             connection: "offline",
             reconnecting: false,
@@ -379,7 +404,19 @@ class GameClient {
         if (s.screen === "match") this.onMatchLost();
     }
 
+    /** Back online, but our room or match is gone (e.g. the server restarted). */
+    private seatGone(screen: Screen) {
+        patch({ room: null, countdownEndsAt: null });
+        if (screen === "match" && !this.matchRunning) return; // reading the results
+        this.matchRunning = false;
+        patch({ mode: "multi", screen: "rooms", notice: (m) => m.rooms.gone });
+        this.send({ type: "watchRooms" });
+        if (screen === "match") this.onMatchLost();
+    }
+
     private disconnect(): void {
+        if (this.heartbeat) clearInterval(this.heartbeat);
+        this.heartbeat = null;
         if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
         this.reconnectTimer = null;
         const socket = this.socket;
@@ -396,13 +433,20 @@ class GameClient {
         const s = multiplayerStore.get();
         switch (message.type) {
             case "welcome":
-                this.reconnectAttempts = 0;
+                this.reconnectUntil = null;
                 patch({
                     connection: "online",
                     reconnecting: false,
                     user: message.user,
                 });
                 if (this.pendingSolo) this.flushSolo();
+                else if (
+                    !message.inRoom &&
+                    (s.screen === "match" ||
+                        s.screen === "room" ||
+                        s.screen === "solo")
+                )
+                    this.seatGone(s.screen);
                 // A room we're still in arrives as a `room` message next.
                 else if (s.mode === "multi" && s.screen === "rooms")
                     this.send({ type: "watchRooms" });
@@ -416,9 +460,18 @@ class GameClient {
                     room.countdownMs === null
                         ? null
                         : Date.now() + room.countdownMs;
+                // The match ended while we were offline.
+                const missedEnd =
+                    s.screen === "match" &&
+                    this.matchRunning &&
+                    room.status !== "playing";
+                if (missedEnd) {
+                    this.matchRunning = false;
+                    this.onMatchLost();
+                }
                 // During a match (or a solo start) the room only updates
                 // in the background.
-                if (s.screen === "match" || s.screen === "solo") {
+                else if (s.screen === "match" || s.screen === "solo") {
                     patch({ room, countdownEndsAt });
                     return;
                 }
@@ -450,7 +503,10 @@ class GameClient {
                 this.send({ type: "watchRooms" });
                 return;
             case "match":
+                if (message.event.kind === "gameOver")
+                    this.matchRunning = false;
                 if (message.event.kind === "started") {
+                    this.matchRunning = true;
                     setLocalPlayerId(message.event.you);
                     patch({ screen: "match", notice: null });
                 }

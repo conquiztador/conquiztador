@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { AddressInfo } from "node:net";
 import { afterEach, describe, it } from "node:test";
 
 import { HttpDjangoClient, NoQuestionsError } from "./django.js";
@@ -144,5 +146,22 @@ describe("HttpDjangoClient.award", () => {
     it("throws on an HTTP error", async () => {
         stubFetch(() => ({ status: 500 }));
         await assert.rejects(client().award("m", []), /500/);
+    });
+});
+
+describe("HttpDjangoClient timeouts", () => {
+    it("gives up on a Django that doesn't answer", async () => {
+        const slow = createServer(() => undefined);
+        await new Promise<void>((resolve) => slow.listen(0, resolve));
+        const { port } = slow.address() as AddressInfo;
+        const django = new HttpDjangoClient(`http://127.0.0.1:${port}`, "secret", 30);
+        try {
+            await assert.rejects(django.me("t"), { name: "TimeoutError" });
+            await assert.rejects(django.deck("en"), { name: "TimeoutError" });
+            await assert.rejects(django.award("m", []), { name: "TimeoutError" });
+        } finally {
+            slow.closeAllConnections();
+            slow.close();
+        }
     });
 });

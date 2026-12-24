@@ -11,5 +11,6 @@ const server = await startGameServer({
 console.log(`Game server listening on :${server.port} (ws path /ws, Django ${config.djangoUrl})`);
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
-    process.on(signal, () => void server.close().then(() => process.exit(0)));
+    // Once: a second signal stops the process right away.
+    process.once(signal, () => void server.close().then(() => process.exit(0)));
 }

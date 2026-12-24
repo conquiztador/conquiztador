@@ -1,6 +1,6 @@
 import { createServer, Server } from "node:http";
 import { AddressInfo } from "node:net";
-import { WebSocketServer } from "ws";
+import { WebSocket, WebSocketServer } from "ws";
 
 import { Connection } from "./connection.js";
 import type { DjangoClient } from "./django.js";
@@ -11,6 +11,8 @@ export interface GameServerOptions {
     django: DjangoClient;
     authTimeoutMs: number;
     lobby?: LobbyOptions;
+    /** How often connections are checked; a silent one is dropped at the next check. */
+    heartbeatMs?: number;
 }
 
 export interface GameServer {
@@ -18,8 +20,12 @@ export interface GameServer {
     port: number;
     connections: Set<Connection>;
     lobby: Lobby;
+    /** Stops the matches, saves their points, then stops serving. */
     close(): Promise<void>;
 }
+
+/** agents.md §2.8 */
+export const HEARTBEAT_MS = 10_000;
 
 /** HTTP server with a WebSocket endpoint at /ws and a health check at /health. */
 export async function startGameServer(options: GameServerOptions): Promise<GameServer> {
@@ -41,15 +47,32 @@ export async function startGameServer(options: GameServerOptions): Promise<GameS
         socket.on("close", () => connections.delete(connection));
     });
 
+    // Browsers answer pings by themselves; a phone that lost signal doesn't.
+    const alive = new WeakSet<WebSocket>();
+    wss.on("connection", (socket) => {
+        alive.add(socket);
+        socket.on("pong", () => alive.add(socket));
+    });
+    const heartbeat = setInterval(() => {
+        for (const socket of wss.clients) {
+            if (!alive.delete(socket)) socket.terminate();
+            else socket.ping();
+        }
+    }, options.heartbeatMs ?? HEARTBEAT_MS);
+
     await new Promise<void>((resolve) => http.listen(options.port, resolve));
     return {
         port: (http.address() as AddressInfo).port,
         connections,
         lobby,
-        close: () =>
-            new Promise<void>((resolve) => {
+        close: async () => {
+            clearInterval(heartbeat);
+            const saved = lobby.shutdown();
+            const stopped = new Promise<void>((resolve) => {
                 for (const client of wss.clients) client.terminate();
                 wss.close(() => http.close(() => resolve()));
-            }),
+            });
+            await Promise.all([saved, stopped]);
+        },
     };
 }

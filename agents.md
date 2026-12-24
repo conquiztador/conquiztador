@@ -129,7 +129,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 
 - Points are computed by the game server, never trusted from the client, and saved to the player's account as ledger entries (with a running balance).
 - "Correct answer" counts multiple-choice answers only; a tie-breaker counts as a win only for the closer (or, if equal, faster) player.
-- Each player's points are saved once at the end of the match, with a per-event breakdown, and the game-over screen shows what they earned. A player who leaves early keeps what they earned so far but gets no victory bonus; once a bot plays their seat, the seat earns nothing more. If a player deletes their account mid-match, only their points are dropped; everyone else is still credited. The same match is never credited twice (the ledger is unique per player, match and event).
+- Each player's points are saved once at the end of the match, with a per-event breakdown, and the game-over screen shows what they earned. A player who leaves early keeps what they earned so far but gets no victory bonus; once a bot plays their seat, the seat earns nothing more. If a player deletes their account mid-match, only their points are dropped; everyone else is still credited. If Django can't be reached, saving is retried in the background for about ten minutes; points that still can't be saved are logged. The same match is never credited twice (the ledger is unique per player, match and event).
 - Saved points will be spent on purchases later (not designed yet).
 
 ### 2.8 Multiplayer Timing & Connection Rules
@@ -138,6 +138,9 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 - **Answer timing:** response times are measured by the server, from when it sent the question to when the answer arrives (clients can't claim to be faster).
 - **Quitting:** a player who quits mid-match is replaced by a Medium bot immediately. If no humans are left, the match stops (points earned so far are still saved).
 - **Disconnects:** a player who disconnects mid-match has 60 seconds to reconnect (the client retries automatically and resumes the match where it is, including an open question). Meanwhile their questions time out unanswered. After that, a Medium bot takes over the seat for the rest of the match. On resume the server re-sends the open question with its **base** time left (possibly 0 while Extra Time still runs), then that player's power-up effects for it (50/50, Range Finder, Extra Time — the client adds the bonus once), and at their target prompt their Scout result for this turn.
+- **Lost connections:** both sides check the connection every 10 seconds and drop it if the other side was silent since the last check, so a phone that lost signal is noticed within about 20 seconds; the 60-second reconnect window starts then. A player who comes back to a match or room that no longer exists is sent to the room list with a message.
+- **Slow Django:** the game server gives every Django request 5 seconds.
+- **Server shutdown:** running matches stop, and the points earned so far are saved (without a victory bonus) before the server exits, waiting at most 8 seconds.
 - **Before the match:** if anyone leaves during the 5-second countdown, it is cancelled and the room unlocks; the author can also cancel it. If the author leaves, the next player becomes author; an empty room is closed.
 
 ---

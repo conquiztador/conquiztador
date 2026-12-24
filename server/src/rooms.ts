@@ -22,7 +22,7 @@ import {
 } from "@conquiztador/core";
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
 
-import type { DjangoClient } from "./django.js";
+import type { AwardPlayer, DjangoClient } from "./django.js";
 import { NoQuestionsError } from "./django.js";
 import { isAborted, Match, MatchTiming } from "./match.js";
 
@@ -79,6 +79,10 @@ export interface LobbyOptions {
     timeLimitMs?: number;
     /** How long a player who dropped mid-match keeps their seat. */
     reconnectMs?: number;
+    /** First pause between attempts to save points; it doubles each time. */
+    awardRetryMs?: number;
+    /** How long a shutdown may wait for points to be saved. */
+    shutdownMs?: number;
 }
 
 /** Room settings as a caller may give them: power-ups default to all kinds, one each. */
@@ -98,6 +102,13 @@ function checkSettings(settings: RoomSettingsInput): RoomSettings {
 
 /** agents.md §2.8 */
 export const RECONNECT_MS = 60_000;
+
+/** Saving points is retried for about ten minutes (agents.md §2.7). */
+const AWARD_ATTEMPTS = 15;
+const AWARD_RETRY_MS = 1000;
+const AWARD_RETRY_MAX_MS = 60_000;
+/** Below the 10 s that process managers usually allow before killing. */
+const SHUTDOWN_MS = 8000;
 
 /** agents.md §2.6 */
 export const PASSWORD_ATTEMPTS = 5;
@@ -124,6 +135,13 @@ export class Lobby {
     private readonly watchers = new Set<string>();
     private listDirty = false;
     private readonly countdownMs: number;
+    /** Matches being played and points being saved. */
+    private readonly running = new Set<Promise<void>>();
+    /** Points Django hasn't accepted yet, by match. */
+    private readonly unsaved = new Map<string, AwardPlayer[]>();
+    /** Ends the pauses between attempts to save points. */
+    private readonly retryNow = new Set<() => void>();
+    private closing = false;
 
     constructor(private readonly options: LobbyOptions = {}) {
         this.countdownMs = options.countdownMs ?? ROOM_COUNTDOWN_MS;
@@ -387,15 +405,42 @@ export class Lobby {
         this.listChanged();
     }
 
+    /** Stops every match and waits for the points earned so far to be saved. */
+    async shutdown(): Promise<void> {
+        this.closing = true;
+        for (const room of this.rooms.values()) {
+            if (room.status === "countdown") this.cancelCountdown(room);
+            room.match?.abort();
+        }
+        this.retryNow.forEach((retry) => retry());
+
+        let timer: NodeJS.Timeout;
+        const deadline = new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, this.options.shutdownMs ?? SHUTDOWN_MS);
+        });
+        const settled = async () => {
+            while (this.running.size) await Promise.all(this.running);
+        };
+        await Promise.race([settled(), deadline]);
+        clearTimeout(timer);
+        for (const matchId of this.unsaved.keys()) this.logUnsaved(matchId);
+    }
+
     // ------------------------------------------------------------ internals
 
+    private track(work: Promise<void>): void {
+        this.running.add(work);
+        void work.finally(() => this.running.delete(work));
+    }
+
     private start(room: Room): void {
+        if (this.closing) return;
         room.countdownTimer = null;
         room.countdownEndsAt = null;
         room.status = "playing";
         this.changed(room);
         this.options.onStart?.(room);
-        if (this.options.django) void this.playMatch(room);
+        if (this.options.django) this.track(this.playMatch(room));
     }
 
     /** Loads the questions, runs the match, saves points, then reopens or closes the room. */
@@ -412,7 +457,7 @@ export class Lobby {
             this.afterMatch(room);
             return;
         }
-        if (this.rooms.get(room.id) !== room) return; // everyone left meanwhile
+        if (this.closing || this.rooms.get(room.id) !== room) return; // everyone left meanwhile
 
         const match = new Match(this.gameConfig(room), deck, {
             send: (id, event) => this.members.get(id)?.send({ type: "match", event }),
@@ -426,7 +471,8 @@ export class Lobby {
             points = match.pointsSoFar();
         }
         room.match = null;
-        await this.savePoints(match.id, points);
+        // In the background: the players can go on while Django is away.
+        this.track(this.savePoints(match.id, points));
         this.afterMatch(room);
     }
 
@@ -457,18 +503,41 @@ export class Lobby {
             }))
             .filter((p) => p.entries.some((e) => e.amount > 0));
         if (players.length === 0) return;
+        this.unsaved.set(matchId, players);
         // The award is idempotent per match, so retrying is safe.
-        for (let attempt = 1; attempt <= 3; attempt++) {
+        const firstPause = this.options.awardRetryMs ?? AWARD_RETRY_MS;
+        for (let attempt = 1; attempt <= AWARD_ATTEMPTS; attempt++) {
             try {
                 const balances = await this.options.django.award(matchId, players);
+                this.unsaved.delete(matchId);
                 for (const [uuid, balance] of Object.entries(balances))
                     this.members.get(uuid)?.send({ type: "balance", points: balance });
                 return;
             } catch (e) {
                 console.error(`points: award attempt ${attempt} failed`, e);
-                await new Promise((r) => setTimeout(r, 1000 * attempt));
+                const pause = Math.min(firstPause * 2 ** (attempt - 1), AWARD_RETRY_MAX_MS);
+                if (attempt < AWARD_ATTEMPTS) await this.retryPause(this.closing ? firstPause : pause);
             }
         }
+        this.logUnsaved(matchId);
+        this.unsaved.delete(matchId);
+    }
+
+    private retryPause(ms: number): Promise<void> {
+        return new Promise((resolve) => {
+            const done = () => {
+                clearTimeout(timer);
+                this.retryNow.delete(done);
+                resolve();
+            };
+            const timer = setTimeout(done, ms);
+            this.retryNow.add(done);
+        });
+    }
+
+    /** Everything needed to award the points by hand. */
+    private logUnsaved(matchId: string): void {
+        console.error("points: NOT SAVED", JSON.stringify({ match_id: matchId, players: this.unsaved.get(matchId) }));
     }
 
     /** Multiplayer rooms reopen for a rematch; single-player rooms close. */

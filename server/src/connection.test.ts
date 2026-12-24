@@ -31,8 +31,8 @@ class Client {
     private waiters: ((m: ServerMessage) => void)[] = [];
     closed: Promise<number>;
 
-    constructor(port: number) {
-        this.socket = new WebSocket(`ws://127.0.0.1:${port}/ws`);
+    constructor(port: number, options: WebSocket.ClientOptions = {}) {
+        this.socket = new WebSocket(`ws://127.0.0.1:${port}/ws`, options);
         this.socket.on("message", (data) => {
             const m = JSON.parse(data.toString()) as ServerMessage;
             const w = this.waiters.shift();
@@ -88,7 +88,7 @@ describe("connection auth", () => {
     it("welcomes a valid token and then answers pings", async () => {
         const c = await connect();
         c.send({ type: "auth", token: "good-token", protocol: PROTOCOL_VERSION });
-        assert.deepEqual(await c.next(), { type: "welcome", user: ALICE });
+        assert.deepEqual(await c.next(), { type: "welcome", user: ALICE, inRoom: false });
         c.send({ type: "ping" });
         assert.deepEqual(await c.next(), { type: "pong" });
         c.socket.close();
@@ -158,6 +158,20 @@ describe("connection auth", () => {
         await c.closed;
         await new Promise((r) => setTimeout(r, 50));
         assert.equal(server.connections.size, 0);
+    });
+});
+
+describe("heartbeat", () => {
+    it("drops clients that stop answering and keeps the others", async () => {
+        const server = await startGameServer({ port: 0, django, authTimeoutMs: 5000, heartbeatMs: 40 });
+        const silent = new Client(server.port, { autoPong: false });
+        const healthy = new Client(server.port);
+        await Promise.all([silent.open(), healthy.open()]);
+
+        assert.equal(await silent.closed, 1006);
+        await new Promise((r) => setTimeout(r, 100));
+        assert.equal(healthy.socket.readyState, WebSocket.OPEN);
+        await server.close();
     });
 });
 

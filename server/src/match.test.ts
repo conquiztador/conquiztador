@@ -16,11 +16,11 @@ import {
     ServerMessage,
 } from "@conquiztador/core";
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, mock } from "node:test";
 
 import { AwardPlayer, NoQuestionsError } from "./django.js";
 import { isAborted, Match, MatchTiming } from "./match.js";
-import { Lobby, Member, RoomError } from "./rooms.js";
+import { Lobby, LobbyOptions, Member, RoomError } from "./rooms.js";
 
 /** Every pause 1 ms; a human who doesn't act times out after 30 ms (choices) or 60 ms (answers). */
 const FAST = Object.fromEntries(Object.keys(MATCH_TIMING).map((k) => [k, 1])) as MatchTiming;
@@ -629,8 +629,8 @@ describe("match settings", () => {
 describe("Django failures", () => {
     const SOLO = { rounds: 1, placement: "random" as const, language: "en" as const, bots: [Difficulty.Easy] };
 
-    function lobbyWith(django: ConstructorParameters<typeof Lobby>[0]["django"]) {
-        const lobby = new Lobby({ countdownMs: 1, matchTiming: FAST, timeLimitMs: ANSWER_MS, django });
+    function lobbyWith(django: ConstructorParameters<typeof Lobby>[0]["django"], options: LobbyOptions = {}) {
+        const lobby = new Lobby({ countdownMs: 1, matchTiming: FAST, timeLimitMs: ANSWER_MS, django, ...options });
         const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0 }, (me) => lobby.matchOf(me));
         lobby.connect(alice);
         return { lobby, alice };
@@ -681,5 +681,57 @@ describe("Django failures", () => {
         }
         assert.equal(calls, 2);
         assert.ok(alice.messages.some((m) => m.type === "balance" && m.points === 77));
+    });
+
+    /** Alice in a solo match that has earned her something. */
+    async function earning(award: () => Promise<Record<string, number>>, options: LobbyOptions) {
+        const { lobby, alice } = lobbyWith({ deck: async () => DECK, award }, options);
+        await lobby.startSolo(alice, { ...SOLO, rounds: 15 });
+        const match = lobby.matchOf(alice);
+        await until(() => (match.pointsSoFar()["u-alice"].correct_answer ?? 0) > 0);
+        return { lobby, alice };
+    }
+
+    it("a shutdown stops the match and saves the points so far", async () => {
+        const award = mock.fn(async () => ({}));
+        const { lobby, alice } = await earning(award, {});
+
+        await lobby.shutdown();
+
+        assert.equal(award.mock.callCount(), 1);
+        assert.ok(!alice.events.some((e) => e.kind === "gameOver"));
+    });
+
+    it("a shutdown gives up after a while and logs the unsaved points", async (t) => {
+        const logged = t.mock.method(console, "error", (): void => undefined);
+        const { lobby } = await earning(() => new Promise(() => undefined), { shutdownMs: 30 });
+
+        await lobby.shutdown();
+
+        const last = logged.mock.calls.at(-1).arguments as string[];
+        assert.equal(last[0], "points: NOT SAVED");
+        assert.equal(JSON.parse(last[1]).players[0].user, "u-alice");
+    });
+
+    it("keeps retrying in the background, without holding up the player", async (t) => {
+        t.mock.method(console, "error", (): void => undefined);
+        let calls = 0;
+        const { lobby, alice } = lobbyWith(
+            {
+                deck: async () => DECK,
+                award: async (): Promise<Record<string, number>> => {
+                    if (++calls <= 5) throw new Error("down");
+                    return { "u-alice": 77 };
+                },
+            },
+            { awardRetryMs: 5 }
+        );
+        await lobby.startSolo(alice, SOLO);
+        await until((): boolean => calls > 0);
+        await until(() => lobby.rooms.size === 0);
+        assert.ok(calls < 5, "the room closed before the points were saved");
+
+        await until(() => alice.messages.some((m) => m.type === "balance"));
+        assert.equal(calls, 6);
     });
 });

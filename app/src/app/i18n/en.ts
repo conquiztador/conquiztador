@@ -69,6 +69,7 @@ export const en = {
         connecting: "Connecting…",
         disconnected: "Lost connection to the game server.",
         reconnect: "Reconnect",
+        gone: "You're no longer in that room or match.",
         replaced: "You opened the game in another window.",
         reconnecting: "Connection lost — reconnecting…",
         startingSolo: "Starting your match…",

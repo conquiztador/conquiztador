@@ -130,7 +130,7 @@ export class Connection implements Member {
             if (this.socket.readyState !== this.socket.OPEN) return;
             this.user = user;
             clearTimeout(this.authTimer);
-            this.send({ type: "welcome", user });
+            this.send({ type: "welcome", user, inRoom: this.lobby.roomOfUser(user.uuid) !== undefined });
             const previous = this.lobby.connect(this);
             if (previous instanceof Connection) previous.replace();
         } catch (e) {

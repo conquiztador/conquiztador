@@ -58,6 +58,7 @@ export const bg: Messages = {
         connecting: "Свързване…",
         disconnected: "Връзката с игровия сървър прекъсна.",
         reconnect: "Свържи се отново",
+        gone: "Вече не си в тази стая или мач.",
         replaced: "Отвори играта в друг прозорец.",
         reconnecting: "Връзката прекъсна — свързваме се отново…",
         startingSolo: "Мачът ти започва…",

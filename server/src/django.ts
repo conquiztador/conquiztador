@@ -21,6 +21,9 @@ type DeckQuestion = z.infer<typeof DeckQuestion>;
 /** How many questions of each kind one match loads. */
 export const DECK_SIZE = 200;
 
+/** Shorter than the client waits for its welcome (agents.md §2.8). */
+export const DJANGO_TIMEOUT_MS = 5_000;
+
 export class NoQuestionsError extends Error {}
 
 /**
@@ -44,11 +47,17 @@ export interface AwardPlayer {
 export class HttpDjangoClient implements DjangoClient {
     constructor(
         private readonly baseUrl: string,
-        private readonly gameServerSecret: string
+        private readonly gameServerSecret: string,
+        private readonly timeoutMs = DJANGO_TIMEOUT_MS
     ) {}
 
+    /** Fails instead of hanging when Django is too slow. */
+    private fetch(path: string, init: RequestInit): Promise<Response> {
+        return fetch(`${this.baseUrl}${path}`, { ...init, signal: AbortSignal.timeout(this.timeoutMs) });
+    }
+
     async me(token: string): Promise<PublicUser | null> {
-        const response = await fetch(`${this.baseUrl}/api/users/me/`, {
+        const response = await this.fetch("/api/users/me/", {
             headers: { Authorization: `Token ${token}`, Accept: "application/json" },
         });
         if (response.status === 401 || response.status === 403) return null;
@@ -60,7 +69,7 @@ export class HttpDjangoClient implements DjangoClient {
     async deck(language: QuestionLanguage): Promise<QuestionDeck> {
         const fetchKind = async (kind: DeckQuestion["kind"]) => {
             const params = new URLSearchParams({ language, kind, count: String(DECK_SIZE) });
-            const response = await fetch(`${this.baseUrl}/api/questions/deck/?${params}`, {
+            const response = await this.fetch(`/api/questions/deck/?${params}`, {
                 headers: { ...this.serverHeaders(), Accept: "application/json" },
             });
             if (!response.ok) throw new Error(`Django /questions/deck/ returned ${response.status}`);
@@ -73,7 +82,7 @@ export class HttpDjangoClient implements DjangoClient {
     }
 
     async award(matchId: string, players: AwardPlayer[]): Promise<Record<string, number>> {
-        const response = await fetch(`${this.baseUrl}/api/points/award/`, {
+        const response = await this.fetch("/api/points/award/", {
             method: "POST",
             headers: { ...this.serverHeaders(), "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({ match_id: matchId, players }),

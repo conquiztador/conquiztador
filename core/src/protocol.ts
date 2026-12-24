@@ -379,7 +379,8 @@ export type MatchEvent =
 export type RoomLeftReason = "left" | "removed" | "closed";
 
 export type ServerMessage =
-    | { type: "welcome"; user: PublicUser }
+    /** `inRoom`: the player still has a seat; its `room` message follows. */
+    | { type: "welcome"; user: PublicUser; inRoom: boolean }
     | { type: "pong" }
     | { type: "error"; code: ErrorCode; message: string }
     | { type: "rooms"; rooms: RoomSummary[] }
