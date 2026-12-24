@@ -12,14 +12,6 @@ class AnswerInlineSerializer(serializers.ModelSerializer):
         )
 
 
-class AnswerValidationSerializer(serializers.Serializer):
-    uuid = serializers.UUIDField()
-
-
-class NumericAnswerValidationSerializer(serializers.Serializer):
-    value = serializers.FloatField()
-
-
 class AnswerWithCorrectnessSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer

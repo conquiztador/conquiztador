@@ -10,7 +10,6 @@ module.exports = {
         "^components/(.*)": "<rootDir>/src/app/components/$1",
         "^managers/(.*)": "<rootDir>/src/app/managers/$1",
         "^services/(.*)": "<rootDir>/src/app/services/$1",
-        "^models/(.*)": "<rootDir>/src/app/models/$1",
         "^utils/(.*)": "<rootDir>/src/app/utils/$1",
         "^shared/(.*)": "<rootDir>/src/app/shared/$1",
     },

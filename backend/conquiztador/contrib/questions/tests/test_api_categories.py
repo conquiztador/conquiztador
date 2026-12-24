@@ -75,3 +75,20 @@ class QuestionApiTestCase(APITestCase, TestMixin):
         self.assertEqual(
             [q["uuid"] for q in response.json()["results"]], [str(mapped.pk)]
         )
+
+    def test_malformed_category_is_rejected(self):
+        response = self.client.get(reverse("question-list"), {"category": "foo"})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("category", response.json())
+
+    def test_answers_cannot_be_checked(self):
+        question = self.create_question(kind="numeric", numeric_answer=28)
+        url = reverse("question-detail", args=[question.pk])
+
+        response = self.client.post(
+            f"{url}validate-answer/", {"value": 1}, format="json"
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertNotIn("numeric_answer", self.client.get(url).json())

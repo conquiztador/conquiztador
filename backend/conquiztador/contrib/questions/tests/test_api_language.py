@@ -34,20 +34,6 @@ class QuestionLanguageTestCase(APITestCase, TestMixin):
             numeric_answer=28,
         )
 
-    def test_random_filters_by_language(self):
-        url = reverse("question-get-random")
-        for _ in range(5):
-            response = self.client.get(
-                url, {"language": "bg", "kind": "multiple_choice"}
-            )
-            self.assertEqual(response.status_code, 200)
-            self.assertEqual(response.json()["uuid"], str(self.bg.pk))
-            self.assertEqual(response.json()["language"], "bg")
-
-    def test_random_rejects_unknown_language(self):
-        response = self.client.get(reverse("question-get-random"), {"language": "xx"})
-        self.assertEqual(response.status_code, 400)
-
     def test_list_filters_by_language(self):
         response = self.client.get(reverse("question-list"), {"language": "en"})
         self.assertEqual(response.status_code, 200)

@@ -9,8 +9,6 @@ from django.utils.translation import gettext_lazy as _
 
 from conquiztador.models import TimestampedModel
 
-from . import managers
-
 UserModel = get_user_model()
 
 
@@ -69,8 +67,6 @@ class Question(TimestampedModel):
         verbose_name=_("Category"),
     )
 
-    objects = managers.QuestionManager()
-
     class Meta:
         verbose_name = _("Question")
         verbose_name_plural = _("Questions")
@@ -120,7 +116,12 @@ class Answer(TimestampedModel):
         return reverse("questions:detail", kwargs={"pk": self.pk})
 
     def save(self, *args, **kwargs):
-        if self.is_correct and self.question.correct_answer:
+        if (
+            self.is_correct
+            and self.question.answers.filter(is_correct=True)
+            .exclude(pk=self.pk)
+            .exists()
+        ):
             raise ValueError(_("A question can only have a single correct answer"))
 
         return super().save(*args, **kwargs)
