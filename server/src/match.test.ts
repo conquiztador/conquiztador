@@ -18,7 +18,7 @@ import {
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { AwardPlayer } from "./django.js";
+import { AwardPlayer, NoQuestionsError } from "./django.js";
 import { isAborted, Match, MatchTiming } from "./match.js";
 import { Lobby, Member, RoomError } from "./rooms.js";
 
@@ -608,5 +608,63 @@ describe("match settings", () => {
         assert.deepEqual(await charges(), { "u-alice": one, "bot-2": one });
         assert.deepEqual(await charges({ mode: "none", kinds: [] }), { "u-alice": none, "bot-2": none });
         assert.deepEqual((await charges({ mode: "oneEach", kinds: ["scout"] }))["u-alice"], { ...none, scout: 1 });
+    });
+});
+
+describe("Django failures", () => {
+    const SOLO = { rounds: 1, placement: "random" as const, language: "en" as const, bots: [Difficulty.Easy] };
+
+    function lobbyWith(django: ConstructorParameters<typeof Lobby>[0]["django"]) {
+        const lobby = new Lobby({ countdownMs: 1, matchTiming: FAST, timeLimitMs: ANSWER_MS, django });
+        const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0 }, (me) => lobby.matchOf(me));
+        lobby.connect(alice);
+        return { lobby, alice };
+    }
+
+    for (const [name, error, code] of [
+        ["no questions", new NoQuestionsError("en"), "no_questions"],
+        ["Django down", new Error("ECONNREFUSED"), "internal"],
+    ] as const) {
+        it(`reports ${name} and closes the single-player room`, async () => {
+            const { lobby, alice } = lobbyWith({
+                deck: async () => {
+                    throw error;
+                },
+                award: async () => ({}),
+            });
+            const logged = console.error;
+            console.error = () => undefined;
+            try {
+                await lobby.startSolo(alice, SOLO);
+                await until(() => lobby.rooms.size === 0);
+            } finally {
+                console.error = logged;
+            }
+            const sent = alice.messages.find((m) => m.type === "error");
+            assert.equal(sent?.type === "error" && sent.code, code);
+            assert.ok(!alice.events.some((e) => e.kind === "started"));
+        });
+    }
+
+    it("retries saving points until Django accepts them", async () => {
+        let calls = 0;
+        const { lobby, alice } = lobbyWith({
+            deck: async () => DECK,
+            award: async (_, players) => {
+                if (++calls === 1) throw new Error("timeout");
+                return Object.fromEntries(players.map((p) => [p.user, 77]));
+            },
+        });
+        const logged = console.error;
+        console.error = () => undefined;
+        try {
+            await lobby.startSolo(alice, SOLO);
+            await alice.done();
+            await until(() => alice.messages.some((m) => m.type === "balance"));
+        } finally {
+            console.error = logged;
+        }
+        assert.equal(calls, 2);
+        assert.ok(alice.messages.some((m) => m.type === "balance" && m.points === 77));
     });
 });

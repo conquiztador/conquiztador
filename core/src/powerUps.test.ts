@@ -575,3 +575,35 @@ describe("GameEngine power-ups", () => {
         }
     });
 });
+
+describe("GameEngine power-up guards", () => {
+    it("rejects unknown players and kinds", () => {
+        const { engine, first } = game();
+        expect(() => engine.usePowerUp("nobody", "scout")).toThrow(/Unknown player/);
+        const s = engine.getState();
+        (s.powerUps[first] as Record<string, number>).teleport = 1;
+        setState(engine, s);
+        expect(() => engine.usePowerUp(first, "teleport" as never)).toThrow(/Unknown power-up/);
+    });
+
+    it("battle aids need an open question you haven't answered", () => {
+        const { engine, first } = game();
+        expect(() => engine.usePowerUp(first, "extraTime")).toThrow(/No question/);
+
+        engine.selectTarget(first, "b");
+        engine.submitMcq(first, wrong());
+        expect(engine.phase).toBe(GamePhase.BattleResolution);
+        expect(() => engine.usePowerUp(first, "fiftyFifty")).toThrow(/No question/);
+    });
+
+    it("battle aids are refused after you answered", () => {
+        const { engine, first, second } = game();
+        besiege(engine, first);
+        engine.selectTarget(first, "e");
+        engine.submitMcq(first, right());
+        expect(() => engine.usePowerUp(first, "extraTime")).toThrow(/Already answered/);
+        // The refused use kept its charge.
+        expect(engine.getState().powerUps[first].extraTime).toBe(1);
+        engine.submitMcq(second, wrong());
+    });
+});

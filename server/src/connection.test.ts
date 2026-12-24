@@ -1,4 +1,4 @@
-import { PROTOCOL_VERSION, PublicUser, ServerMessage } from "@conquiztador/core";
+import { ALL_POWER_UPS, Difficulty, PROTOCOL_VERSION, PublicUser, RoomView, ServerMessage } from "@conquiztador/core";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import WebSocket from "ws";
@@ -8,11 +8,13 @@ import type { DjangoClient } from "./django.js";
 import { GameServer, startGameServer } from "./server.js";
 
 const ALICE: PublicUser = { uuid: "u-alice", displayName: "alice", points: 0 };
+const BOB: PublicUser = { uuid: "u-bob", displayName: "bob", points: 0 };
 
-/** Fake Django: "good-token" is Alice, anything else is invalid. */
+/** Fake Django: "good-token" is Alice, "bob-token" Bob, "broken-token" an outage; anything else is invalid. */
 const django: DjangoClient = {
     async me(token) {
-        return token === "good-token" ? ALICE : null;
+        if (token === "broken-token") throw new Error("Django down");
+        return token === "good-token" ? ALICE : token === "bob-token" ? BOB : null;
     },
     async deck() {
         throw new Error("not used");
@@ -51,6 +53,22 @@ class Client {
     next(): Promise<ServerMessage> {
         const m = this.inbox.shift();
         return m ? Promise.resolve(m) : new Promise((resolve) => this.waiters.push(resolve));
+    }
+
+    /** Skips room updates until one matches. */
+    async roomWhere(matches: (room: RoomView) => boolean): Promise<RoomView> {
+        for (;;) {
+            const { room } = await this.nextOf("room");
+            if (matches(room)) return room;
+        }
+    }
+
+    /** Skips messages until one of `type` arrives. */
+    async nextOf<T extends ServerMessage["type"]>(type: T): Promise<Extract<ServerMessage, { type: T }>> {
+        for (;;) {
+            const m = await this.next();
+            if (m.type === type) return m as Extract<ServerMessage, { type: T }>;
+        }
     }
 }
 
@@ -140,5 +158,145 @@ describe("connection auth", () => {
         await c.closed;
         await new Promise((r) => setTimeout(r, 50));
         assert.equal(server.connections.size, 0);
+    });
+});
+
+describe("connection routing", () => {
+    let server: GameServer;
+    before(async () => {
+        server = await startGameServer({ port: 0, django, authTimeoutMs: 1000, lobby: { countdownMs: 10_000 } });
+    });
+    after(() => server.close());
+
+    async function login(token: string) {
+        const client = new Client(server.port);
+        await client.open();
+        client.send({ type: "auth", token, protocol: PROTOCOL_VERSION });
+        assert.equal((await client.next()).type, "welcome");
+        return client;
+    }
+
+    const settings = { rounds: 3, placement: "random", seats: 2, language: "en", powerUps: ALL_POWER_UPS };
+
+    it("runs a room from creation to countdown and back", async () => {
+        const alice = await login("good-token");
+        const bob = await login("bob-token");
+
+        bob.send({ type: "watchRooms" });
+        assert.deepEqual(await bob.next(), { type: "rooms", rooms: [] });
+
+        alice.send({ type: "createRoom", name: "Alice's", settings });
+        const created = (await alice.nextOf("room")).room;
+        assert.equal(created.name, "Alice's");
+        assert.equal((await bob.nextOf("rooms")).rooms.length, 1);
+
+        bob.send({ type: "unwatchRooms" });
+        bob.send({ type: "joinRoom", roomId: created.id });
+        assert.equal((await bob.nextOf("room")).room.seats[1].kind, "open");
+
+        alice.send({ type: "updateSettings", settings: { rounds: 7 } });
+        await alice.roomWhere((r) => r.settings.rounds === 7);
+
+        alice.send({ type: "lockRoom" });
+        await alice.roomWhere((r) => r.status === "countdown");
+        alice.send({ type: "unlockRoom" });
+        await alice.roomWhere((r) => r.status === "waiting");
+
+        alice.send({ type: "setSeat", index: 1, seat: { kind: "bot", difficulty: Difficulty.Hard } });
+        assert.deepEqual(await bob.nextOf("roomLeft"), { type: "roomLeft", roomId: created.id, reason: "removed" });
+
+        alice.send({ type: "leaveRoom" });
+        assert.equal((await alice.nextOf("roomLeft")).reason, "left");
+
+        alice.socket.close();
+        bob.socket.close();
+    });
+
+    it("reports room errors with their code", async () => {
+        const alice = await login("good-token");
+
+        alice.send({ type: "joinRoom", roomId: "nope" });
+        assert.equal((await alice.nextOf("error")).code, "room_not_found");
+        alice.send({ type: "leaveRoom" });
+        assert.equal((await alice.nextOf("error")).code, "not_in_room");
+
+        alice.socket.close();
+    });
+
+    it("starts single-player matches", async () => {
+        const alice = await login("good-token");
+        const logged = console.error;
+        console.error = () => undefined;
+        try {
+            // The fake Django can't serve a deck: the start fails cleanly.
+            alice.send({ type: "startSolo", settings: { rounds: 1, placement: "random", language: "en", powerUps: ALL_POWER_UPS, bots: [Difficulty.Easy] } });
+            assert.equal((await alice.nextOf("error")).code, "internal");
+        } finally {
+            console.error = logged;
+        }
+        alice.socket.close();
+    });
+
+    it("refuses a second auth", async () => {
+        const alice = await login("good-token");
+
+        alice.send({ type: "auth", token: "good-token", protocol: PROTOCOL_VERSION });
+
+        assert.equal((await alice.nextOf("error")).code, "bad_message");
+        alice.socket.close();
+    });
+
+    it("refuses binary messages", async () => {
+        const alice = await login("good-token");
+
+        alice.socket.send(Buffer.from([1, 2, 3]), { binary: true });
+
+        assert.equal((await alice.nextOf("error")).code, "bad_message");
+        alice.socket.close();
+    });
+
+    it("closes the older connection when a user connects again", async () => {
+        const first = await login("good-token");
+        const second = await login("good-token");
+
+        assert.equal((await first.nextOf("error")).code, "replaced");
+        assert.equal(await first.closed, CloseCode.replaced);
+
+        second.send({ type: "ping" });
+        assert.equal((await second.next()).type, "pong");
+        second.socket.close();
+    });
+
+    it("closes when the accounts service is down", async () => {
+        const c = new Client(server.port);
+        await c.open();
+        const logged = console.error;
+        console.error = () => undefined;
+        try {
+            c.send({ type: "auth", token: "broken-token", protocol: PROTOCOL_VERSION });
+            assert.equal(((await c.next()) as { code: string }).code, "internal");
+            assert.equal(await c.closed, CloseCode.authFailed);
+        } finally {
+            console.error = logged;
+        }
+    });
+});
+
+describe("http", () => {
+    let server: GameServer;
+    before(async () => {
+        server = await startGameServer({ port: 0, django, authTimeoutMs: 1000 });
+    });
+    after(() => server.close());
+
+    it("answers the health check", async () => {
+        const response = await fetch(`http://127.0.0.1:${server.port}/health`);
+        assert.equal(response.status, 200);
+        assert.deepEqual(await response.json(), { ok: true });
+    });
+
+    it("404s anything else", async () => {
+        const response = await fetch(`http://127.0.0.1:${server.port}/`);
+        assert.equal(response.status, 404);
     });
 });

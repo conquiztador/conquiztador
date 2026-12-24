@@ -1,0 +1,14 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: master
+  - event: manual
+
+steps:
+  - name: test
+    image: python:3.12
+    directory: backend
+    commands:
+      - pip install pipenv
+      - pipenv install --deploy --system
+      - python manage.py test

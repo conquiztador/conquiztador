@@ -1,4 +1,7 @@
+import json
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from django.core.management import call_command
 from django.test import override_settings
@@ -97,6 +100,38 @@ class SeedQuestionsTestCase(APITestCase):
         first = Question.objects.count()
         call_command("seed_questions", stdout=StringIO())
         self.assertEqual(Question.objects.count(), first)
+
+    def test_seed_updates_rows_from_an_edited_file(self):
+        def seed(text, answers):
+            path = Path(self.tmp.name) / "seed.json"
+            path.write_text(json.dumps({"questions": [{
+                "id": "q1", "language": "bg", "kind": "multiple_choice",
+                "category": "История", "text": text, "answers": answers,
+            }]}), encoding="utf-8")
+            out = StringIO()
+            call_command("seed_questions", file=str(path), stdout=out)
+            return out.getvalue()
+
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+        self.assertIn("1 created, 0 updated", seed("Old?", ["A", "B"]))
+        self.assertIn("0 created, 1 updated", seed("New?", ["C", "D", "E"]))
+
+        question = Question.objects.get()
+        self.assertEqual(question.text, "New?")
+        self.assertEqual(question.language, "bg")
+        self.assertEqual(question.correct_answer.text, "C")
+        self.assertEqual(question.answers.count(), 3)
+        self.assertEqual([c.name for c in question.categories.all()], ["История"])
+
+    def test_seed_numeric_questions(self):
+        call_command("seed_questions", stdout=StringIO())
+
+        numeric = Question.objects.filter(kind=Question.Kind.NUMERIC)
+        self.assertTrue(numeric.exists())
+        self.assertFalse(numeric.filter(numeric_answer__isnull=True).exists())
+        self.assertFalse(numeric.filter(answers__isnull=False).exists())
 
         for language in ("en", "bg"):
             questions = Question.objects.filter(language=language)

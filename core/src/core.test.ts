@@ -574,3 +574,73 @@ describe("GameEngine", () => {
         }
     });
 });
+
+describe("GameEngine rule guards", () => {
+    it("rejects duplicate player ids and zero rounds", () => {
+        const twins = humans({
+            players: [
+                { id: "p", name: "A", kind: "human" },
+                { id: "p", name: "B", kind: "human" },
+            ],
+        });
+        expect(() => new GameEngine(twins, LINE, questions)).toThrow(
+            /unique/
+        );
+        expect(
+            () => new GameEngine(humans({ rounds: 0 }), LINE, questions)
+        ).toThrow(/Rounds/);
+    });
+
+    /** p1 attacks p2's land at d with both answering right: a tie-breaker. */
+    function tieBreaker() {
+        const { engine, first, second } = draftedGame();
+        const s = engine.getState();
+        for (const id of ["b", "c"]) s.territories[id].ownerId = first;
+        s.territories.d.ownerId = second;
+        setState(engine, s);
+        engine.selectTarget(first, "d");
+        engine.submitMcq(first, right());
+        engine.submitMcq(second, right());
+        expect(engine.phase).toBe(GamePhase.BattleNumeric);
+        return { engine, first, second };
+    }
+
+    it("rejects a second tie-breaker answer", () => {
+        const { engine, first } = tieBreaker();
+        engine.submitNumeric(first, { value: 1, responseTimeMs: 1 });
+        expect(() =>
+            engine.submitNumeric(first, { value: 2, responseTimeMs: 1 })
+        ).toThrow(/Already answered/);
+    });
+
+    it("rejects a second multiple-choice answer while the other side thinks", () => {
+        const { engine, first, second } = draftedGame();
+        const s = engine.getState();
+        for (const id of ["b", "c"]) s.territories[id].ownerId = first;
+        s.territories.d.ownerId = second;
+        setState(engine, s);
+        engine.selectTarget(first, "d");
+        engine.submitMcq(first, right());
+        expect(() => engine.submitMcq(first, wrong())).toThrow(
+            /Already answered/
+        );
+    });
+
+    it("expiring the tie-breaker timer counts missing answers as none", () => {
+        const { engine, first } = tieBreaker();
+        engine.submitNumeric(first, { value: 100, responseTimeMs: 1000 });
+
+        engine.expireTimer();
+
+        expect(engine.getState().battle.numericAnswers.defender).toMatchObject(
+            { value: null }
+        );
+        expect(engine.getState().battle.result.winner).toBe("attacker");
+    });
+
+    it("has no timer to expire and nothing to continue outside their phases", () => {
+        const { engine } = draftedGame();
+        expect(() => engine.expireTimer()).toThrow(/No active question/);
+        expect(() => engine.continue()).toThrow(/Cannot continue/);
+    });
+});

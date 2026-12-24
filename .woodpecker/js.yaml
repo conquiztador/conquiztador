@@ -1,0 +1,29 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: master
+  - event: manual
+
+steps:
+  - name: install
+    image: node:24
+    commands:
+      - npm ci
+
+  - name: typecheck
+    image: node:24
+    depends_on: [install]
+    commands:
+      - npm run typecheck
+
+  - name: lint
+    image: node:24
+    depends_on: [install]
+    commands:
+      - npm run linter-check --workspace app
+
+  - name: test
+    image: node:24
+    depends_on: [install]
+    commands:
+      - npm test

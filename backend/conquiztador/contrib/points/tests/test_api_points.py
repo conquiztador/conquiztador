@@ -91,6 +91,36 @@ class AwardPointsTestCase(APITestCase, TestMixin):
         ]}])
         self.assertEqual(self.award(dup).status_code, 400)
 
+    def test_skips_zero_amounts(self):
+        data = self.payload(players=[{"user": str(self.alice.uuid), "entries": [
+            {"reason": "correct_answer", "count": 0, "amount": 0},
+            {"reason": "victory", "count": 1, "amount": 200},
+        ]}])
+
+        response = self.award(data)
+
+        self.assertEqual(response.json()["balances"], {str(self.alice.uuid): 200})
+        self.assertEqual(
+            list(PointsEntry.objects.values_list("reason", flat=True)), ["victory"]
+        )
+
+    def test_a_new_reason_for_the_same_match_still_pays(self):
+        self.award(self.payload())
+        extra = self.payload(players=[{"user": str(self.bob.uuid), "entries": [
+            {"reason": "region_taken", "count": 2, "amount": 50},
+            {"reason": "capital_hit", "count": 1, "amount": 40},
+        ]}])
+
+        response = self.award(extra)
+
+        self.assertEqual(response.json()["balances"], {str(self.bob.uuid): 90})
+
+    def test_entries_describe_themselves(self):
+        self.award(self.payload())
+        entry = PointsEntry.objects.get(user=self.alice, reason="victory")
+
+        self.assertEqual(str(entry), "alice@example.com +200 (victory)")
+
 
 @override_settings(GAME_SERVER_SECRET=SECRET)
 class LedgerAndMeTestCase(APITestCase, TestMixin):
@@ -111,6 +141,16 @@ class LedgerAndMeTestCase(APITestCase, TestMixin):
         self.assertEqual(response.status_code, 200)
         reasons = [e["reason"] for e in response.json()["results"]]
         self.assertEqual(reasons, ["victory"])
+
+    def test_ledger_entries_carry_their_details(self):
+        self.client.force_authenticate(self.user)
+
+        entry = self.client.get(reverse("points-list")).json()["results"][0]
+
+        self.assertEqual(
+            set(entry), {"uuid", "match_id", "reason", "count", "amount", "created_at"}
+        )
+        self.assertEqual((entry["count"], entry["amount"]), (1, 100))
 
     def test_ledger_requires_login(self):
         self.assertIn(self.client.get(reverse("points-list")).status_code, (401, 403))
