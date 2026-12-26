@@ -1,0 +1,206 @@
+# The category tree: slug | English | Bulgarian. Two more spaces of indent = one level down.
+history | History | История
+  ancient-history | Ancient History | Древна история
+    ancient-near-east | Ancient Near East | Древен Близък изток
+      mesopotamia | Mesopotamia | Месопотамия
+      ancient-persia | Ancient Persia | Древна Персия
+    ancient-egypt | Ancient Egypt | Древен Египет
+    ancient-greece | Ancient Greece | Древна Гърция
+      persian-wars | Persian Wars | Гръко-персийски войни
+      peloponnesian-war | Peloponnesian War | Пелопонеска война
+      alexander-the-great | Alexander the Great | Александър Велики
+      hellenistic-age | Hellenistic Age | Елинистическа епоха
+      athens | Ancient Athens | Древна Атина
+      sparta | Sparta | Спарта
+    ancient-rome | Ancient Rome | Древен Рим
+      punic-wars | Punic Wars | Пунически войни
+      roman-republic | Roman Republic | Римска република
+      roman-empire | Roman Empire | Римска империя
+        roman-provinces | Roman Provinces | Римски провинции
+      roman-army | Roman Army | Римска армия
+      roman-society | Roman Society and Daily Life | Римско общество и бит
+    thracians | Thracians | Траки
+    ancient-asia | Ancient India and China | Древна Индия и Китай
+    migration-period | Migration Period | Велико преселение на народите
+  medieval-history | Medieval History | Средновековна история
+    byzantium | Byzantium | Византия
+    crusades | Crusades | Кръстоносни походи
+    vikings | Vikings | Викинги
+    mongol-empire | Mongol Empire | Монголска империя
+    hundred-years-war | Hundred Years' War | Стогодишна война
+    medieval-islam | Medieval Islamic World | Средновековен ислямски свят
+    medieval-britain | Medieval Britain and Ireland | Средновековна Британия и Ирландия
+    medieval-balkans | Medieval Balkans | Средновековни Балкани
+    medieval-iberia | Medieval Iberia | Средновековна Иберия
+    medieval-empires | Franks and the Holy Roman Empire | Франки и Свещена Римска империя
+    knights-and-castles | Knights and Castles | Рицари и замъци
+  bulgarian-history | Bulgarian History | Българска история
+    first-bulgarian-empire | First Bulgarian Empire | Първо българско царство
+    second-bulgarian-empire | Second Bulgarian Empire | Второ българско царство
+    ottoman-bulgaria | Bulgaria under Ottoman Rule | България под османска власт
+    bulgarian-revival | Bulgarian National Revival | Българско възраждане
+    third-bulgarian-state | Modern Bulgaria | Нова българска история
+  early-modern-history | Early Modern History | Ранна модерна история
+    age-of-discovery | Age of Discovery | Велики географски открития
+    ottoman-empire | Ottoman Empire | Османска империя
+    french-revolution | French Revolution | Френска революция
+    napoleonic-wars | Napoleonic Wars | Наполеонови войни
+    reformation | Reformation and Wars of Religion | Реформация и религиозни войни
+  modern-history | Modern History | Нова и съвременна история
+    nineteenth-century | 19th Century | XIX век
+    balkan-wars | Balkan Wars | Балкански войни
+    world-war-1 | World War I | Първа световна война
+    world-war-2 | World War II | Втора световна война
+    cold-war | Cold War | Студена война
+    interwar-period | Interwar Period | Период между световните войни
+  american-history | History of the Americas | История на Америка
+    pre-columbian-america | Pre-Columbian America | Доколумбова Америка
+    us-history | History of the United States | История на САЩ
+  asian-history | History of Asia | История на Азия
+  african-history | History of Africa | История на Африка
+  wars-and-battles | Wars and Battles | Войни и битки
+  rulers | Rulers and Leaders | Владетели и лидери
+  british-history | British History | Британска история
+  russian-history | Russian History | Руска история
+  treaties | Treaties and Alliances | Договори и съюзи
+  archaeology | Archaeology | Археология
+  explorers | Explorers | Изследователи и мореплаватели
+geography | Geography | География
+  physical-geography | Physical Geography | Физическа география
+    mountains | Mountains and Volcanoes | Планини и вулкани
+      volcanoes | Volcanoes | Вулкани
+    rivers-and-lakes | Rivers and Lakes | Реки и езера
+      lakes | Lakes | Езера
+      rivers | Rivers | Реки
+    seas-and-oceans | Seas and Oceans | Морета и океани
+      straits | Straits | Протоци
+    islands | Islands | Острови
+    deserts-and-climate | Deserts and Climate | Пустини и климат
+    protected-areas | National Parks and Reserves | Национални паркове и резервати
+  countries | Countries | Държави
+    capitals | Capitals | Столици
+    flags-and-symbols | Flags and Symbols | Знамена и символи
+    borders | Borders | Граници
+    provinces-and-regions | Provinces and Regions | Области и провинции
+  cities | Cities | Градове
+    place-names | Old and New Place Names | Стари и нови имена на места
+  landmarks | Landmarks | Забележителности
+    bridges-and-canals | Bridges, Tunnels and Canals | Мостове, тунели и канали
+  bulgarian-geography | Geography of Bulgaria | География на България
+  europe | Europe | Европа
+    balkans | Balkans | Балкани
+  asia | Asia | Азия
+  africa | Africa | Африка
+  north-america | North America | Северна Америка
+  south-america | South America | Южна Америка
+  oceania | Oceania | Океания
+  polar-regions | Polar Regions | Полярни области
+  geographic-terms | Geographic Terms | Географски термини
+  maps-and-coordinates | Maps, Coordinates and Time Zones | Карти, координати и часови зони
+science | Science | Наука
+  physics | Physics | Физика
+    units-of-measurement | Units of Measurement | Мерни единици
+    electricity-and-magnetism | Electricity and Magnetism | Електричество и магнетизъм
+  chemistry | Chemistry | Химия
+    elements | Chemical Elements | Химични елементи
+  biology | Biology | Биология
+    animals | Animals | Животни
+      mammals | Mammals | Бозайници
+      birds | Birds | Птици
+      sea-life | Sea Life | Морски живот
+      insects-and-spiders | Insects and Spiders | Насекоми и паяци
+    plants | Plants | Растения
+    human-body | Human Body and Medicine | Човешко тяло и медицина
+      medicine | Diseases and Medicine | Болести и медицина
+    genetics-and-evolution | Genetics and Evolution | Генетика и еволюция
+  astronomy | Astronomy | Астрономия
+    solar-system | Solar System | Слънчева система
+    space-exploration | Space Exploration | Изследване на Космоса
+  mathematics | Mathematics | Математика
+  earth-science | Earth Science | Науки за Земята
+    prehistoric-life | Prehistoric Life | Праисторически живот
+    minerals-and-rocks | Minerals and Rocks | Минерали и скали
+    weather | Weather and Atmosphere | Време и атмосфера
+  technology | Technology | Технологии
+    computing | Computing | Компютри
+    inventions | Inventions | Изобретения
+  scientists | Scientists | Учени
+  bulgarian-science | Bulgarian Science | Българска наука
+culture | Culture | Култура
+  music | Music | Музика
+    classical-music | Classical Music and Opera | Класическа музика и опера
+    popular-music | Popular Music | Популярна музика
+      eurovision | Eurovision | Евровизия
+    musical-instruments | Musical Instruments | Музикални инструменти
+  visual-arts | Visual Arts | Изобразително изкуство
+    painting | Painting | Живопис
+    sculpture | Sculpture | Скулптура
+    museums | Museums and Galleries | Музеи и галерии
+  architecture | Architecture | Архитектура
+  film-and-tv | Film and Television | Кино и телевизия
+    animation | Animation | Анимация
+    television | Television | Телевизия
+  theatre-and-dance | Theatre and Dance | Театър и танц
+  sports | Sports | Спорт
+    football | Football | Футбол
+    olympics | Olympic Games | Олимпийски игри
+    bulgarian-sport | Bulgarian Sport | Български спорт
+    winter-sports | Winter Sports | Зимни спортове
+    athletics | Athletics | Лека атлетика
+  mythology | Mythology | Митология
+    greek-mythology | Greek Mythology | Гръцка митология
+    norse-mythology | Norse Mythology | Скандинавска митология
+  religion | Religion | Религия
+    christianity | Christianity | Християнство
+  food-and-drink | Food and Drink | Храна и напитки
+    drinks | Drinks | Напитки
+  traditions | Traditions and Festivals | Традиции и празници
+  languages | Languages | Езици
+  games | Games | Игри
+    chess | Chess | Шахмат
+    video-games | Video Games | Видеоигри
+  bulgarian-culture | Bulgarian Culture | Българска култура
+    bulgarian-music | Bulgarian Music | Българска музика
+    bulgarian-film | Bulgarian Film and Theatre | Българско кино и театър
+    bulgarian-art | Bulgarian Art and Architecture | Българско изкуство и архитектура
+    bulgarian-folklore | Bulgarian Folklore and Customs | Български фолклор и обичаи
+  fashion | Fashion | Мода
+literature | Literature | Литература
+  bulgarian-literature | Bulgarian Literature | Българска литература
+    ivan-vazov | Ivan Vazov | Иван Вазов
+    hristo-botev | Hristo Botev | Христо Ботев
+    old-bulgarian-literature | Old Bulgarian Literature | Старобългарска литература
+  ancient-literature | Ancient Literature | Антична литература
+    homer | Homer | Омир
+  english-literature | British and Irish Literature | Британска и ирландска литература
+    shakespeare | Shakespeare | Шекспир
+  american-literature | American Literature | Американска литература
+  french-literature | French Literature | Френска литература
+  russian-literature | Russian Literature | Руска литература
+  german-literature | German-language Literature | Немскоезична литература
+  spanish-literature | Spanish and Latin American Literature | Испанска и латиноамериканска литература
+  italian-literature | Italian Literature | Италианска литература
+  world-literature | World Literature | Световна литература
+    scandinavian-literature | Scandinavian Literature | Скандинавска литература
+    east-european-literature | Central and Eastern European Literature | Литература на Централна и Източна Европа
+    asian-literature | Asian Literature | Азиатска литература
+  poetry | Poetry | Поезия
+  drama | Drama | Драма
+  novels | Novels | Романи
+  childrens-literature | Children's Literature | Детска литература
+    fairy-tales | Fairy Tales and Fables | Приказки и басни
+  fantasy-and-sci-fi | Fantasy and Science Fiction | Фентъзи и научна фантастика
+    fantasy | Fantasy | Фентъзи
+      tolkien | Tolkien | Толкин
+      harry-potter | Harry Potter | Хари Потър
+    science-fiction | Science Fiction | Научна фантастика
+  crime-fiction | Crime Fiction | Криминална литература
+    sherlock-holmes | Sherlock Holmes | Шерлок Холмс
+    agatha-christie | Agatha Christie | Агата Кристи
+  literary-characters | Literary Characters | Литературни герои
+  literary-terms | Literary Terms | Литературни термини
+  literary-awards | Literary Awards | Литературни награди
+  epics | Epics | Епоси
+  short-stories | Short Stories | Разкази и новели
+  writers | Writers' Lives | Животът на писателите
+  medieval-literature | Medieval Literature | Средновековна литература

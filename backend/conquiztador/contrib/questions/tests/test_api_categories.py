@@ -37,7 +37,17 @@ class CategoryApiTestCase(APITestCase, TestMixin):
         data = response.json()
         self.assertEqual(data["name"], "Geography")
         self.assertEqual(data["language"], "en")
+        self.assertIsNone(data["parent"])
         self.assertEqual(data["url"], response.wsgi_request.build_absolute_uri(url))
+
+    def test_subcategories_name_their_parent(self):
+        capitals = self.create_category(name="Capitals", language="en")
+        capitals.parent = self.en
+        capitals.save()
+
+        response = self.client.get(reverse("category-detail", args=[capitals.pk]))
+
+        self.assertEqual(response.json()["parent"], str(self.en.pk))
 
     def test_is_read_only(self):
         response = self.client.post(
