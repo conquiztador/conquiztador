@@ -4,7 +4,6 @@
       "src/*": ["./src/*"],
       "assets/*": ["./public/assets/*"],
       "app/*": ["./src/app/*"],
-      "components/*": ["./src/app/components/*"],
       "managers/*": ["./src/app/managers/*"],
       "services/*": ["./src/app/services/*"],
       "utils/*": ["./src/app/utils/*"],

@@ -7,7 +7,6 @@ module.exports = {
         "^src/(.*)": "<rootDir>/src/$1",
         "^assets/(.*)": "<rootDir>/public/assets/$1",
         "^app/(.*)": "<rootDir>/src/app/$1",
-        "^components/(.*)": "<rootDir>/src/app/components/$1",
         "^managers/(.*)": "<rootDir>/src/app/managers/$1",
         "^services/(.*)": "<rootDir>/src/app/services/$1",
         "^utils/(.*)": "<rootDir>/src/app/utils/$1",
