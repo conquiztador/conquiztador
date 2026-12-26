@@ -284,10 +284,28 @@
     font-weight: 700;
 }
 
+/* A scene fills the card behind the header and the announcement. */
+.battle-box.staged {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.staged > :not(.scene) {
+    position: relative;
+}
+.staged .battle-sub,
+.staged .battle-versus > .icon {
+    color: #fff;
+}
+.staged .battle-sub.siege {
+    color: var(--gold);
+}
 .battle-announce {
     margin: auto;
-    padding-bottom: 32px;
-    font-size: 30px;
+    padding-bottom: min(28vh, 210px);
+    font-size: 34px;
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -446,7 +464,7 @@
     justify-content: center;
     gap: 20px;
     margin: auto;
-    padding-bottom: 32px;
+    padding-bottom: min(28vh, 210px);
 }
 .clash .chip {
     width: 84px;

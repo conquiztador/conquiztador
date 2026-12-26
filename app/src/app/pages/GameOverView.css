@@ -1,3 +1,13 @@
+.staged-screen .scene {
+    position: fixed;
+}
+/* The corner controls sit on the scene. */
+body:has(.staged-screen) .corner-button {
+    color: #fff;
+}
+.staged-screen .card {
+    position: relative;
+}
 .game-over {
     max-width: 440px;
     margin: auto;

@@ -6,9 +6,10 @@ import {
 } from "@conquiztador/core";
 import { sfx } from "app/audio/sfx";
 import type { Messages } from "app/i18n";
+import type { SceneKind } from "app/ui/Scene";
 import { createStore } from "app/ui/store";
 
-import { COLORS, wait } from "../ui";
+import { wait } from "../ui";
 import { applyEffect, NO_AIDS, QuestionAids } from "../powerUpRules";
 
 export interface Combatant {
@@ -57,7 +58,11 @@ export const answerLimitMs = (t: Timed) => t.limitMs + t.aids.bonusMs;
 
 export type BattleStep =
     | { kind: "header" }
-    | { kind: "announce"; text: (m: Messages) => string; color: number }
+    | {
+          kind: "announce";
+          text: (m: Messages) => string;
+          scene: SceneKind;
+      }
     | (Timed & {
           kind: "mcq";
           question: PublicMcq;
@@ -131,11 +136,11 @@ export class BattleOverlay {
     /** Big centred announcement inside the panel (e.g. siege chain). */
     async announce(
         text: (m: Messages) => string,
-        color: number = COLORS.gold,
+        scene: SceneKind = "radar",
         ms = 1300,
         chime = true
     ) {
-        this.setStep({ kind: "announce", text, color });
+        this.setStep({ kind: "announce", text, scene });
         if (chime) sfx.announce();
         await wait(300 + ms);
     }

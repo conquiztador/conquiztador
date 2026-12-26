@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { POINT_VALUES, Side } from "@conquiztador/core";
 import { formatNumber, Messages, playerName, useMessages } from "app/i18n";
 import { Icon } from "app/ui/Icon";
+import { Scene } from "app/ui/Scene";
 import { css } from "app/ui/store";
 
 import {
@@ -27,9 +28,30 @@ export function BattleOverlayView() {
     const { info, step, seq, onAnswer } = battleStore.use();
     if (!info) return null;
 
+    const scene =
+        step?.kind === "announce"
+            ? step.scene
+            : step?.kind === "header" && info.chainIndex === 1
+            ? "versus"
+            : null;
     return (
         <div className="battle-dim">
-            <div className="battle-box" key={info.targetId}>
+            <div
+                className={`battle-box${scene ? " staged" : ""}`}
+                key={info.targetId}
+            >
+                {scene && (
+                    <Scene
+                        key={scene}
+                        kind={scene}
+                        color={css(
+                            scene === "defended"
+                                ? info.defender.color
+                                : info.attacker.color
+                        )}
+                        rival={css(info.defender.color)}
+                    />
+                )}
                 <Header info={info} />
                 <div className="battle-body" key={seq}>
                     <Step info={info} step={step} onAnswer={onAnswer} />
@@ -62,14 +84,7 @@ function StepInner({
         case "header":
             return info.chainIndex === 1 ? <Clash info={info} /> : null;
         case "announce":
-            return (
-                <div
-                    className="battle-announce"
-                    style={{ color: css(step.color) }}
-                >
-                    {step.text(m)}
-                </div>
-            );
+            return <div className="battle-announce">{step.text(m)}</div>;
         case "mcq":
             return <Mcq info={info} step={step} onAnswer={onAnswer} />;
         case "numeric":

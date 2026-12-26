@@ -32,6 +32,7 @@ import {
     who,
 } from "app/i18n";
 import { COLORS, PLAYER_COLORS, wait } from "app/game/ui";
+import type { SceneKind } from "app/ui/Scene";
 import { gameClient } from "app/multiplayer/GameClient";
 import { sfx } from "app/audio/sfx";
 
@@ -49,7 +50,7 @@ const MAP_LABEL_FONT = 11;
 /** Your attack line reaching the target. */
 const ATTACK_MS = 450;
 /** The result in words, before the map shows it. */
-const RESULT_TEXT_MS = 800;
+const RESULT_TEXT_MS = 1200;
 /** Leave the server's pause a little slack so we never fall behind. */
 const SLACK_MS = 100;
 /**
@@ -283,7 +284,7 @@ export class ConquestPage extends Page {
                 if (this.battleInfo && !late)
                     await this.overlay.announce(
                         (m) => m.status.tieBreaker,
-                        COLORS.gold,
+                        "radar",
                         MATCH_TIMING.tieBreakerMs - 300 - SLACK_MS
                     );
                 return;
@@ -744,7 +745,7 @@ export class ConquestPage extends Page {
         if (e.chainIndex > 1) {
             await this.overlay.announce(
                 (m) => m.status.siegeContinues(e.chainIndex),
-                COLORS.gold,
+                "radar",
                 MATCH_TIMING.chainAnnounceMs - 300 - SLACK_MS
             );
         }
@@ -780,38 +781,30 @@ export class ConquestPage extends Page {
                 ? { name: m.players.neutral, you: false }
                 : who({ id: c.id, name: c.name });
         let text: Text;
-        let color: number = COLORS.gold;
+        let scene: SceneKind = "strike";
         if (r.winner === "defender") {
             text = (m) => m.status.holds(whoIs(defender, m), m.regions[region]);
-            color =
-                humanSide === "defender"
-                    ? COLORS.correct
-                    : humanSide
-                    ? COLORS.wrong
-                    : COLORS.text;
+            scene = humanSide === "attacker" ? "fallen" : "defended";
         } else if (r.eliminatedPlayerId) {
             const eliminated = this.player(r.eliminatedPlayerId);
             text = (m) => m.status.capitalCaptured(who(eliminated));
+            scene = humanSide === "defender" ? "fallen" : "capital";
         } else if (r.captured) {
             text = (m) =>
                 m.status.conquers(whoIs(attacker, m), m.regions[region]);
-            color =
-                humanSide === "attacker"
-                    ? COLORS.correct
-                    : humanSide
-                    ? COLORS.wrong
-                    : COLORS.text;
+            scene = humanSide === "defender" ? "fallen" : "conquer";
         } else if (r.wallBroken) {
             text = (m) => m.status.wallBreached;
         } else {
             const hp = r.targetHpAfter;
             text = (m) => m.status.capitalHit(hp);
         }
-        if (color === COLORS.correct) sfx.conquer();
-        else if (color === COLORS.wrong) sfx.defeat();
+        if (scene === "fallen") sfx.defeat();
+        else if (humanSide && (scene === "conquer" || scene === "defended"))
+            sfx.conquer();
         else sfx.impact();
         const id = this.matchId;
-        await this.overlay.announce(text, color, RESULT_TEXT_MS, false);
+        await this.overlay.announce(text, scene, RESULT_TEXT_MS, false);
         if (id !== this.matchId) return;
         this.overlay.close();
         this.battleInfo = null;

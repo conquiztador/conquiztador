@@ -6,6 +6,7 @@ import { PLAYER_COLORS } from "app/game/ui";
 import { formatNumber, playerName, useMessages } from "app/i18n";
 import { Icon } from "app/ui/Icon";
 import { prefersCalm, useCountUp } from "app/ui/motion";
+import { Scene } from "app/ui/Scene";
 import { createStore, css } from "app/ui/store";
 import "./GameOverView.css";
 
@@ -98,7 +99,11 @@ export function GameOverView() {
         action();
     };
     return (
-        <main className="screen">
+        <main className="screen staged-screen">
+            <Scene
+                kind={won(you) ? "victory" : "defeat"}
+                color={ranked.find((p) => p.id === you)?.color}
+            />
             {won(you) && !prefersCalm() && <Confetti />}
             <div className="card game-over">
                 <h1>{title}</h1>

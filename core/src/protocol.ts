@@ -141,7 +141,7 @@ export const MATCH_TIMING = {
     tieBreakerMs: 1_100,
     numericRevealMs: 2_700,
     /** The result in words, then on the map (conquest, hit or defence). */
-    resultMs: 2_700,
+    resultMs: 3_100,
     roundEndMs: 1_400,
 } as const;
 
