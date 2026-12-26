@@ -97,33 +97,52 @@ test("plays a single-player match from the menu to the game over screen", async 
     expect(errors).toEqual([]);
 });
 
-test("plays a medieval match on a historic map, in medieval style", async ({
-    page,
-}) => {
-    const errors = await openMenu(page);
-    const root = page.locator("html");
+const HISTORIC_MODES = [
+    {
+        era: "medieval",
+        mode: "Medieval mode",
+        map: "British Isles",
+        about: /Saxon, Welsh, Gaelic/,
+        round: "Campaign 1/1",
+        over: "The war is over",
+    },
+    {
+        era: "ancient",
+        mode: "Ancient mode",
+        map: "Greek world",
+        about: /city-states, islands and kingdoms/,
+        round: "Year 1/1",
+        over: "Peace at last",
+    },
+];
+for (const { era, mode, map, about, round, over } of HISTORIC_MODES)
+    test(`plays a match on a historic map, in ${era} style`, async ({
+        page,
+    }) => {
+        const errors = await openMenu(page);
+        const root = page.locator("html");
 
-    await page.getByRole("button", { name: "Medieval mode" }).click();
-    await expect(
-        page.getByRole("heading", { name: "Medieval mode" })
-    ).toBeVisible();
-    await expect(root).toHaveAttribute("data-era", "medieval");
-    await page.getByRole("button", { name: "British Isles" }).click();
-    await expect(page.getByText(/Saxon, Welsh, Gaelic/)).toBeVisible();
-    await startShortMatch(page);
+        await page.getByRole("button", { name: mode }).click();
+        await expect(page.getByRole("heading", { name: mode })).toBeVisible();
+        await expect(root).toHaveAttribute("data-era", era);
+        await page.getByRole("button", { name: map }).click();
+        await expect(page.getByText(about)).toBeVisible();
+        await startShortMatch(page);
 
-    await expect(page.getByText("Campaign 1/1")).toBeVisible({
-        timeout: 15_000,
+        await expect(page.getByText(round)).toBeVisible({
+            timeout: 15_000,
+        });
+        await expect(page.locator(".battle-box")).toBeVisible({
+            timeout: 30_000,
+        });
+        expect(await playUntilGameOver(page, over)).toBeGreaterThan(0);
+
+        await expect(page.locator(".game-over-list li")).toHaveCount(2, {
+            timeout: 10_000,
+        });
+        await page.getByRole("button", { name: "Main menu" }).click();
+
+        // The menu is back in the classic style.
+        await expect(root).toHaveAttribute("data-era", "modern");
+        expect(errors).toEqual([]);
     });
-    await expect(page.locator(".battle-box")).toBeVisible({ timeout: 30_000 });
-    expect(await playUntilGameOver(page, "The war is over")).toBeGreaterThan(0);
-
-    await expect(page.locator(".game-over-list li")).toHaveCount(2, {
-        timeout: 10_000,
-    });
-    await page.getByRole("button", { name: "Main menu" }).click();
-
-    // The menu is back in the classic style.
-    await expect(root).toHaveAttribute("data-era", "modern");
-    expect(errors).toEqual([]);
-});

@@ -1,7 +1,11 @@
 import {
+    Arrows,
     At,
+    Crows,
     dice,
     GROUND,
+    Horse,
+    INK,
     place,
     RAIN,
     SceneSet,
@@ -9,8 +13,6 @@ import {
     SPARK,
     W,
 } from "./parts";
-
-const INK = "#120d0c";
 
 const PALETTES: SceneSet["palettes"] = {
     versus: ["#1b1a2e", "#6a4a4a", "#e8b57a", "#443446", "#1c161d"],
@@ -134,10 +136,7 @@ function Knight({ color, rim, ...at }: At & { color: string; rim: string }) {
     return (
         <g transform={place(at)}>
             <g fill={INK}>
-                <path d="M-72-80C-96-84-108-60-116-36-100-44-88-52-70-62Z" />
-                <path d="M-62-56-88-34-104-6-94-2-78-26-46-42ZM-46-50-58-26-76 0H-64L-46-20-28-44Z" />
-                <path d="M40-50 72-34 92-46 98-40 74-22 34-36ZM54-56 88-52 104-70 111-66 94-42 50-42Z" />
-                <path d="M-74-78C-54-94 14-88 40-94 52-118 66-138 84-144L88-156 95-142C108-134 118-118 124-108L116-98C106-102 98-104 90-104 84-80 74-56 56-46 20-38-24-38-52-44-76-52-80-68-74-78Z" />
+                <Horse />
             </g>
             {/* the horse's cloth, in the lord's colour */}
             <path
@@ -303,25 +302,6 @@ const Crown = ({ rim, ...at }: At & { rim: string }) => (
     </g>
 );
 
-/** Three crows circling. */
-const Crows = ({ x, y }: At) => (
-    <g transform={`translate(${x} ${y})`} fill={INK}>
-        <g className="scene-hover">
-            {[
-                "",
-                "translate(58 -34) scale(0.8)",
-                "translate(-52 -26) scale(0.7)",
-            ].map((t) => (
-                <path
-                    key={t}
-                    transform={t}
-                    d="M0 0C8-14 20-16 30-6 40-16 52-14 60 0 48-7 38-4 31 7 22-4 12-7 0 0Z"
-                />
-            ))}
-        </g>
-    </g>
-);
-
 /** Knights, castles and siege engines. */
 export const medieval: SceneSet = {
     palettes: PALETTES,
@@ -437,29 +417,7 @@ export const medieval: SceneSet = {
             <>
                 <Castle x={400} y={544} scale={1.18} rim={light} />
                 <Banner x={400} y={288} scale={0.8} color={color} />
-                {[
-                    ["M330 372C270 270 190 270 96 372", 96, 372, 135],
-                    ["M322 392C260 310 200 320 140 440", 140, 440, 118],
-                    ["M470 372C530 270 610 270 704 372", 704, 372, 45],
-                    ["M478 392C540 310 600 320 660 440", 660, 440, 62],
-                ].map(([d, x, y, turn]) => (
-                    <g key={d}>
-                        <path
-                            className="scene-launch"
-                            pathLength="1"
-                            d={d as string}
-                            fill="none"
-                            stroke="#e9f1f8"
-                            strokeWidth="2.5"
-                            opacity="0.6"
-                        />
-                        <path
-                            transform={`translate(${x} ${y}) rotate(${turn})`}
-                            d="M-34-1.5H0V-6L14 0 0 6V1.5H-34L-42 6V-6Z"
-                            fill="#f3ead6"
-                        />
-                    </g>
-                ))}
+                <Arrows />
                 {[250, 300, 500, 550].map((x) => (
                     <Soldier
                         key={x}

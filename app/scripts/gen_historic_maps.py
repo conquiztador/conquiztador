@@ -1,12 +1,16 @@
-"""Generates the medieval maps (core/src/maps/medieval/*.ts).
+"""Generates the historic maps (core/src/maps/<era>/*.ts).
 
 Historic regions are unions of modern provinces, so borders are
-approximations of the medieval ones. Source: Natural Earth 1:10m admin-1
-boundaries (public domain), https://www.naturalearthdata.com/
+approximations of the historic ones. Sources:
+- Natural Earth 1:10m admin-1 boundaries (public domain),
+  https://www.naturalearthdata.com/
+- geoBoundaries GRC ADM3, simplified (CC0): Greek municipalities, for the
+  Greek world. They go by the country code GRM.
+  https://www.geoboundaries.org/
 
     pip install "shapely>=2.1"
-    python gen_medieval_maps.py ne_10m_admin_1_states_provinces.geojson \
-        ../../core/src/maps/medieval
+    python gen_historic_maps.py ne_10m_admin_1_states_provinces.geojson \
+        geoBoundaries-GRC-ADM3_simplified.geojson ../../core/src/maps [map ...]
 
 A region is a list of selectors:
     "BGR"            a whole country (what other selectors don't claim)
@@ -20,6 +24,7 @@ import itertools
 import json
 import math
 import os
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -35,6 +40,7 @@ MIN_PART = 14  # px², smaller islands are dropped
 
 MAPS = {
     "balkans": {
+        "era": "medieval",
         "bbox": (13, 34, 30.2, 48.5),
         "regions": {
             "slavonia": ["HRV:HR-10,HR-14,HR-12,HR-16,HR-07"],
@@ -77,6 +83,7 @@ MAPS = {
         "sea": [("morea", "crete")],
     },
     "europe": {
+        "era": "medieval",
         "bbox": (-11, 34, 44, 71),
         # Projected crop, as fractions of the drawing (left, top, right, bottom).
         "crop": (0.0, 0.17, 0.985, 1.0),
@@ -133,6 +140,7 @@ MAPS = {
         ],
     },
     "britishIsles": {
+        "era": "medieval",
         "bbox": (-11, 49.8, 2, 59.45),
         "regions": {
             "bernicia": ["GBR:GB-NBL,GB-NTY,GB-STY,GB-SND,GB-DUR,GB-HPL,GB-STT,GB-DAL,GB-MDB,GB-GAT,GB-NET"],
@@ -177,6 +185,7 @@ MAPS = {
         ],
     },
     "iberia": {
+        "era": "medieval",
         "bbox": (-10, 35.9, 4.6, 44.2),
         "regions": {
             "galicia": ["ESP@Galicia"],
@@ -203,6 +212,222 @@ MAPS = {
             "algarve": ["PRT@Algarve"],
         },
         "sea": [("mallorca", "barcelona"), ("mallorca", "denia"), ("mallorca", "valencia")],
+    },
+    "mediterranean": {
+        "era": "ancient",
+        "bbox": (-10, 28, 46, 50),
+        "crop": (0.0, 0.03, 1.0, 0.94),
+        "regions": {
+            "lusitania": ["PRT@Centro,Lisbon,Alentejo,Algarve", "ESP@Extremadura", "ESP=Salamanca,Ávila"],
+            "baetica": ["ESP@Andalucía", "GIB"],
+            "tarraconensis": ["ESP|north 36", "PRT@Norte", "PRT@Norte, Centro", "AND"],
+            "aquitania": ["FRA@Nouvelle-Aquitaine,Centre-Val de Loire", "FRA=Allier,Puy-de-Dôme,Cantal,Haute-Loire,Aveyron,Lot,Lozère,Gers"],
+            "narbonensis": ["FRA@Occitanie,Provence-Alpes-Côte-d'Azur", "FRA=Drôme,Isère,Ardèche,Savoie,Haute-Savoie", "MCO"],
+            "lugdunensis": ["FRA@Bretagne,Normandie,Pays de la Loire,Île-de-France,Bourgogne-Franche-Comté,Auvergne-Rhône-Alpes"],
+            "belgica": ["FRA@Hauts-de-France,Grand Est"],
+            "raetia": ["CHE", "LIE", "DEU=Bayern,Baden-Württemberg", "AUT=Tirol,Vorarlberg"],
+            "noricum": ["AUT"],
+            "pannonia": ["HUN", "SVN", "HRV:HR-01,HR-21,HR-02,HR-05,HR-20,HR-03,HR-06,HR-07,HR-10,HR-14,HR-12,HR-16"],
+            "dalmatia": ["HRV", "BIH", "MNE"],
+            "dacia": ["ROU:RO-SM,RO-AR,RO-BH,RO-TM,RO-CS,RO-MM,RO-CJ,RO-BN,RO-SJ,RO-HD,RO-CV,RO-BV,RO-SB,RO-MS,RO-HR,RO-AB,RO-MH,RO-DJ,RO-OT,RO-GJ,RO-VL"],
+            "moesia": ["SRB", "KOS", "ROU", "BGR:BG-05,BG-12,BG-06,BG-15,BG-11,BG-04,BG-07,BG-18,BG-17,BG-27,BG-25,BG-19,BG-08,BG-03"],
+            "thracia": ["BGR", "GRC=Anatoliki Makedonia kai Thraki", "TUR=Edirne,Kirklareli,Tekirdag", "TUR=Istanbul|west 29.03"],
+            "roman-macedonia": ["MKD", "ALB", "GRC=Dytiki Makedonia,Kentriki Makedonia,Ayion Oros,Thessalia"],
+            "roman-achaea": ["GRC"],
+            "creta": ["GRC=Kriti"],
+            "cisalpina": ["ITA@Valle d'Aosta,Piemonte,Lombardia,Trentino-Alto Adige,Liguria,Emilia-Romagna,Veneto,Friuli-Venezia Giulia", "SMR"],
+            "italia": ["ITA", "VAT"],
+            "magna-graecia": ["ITA@Apulia,Basilicata,Calabria,Campania,Molise"],
+            "sicilia": ["ITA@Sicily", "MLT"],
+            "sardinia-corsica": ["ITA@Sardegna", "FRA@Corse"],
+            "tingitana": ["MAR=Tanger - Tétouan,Taza - Al Hoceima - Taounate,Gharb - Chrarda - Béni Hssen,Rabat - Salé - Zemmour - Zaer,Chaouia - Ouardigha,Grand Casablanca,Doukkala - Abda,Marrakech - Tensift - Al Haouz,Fès - Boulemane,Tadla - Azilal", "MAR=Meknès - Tafilalet|north 32.6", "MAR=Oriental|north 33", "ESP@Ceuta,Melilla"],
+            "caesariensis": ["DZA|north 33.5"],
+            "numidia": ["DZA=El Tarf,Tébessa,Souk Ahras,Annaba,Skikda,Batna,Khenchela,Guelma,Constantine,Mila,Oum el Bouaghi,Jijel", "DZA=Biskra,El Oued|north 33.5"],
+            "africa": ["TUN|north 33.2"],
+            "tripolitania": ["TUN|south 33.2", "LBY=Ghadamis,An Nuqat al Khams,Misratah,Al Marqab,Tajura' wa an Nawahi al Arba,Az Zawiyah,Al Jifarah,Mizdah,Surt"],
+            "cyrenaica": ["LBY=Al Butnan,Ajdabiya,Al Qubbah,Al Jabal al Akhdar,Al Marj,Benghazi"],
+            "aegyptus": ["EGY"],
+            "arabia-petraea": ["EGY=Janub Sina',Shamal Sina'", "JOR"],
+            "judaea": ["ISR", "PSX"],
+            "syria": ["LBN", "SYR"],
+            "mesopotamia": ["SYR=Hasaka (Al Haksa),Ar Raqqah,Dayr Az Zawr", "TUR=Sanliurfa,Mardin,Diyarbakir,Batman,Siirt,Sirnak", "IRQ=Ninawa,Dihok,Arbil"],
+            "cyprus": ["CYP", "CYN"],
+            "asia-minor": ["TUR=Çanakkale,Balikesir,Izmir,Aydin,Mugla,Manisa,Usak,Kütahya,Denizli,Afyonkarahisar,Eskisehir"],
+            "bithynia": ["TUR=Bursa,Yalova,Kocaeli,Sakarya,Bilecik,Bolu,Düzce,Zinguldak,Bartın,Karabük,Kastamonu,Sinop", "TUR=Istanbul|east 29.03"],
+            "lycia": ["TUR=Antalya,Burdur,Isparta"],
+            "galatia": ["TUR=Ankara,Çankiri,Konya,Kinkkale,Aksaray,Karaman,Çorum,Yozgat,Kirsehir"],
+            "cilicia": ["TUR=Mersin,Adana,Osmaniye,Hatay,Gaziantep,Kilis"],
+            "cappadocia": ["TUR=Kayseri,Nevsehir,Nigde,Sivas,Malatya,K. Maras,Adiyaman,Tokat,Amasya,Samsun,Ordu,Giresun,Trabzon,Gümüshane,Erzincan"],
+            "armenia": ["ARM", "TUR"],
+        },
+        "sea": [
+            ("tingitana", "baetica"), ("caesariensis", "baetica"),
+            ("sardinia-corsica", "italia"), ("sardinia-corsica", "sicilia"), ("sardinia-corsica", "narbonensis"),
+            ("sicilia", "magna-graecia"), ("sicilia", "africa"),
+            ("magna-graecia", "roman-macedonia"), ("creta", "roman-achaea"), ("creta", "cyrenaica"),
+            ("cyprus", "syria"), ("cyprus", "cilicia"), ("roman-achaea", "asia-minor"),
+            ("italia", "dalmatia"),
+        ],
+    },
+    "nearEast": {
+        "era": "ancient",
+        "bbox": (17, 26, 58, 47),
+        "crop": (0.0, 0.04, 0.97, 0.97),
+        "regions": {
+            "illyria": ["ALB", "MNE", "BIH", "KOS", "HRV:HR-13,HR-15,HR-17,HR-19"],
+            "triballi": ["SRB", "BGR:BG-05,BG-12,BG-06,BG-23,BG-22,BG-14,BG-10"],
+            "getae": ["ROU:RO-CT,RO-TL,RO-TR,RO-GR,RO-IF,RO-B,RO-CL,RO-IL,RO-BR,RO-DJ,RO-OT", "BGR"],
+            "odrysian-thrace": ["BGR:BG-01,BG-16,BG-13,BG-21,BG-26,BG-09,BG-24,BG-20,BG-28,BG-02", "TUR=Edirne,Kirklareli,Tekirdag", "TUR=Istanbul|west 29.03", "GRC=Anatoliki Makedonia kai Thraki"],
+            "macedon": ["MKD", "GRC=Dytiki Makedonia,Kentriki Makedonia,Ayion Oros"],
+            "thessaly": ["GRC=Thessalia"],
+            "epirus": ["GRC=Ipeiros,Ionioi Nisoi"],
+            "hellas": ["GRC=Stereá Elláda,Attiki"],
+            "peloponnese": ["GRC=Peloponnisos,Dytiki Ellada"],
+            "crete": ["GRC=Kriti"],
+            "ionia": ["TUR=Izmir,Aydin", "GRC=Voreio Aigaio"],
+            "caria": ["TUR=Mugla,Denizli", "GRC=Notio Aigaio"],
+            "mysia": ["TUR=Çanakkale,Balikesir"],
+            "lydia": ["TUR=Manisa,Usak,Kütahya"],
+            "bithynia": ["TUR=Bursa,Yalova,Kocaeli,Sakarya,Bilecik,Bolu,Düzce,Zinguldak", "TUR=Istanbul|east 29.03"],
+            "lycia": ["TUR=Antalya,Burdur,Isparta"],
+            "phrygia": ["TUR=Afyonkarahisar,Eskisehir,Ankara,Konya,Aksaray,Karaman,Kinkkale"],
+            "paphlagonia": ["TUR=Bartın,Karabük,Kastamonu,Sinop,Çankiri,Çorum"],
+            "cappadocia": ["TUR=Kayseri,Nevsehir,Nigde,Sivas,Malatya,K. Maras,Adiyaman,Yozgat,Kirsehir"],
+            "pontus": ["TUR=Tokat,Amasya,Samsun,Ordu,Giresun,Trabzon,Gümüshane,Rize,Bayburt"],
+            "cilicia": ["TUR=Mersin,Adana,Osmaniye"],
+            "armenia": ["ARM", "TUR"],
+            "colchis": ["GEO"],
+            "caucasian-albania": ["AZE", "GEO=Kakheti,Kvemo Kartli,Tbilisi,Mtskheta-Mtianeti"],
+            "cyprus": ["CYP", "CYN"],
+            "phoenicia": ["LBN", "SYR=Tartus,Lattakia"],
+            "aram": ["SYR", "TUR=Hatay,Gaziantep,Kilis"],
+            "judah": ["ISR", "PSX"],
+            "nabataea": ["JOR", "EGY=Janub Sina',Shamal Sina'"],
+            "lower-egypt": ["EGY|north 29.2"],
+            "upper-egypt": ["EGY|south 29.2"],
+            "arabia": ["SAU|north 27", "KWT"],
+            "assyria": ["IRQ=Ninawa,Dihok,Arbil,At-Ta'mim,Sala ad-Din,As-Sulaymaniyah", "SYR=Hasaka (Al Haksa),Dayr Az Zawr,Ar Raqqah", "TUR=Sanliurfa,Mardin,Diyarbakir,Batman,Siirt,Sirnak"],
+            "babylonia": ["IRQ"],
+            "elam": ["IRN=Khuzestan,Ilam,Lorestan"],
+            "atropatene": ["IRN=West Azarbaijan,East Azarbaijan,Ardebil,Kordestan,Zanjan"],
+            "media": ["IRN=Hamadan,Kermanshah,Markazi,Qazvin,Qom,Tehran,Alborz,Esfahan,Chahar Mahall and Bakhtiari"],
+            "hyrcania": ["IRN=Gilan,Mazandaran,Golestan"],
+            "persis": ["IRN=Fars,Bushehr,Kohgiluyeh and Buyer Ahmad,Yazd"],
+            "parthia": ["IRN=Semnan"],
+        },
+        "sea": [
+            ("crete", "peloponnese"), ("crete", "caria"), ("hellas", "ionia"),
+            ("cyprus", "cilicia"), ("cyprus", "phoenicia"), ("crete", "lower-egypt"),
+        ],
+    },
+    "greece": {
+        "era": "ancient",
+        "bbox": (19, 34.6, 29.3, 42.2),
+        "regions": {
+            "laconia": ["GRM=Sparta,East Mani,Elafonisos,Evrotas,Monemvasia,Kythira,South Kynouria"],
+            "messenia": ["GRM=Kalamata,Messini,Oichalia,Pylos-Nestoras,Trifylia,West Mani"],
+            "arcadia": ["GRM=Gortynia,Megalopolis,Tripoli"],
+            "elis": ["GRM=Andritsaina-Krestena,Olympia,Zacharo,Andravida-Kyllini,Ilida,Pineios,Pyrgos"],
+            "achaea": ["GRM=Aigialeia,Erymanthos,Kalavryta,Patras,West Achaea"],
+            "argolis": ["GRM=Argos-Mykines,Epidaurus,Ermionida,Nafplio,North Kynouria,Troizinia-Methana,Poros,Spetses,Ydra"],
+            "corinth": ["GRM=Corinth,Loutraki-Agioi Theodoroi,Nemea,Sikyona,Velo-Vocha,Xylokastro-Evrostina"],
+            "attica": ["GRM"],
+            "boeotia": ["GRM=Aliartos,Livadeia,Orchomenus,Tanagra,Thebes"],
+            "phocis": ["GRM=Delphi,Dorida,Amfikleia-Elateia,Distomo-Arachova-Antikyra,Lokroi,Molos-Agios Konstantinos"],
+            "euboea": ["GRM=Chalcis,Dirfys-Messapia,Eretria,Istiaia-Aidipsos,Karystos,Kymi-Aliveri,Mantoudi-Limni-Agia Anna,Skyros"],
+            "aetolia": ["GRM=Agrinio,Nafpaktia,Thermo,Missolonghi,Karpenisi,Agrafa"],
+            "acarnania": ["GRM=Aktio-Vonitsa,Xiromero,Amfilochia,Lefkada,Meganisi"],
+            "phthiotis": ["GRM=Lamia,Makrakomi,Stylida,Domokos,Almyros,Farsala"],
+            "magnesia": ["GRM=Volos,South Pelion,Zagora-Mouresi,Rigas Feraios,Agia,Skiathos,Skopelos,Alonnisos"],
+            "thessaly": ["GRM=Argithea,Elassona,Farkadona,Karditsa,Kileler,Lake Plastiras,Larissa,Meteora,Mouzaki,Palamas,Pyli,Sofades,Tempi,Trikala,Tyrnavos"],
+            "molossia": ["GRM=Ioannina,Dodoni,Zagori,Konitsa,Metsovo,North Tzoumerka,Central Tzoumerka,Pogoni,Zitsa,Georgios Karaiskakis"],
+            "thesprotia": ["GRM=Filiates,Igoumenitsa,Parga,Preveza,Souli,Ziros,Arta,Nikolaos Skoufas"],
+            "corcyra": ["GRM=Corfu,Paxos"],
+            "cephallenia": ["GRM=Cephalonia,Ithaca,Zakynthos"],
+            "upper-macedonia": ["GRM=Amyntaio,Deskati,Eordaia,Florina,Grevena,Kastoria,Kozani,Nestorio,Orestida,Prespes,Servia-Velventos,Voio"],
+            "pella": ["GRM=Alexandria,Almopia,Edessa,Naousa,Paionia,Pella,Skydra,Veria,Chalkidona,Delta,Pydna - Kolindros,Katerini,Dion-Olympus,Kilkis"],
+            "chalcidice": ["GRM=Aristotelis,Kassandra,Nea Propontida,Polygyros,Sithonia,Mount Anthos,Thermaikos,Thermi,Kalamaria,Thessaloniki,Pylaia-Chortiatis,Lagkadas,Volvi,Neapoli-Sykies,Oraiokastro,Pavlos Melas,Kordelio-Evosmos,Ampelokipoi-Menemeni"],
+            "edonis": ["GRM=Amphipolis,Emmanouil Pappas,Irakleia,Nea Zichni,Serres,Sintiki,Visaltia,Doxatou,Dramas,Kato Nevrokopiou,Kavalas,Pangeou,Paranestiou,Prosotsanis,Nestou,Thassou"],
+            "abdera": ["GRM=Alexandroupolis,Arrianon,Avdiron,Didymoteichou,Iasmou,Komotinis,Maronias-Sapon,Mykis,Orestiadas,Samothrakis,Soufliou,Topirou,Xanthis"],
+            "byzantium-city": ["TUR=Edirne,Tekirdag,Kirklareli", "TUR=Istanbul|west 29.03"],
+            "illyria": ["ALB"],
+            "paeonia": ["MKD"],
+            "maedi": ["BGR:BG-01,BG-21,BG-09,BG-26,BG-13"],
+            "troad": ["TUR=Çanakkale"],
+            "mysia": ["TUR=Balikesir,Bursa"],
+            "lydia": ["TUR=Manisa,Usak,Kütahya"],
+            "ionia": ["TUR=Izmir"],
+            "caria": ["TUR=Aydin,Mugla,Denizli"],
+            "lesbos": ["GRM=Lesbos,Lemnos,Agios Efstratios"],
+            "chios": ["GRM=Chios,Psara,Oinousses"],
+            "samos": ["GRM=Samos,Ikaria,Fournoi Korseon,Agathonisi,Patmos,Leipsoi"],
+            "delos": ["GRM=Andros,Tinos,Syros,Mikonos,Kea,Kithnos,Serifos"],
+            "naxos": ["GRM=Naxos and Lesser Cyclades,Paros,Antiparos,Amorgos,Iiton,Santorini,Anafi,Sikinos,Folegandros,Milos,Kimolos,Sifnos,Astypalaia"],
+            "rhodes": ["GRM=Rhodes,Symi,Halki,Tilos,Karpathos,Kasos,Nisyros,Kos,Kalymnos,Leros,Kastellorizo"],
+            "cydonia": ["GRM=Chania,Rethymno,Agios Vasileios,Amari,Apokoronas,Gavdos,Kantanos-Selino,Kissamos,Mylopotamos,Platanias,Sfakia"],
+            "knossos": ["GRM=Agios Nikolaos,Archanes-Asterousia,Faistos,Gortyn,Heraklion,Hersonissos,Ierapetra,Lasithi Plateau,Malevizi,Minoa Pediada,Sitia,Viannos"],
+        },
+        "sea": [
+            ("corcyra", "thesprotia"), ("cephallenia", "acarnania"), ("cephallenia", "elis"),
+            ("achaea", "aetolia"), ("euboea", "magnesia"), ("delos", "euboea"), ("delos", "attica"),
+            ("delos", "naxos"), ("naxos", "knossos"), ("cydonia", "laconia"), ("samos", "ionia"),
+            ("samos", "delos"), ("chios", "ionia"), ("chios", "lesbos"), ("lesbos", "troad"),
+            ("rhodes", "caria"), ("rhodes", "knossos"), ("lesbos", "chalcidice"),
+        ],
+    },
+    "punicWars": {
+        "era": "ancient",
+        "bbox": (-10, 31, 19.5, 47),
+        "crop": (0.0, 0.03, 1.0, 1.0),
+        "regions": {
+            "gallaeci": ["ESP@Galicia", "PRT@Norte", "PRT@Norte, Centro"],
+            "cantabri": ["ESP@Asturias,Cantabria,País Vasco", "ESP=León"],
+            "vaccaei": ["ESP@Castilla y León,La Rioja"],
+            "lusitani": ["PRT"],
+            "vettones": ["ESP@Extremadura", "ESP=Salamanca,Ávila"],
+            "carpetani": ["ESP@Madrid", "ESP=Toledo"],
+            "celtiberi": ["ESP=Soria,Guadalajara,Cuenca,Zaragoza,Teruel"],
+            "ilergetes": ["ESP@Cataluña,Foral de Navarra", "ESP=Huesca", "AND"],
+            "saguntum": ["ESP=Valencia,Castellón"],
+            "carthago-nova": ["ESP=Alicante,Murcia"],
+            "oretani": ["ESP=Ciudad Real,Jaén,Albacete"],
+            "bastetani": ["ESP=Granada,Almería,Málaga"],
+            "gades": ["ESP@Andalucía", "GIB"],
+            "baleares": ["ESP@Islas Baleares"],
+            "aquitani": ["FRA@Nouvelle-Aquitaine"],
+            "volcae": ["FRA@Occitanie"],
+            "massalia": ["FRA@Provence-Alpes-Côte-d'Azur", "MCO"],
+            "allobroges": ["FRA=Drôme,Isère,Ardèche,Savoie,Haute-Savoie,Ain,Rhône,Loire", "CHE"],
+            "arverni": ["FRA@Auvergne-Rhône-Alpes"],
+            "liguria": ["ITA@Liguria", "ITA=Cuneo,Asti,Alessandria"],
+            "insubres": ["ITA@Valle d'Aosta,Piemonte,Lombardia"],
+            "veneti": ["ITA@Veneto,Friuli-Venezia Giulia,Trentino-Alto Adige"],
+            "boii": ["ITA@Emilia-Romagna", "SMR"],
+            "etruria": ["ITA@Toscana", "ITA=Viterbo"],
+            "umbria": ["ITA@Umbria,Marche"],
+            "latium": ["ITA@Lazio", "VAT"],
+            "samnium": ["ITA@Abruzzo,Molise", "ITA=Benevento,Avellino"],
+            "campania": ["ITA@Campania"],
+            "apulia": ["ITA@Apulia"],
+            "bruttium": ["ITA@Calabria,Basilicata"],
+            "syracuse": ["ITA=Messina,Catania,Siracusa,Ragusa,Enna", "MLT"],
+            "lilybaeum": ["ITA=Trapani,Palermo,Agrigento,Caltanissetta"],
+            "sardinia": ["ITA@Sardegna"],
+            "corsica": ["FRA@Corse"],
+            "illyrians": ["HRV", "SVN", "BIH", "MNE"],
+            "carthage": ["TUN=Nabeul,Ben Arous (Tunis Sud),Tunis,Manubah,Bizerte,Béja,Jendouba,Siliana,Zaghouan,Le Kef"],
+            "byzacium": ["TUN"],
+            "massylii": ["DZA=El Tarf,Tébessa,Souk Ahras,Annaba,Skikda,Batna,Khenchela,Guelma,Constantine,Mila,Oum el Bouaghi,Jijel,Sétif"],
+            "masaesyli": ["DZA=Béjaïa,Tizi Ouzou,Boumerdès,Alger,Tipaza,Chlef,Mostaganem,Oran,Aïn Témouchent,Bordj Bou Arréridj,Bouira,Blida,Tissemsilt,Aïn Defla,Relizane,Saïda,Sidi Bel Abbès,Mascara,Médéa,Tiaret,Tlemcen,M'Sila"],
+            "gaetuli": ["DZA|north 32"],
+            "mauri": ["MAR=Tanger - Tétouan,Taza - Al Hoceima - Taounate,Gharb - Chrarda - Béni Hssen,Rabat - Salé - Zemmour - Zaer,Chaouia - Ouardigha,Grand Casablanca,Doukkala - Abda,Fès - Boulemane,Tadla - Azilal,Meknès - Tafilalet,Oriental", "ESP@Ceuta,Melilla"],
+        },
+        "sea": [
+            ("mauri", "gades"), ("carthago-nova", "masaesyli"), ("baleares", "saguntum"), ("baleares", "ilergetes"),
+            ("corsica", "sardinia"), ("corsica", "liguria"), ("sardinia", "latium"), ("sardinia", "carthage"),
+            ("sardinia", "baleares"), ("lilybaeum", "carthage"), ("lilybaeum", "sardinia"), ("syracuse", "bruttium"),
+            ("syracuse", "byzacium"), ("apulia", "illyrians"),
+        ],
     },
 }
 
@@ -367,10 +592,10 @@ def build(name, spec, features):
 
 def write(name, m, out):
     j = lambda v: json.dumps(v, ensure_ascii=False)
-    const = {"britishIsles": "BRITISH_ISLES"}.get(name, name.upper())
+    const = re.sub("([A-Z])", r"_\1", name).upper()
     lines = [
-        "// Generated by app/scripts/gen_medieval_maps.py. Do not edit.",
-        "// Borders: Natural Earth 1:10m admin-1 (public domain).",
+        "// Generated by app/scripts/gen_historic_maps.py. Do not edit.",
+        "// Borders: Natural Earth 1:10m admin-1 (public domain)" + (", geoBoundaries (CC0)." if name == "greece" else "."),
         'import type { MapSource } from "../types";',
         "",
         f"export const {const}: MapSource = {{",
@@ -387,7 +612,7 @@ def write(name, m, out):
         f"    crossings: {j(m['crossings'])},",
         "};",
     ]
-    with open(os.path.join(out, f"{name}.ts"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, MAPS[name]["era"], f"{name}.ts"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     points = sum(len(p) // 2 for ps in m["shapes"].values() for p in ps)
     print(f"{name}: {len(m['shapes'])} regions, {m['size']}, {points} points")
@@ -400,16 +625,22 @@ def generate(job):
 
 
 def main():
-    source, out = sys.argv[1:3]
-    with open(source, encoding="utf-8") as f:
+    provinces, municipalities, out = sys.argv[1:4]
+    with open(provinces, encoding="utf-8") as f:
         raw = json.load(f)["features"]
-    os.makedirs(out, exist_ok=True)
+    with open(municipalities, encoding="utf-8") as f:
+        for x in json.load(f)["features"]:
+            x["properties"] = {"adm0_a3": "GRM", "name": x["properties"]["shapeName"], "region": None, "iso_3166_2": None}
+            raw.append(x)
+    for spec in MAPS.values():
+        os.makedirs(os.path.join(out, spec["era"]), exist_ok=True)
     jobs = []
-    for name, spec in MAPS.items():
+    for name in sys.argv[4:] or MAPS:
+        spec = MAPS[name]
         countries = {parse(s)[0] for ss in spec["regions"].values() for s in ss}
         own = [x for x in raw if x["properties"]["adm0_a3"] in countries]
         jobs.append((name, [(x["properties"], shapely.make_valid(shape(x["geometry"]))) for x in own], out))
-    with ProcessPoolExecutor(len(jobs)) as pool:
+    with ProcessPoolExecutor() as pool:
         list(pool.map(generate, jobs))
 
 

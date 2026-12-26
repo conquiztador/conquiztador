@@ -52,15 +52,18 @@ export function Setting({
 export function Choice<T extends string | number>({
     options,
     value,
+    names,
     onChange,
 }: {
     options: { value: T; label: string }[];
     value: T;
+    /** The labels are long names: two in a row on phones. */
+    names?: boolean;
     /** Omit for read-only. */
     onChange?: (value: T) => void;
 }) {
     return (
-        <div className="choice">
+        <div className={names ? "choice names" : "choice"}>
             {options.map((o) => (
                 <button
                     type="button"
@@ -92,6 +95,7 @@ export function MapField({
     return (
         <Setting label={m.modes.map}>
             <Choice<MapId>
+                names
                 options={mapsOf(era).map((id) => ({
                     value: id,
                     label: m.modes.maps[id],
@@ -118,13 +122,12 @@ export function ModeFields({
         <>
             <Setting label={m.modes.mode}>
                 <Choice<MapEra>
-                    options={([
-                        "modern",
-                        ...HISTORIC_ERAS,
-                    ] as const).map((e) => ({
-                        value: e,
-                        label: m.modes.names[e],
-                    }))}
+                    options={(["modern", ...HISTORIC_ERAS] as const).map(
+                        (e) => ({
+                            value: e,
+                            label: m.modes.names[e],
+                        })
+                    )}
                     value={era}
                     onChange={
                         onChange &&

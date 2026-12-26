@@ -118,3 +118,64 @@ export const RAIN = (() => {
         () => `M${next() * 860} ${next() * 640 - 40}l-7 24`
     ).join("");
 })();
+
+/** Silhouettes of the historic scenes. */
+export const INK = "#120d0c";
+
+/** Galloping to the right. */
+export const Horse = () => (
+    <>
+        <path d="M-72-80C-96-84-108-60-116-36-100-44-88-52-70-62Z" />
+        <path d="M-62-56-88-34-104-6-94-2-78-26-46-42ZM-46-50-58-26-76 0H-64L-46-20-28-44Z" />
+        <path d="M40-50 72-34 92-46 98-40 74-22 34-36ZM54-56 88-52 104-70 111-66 94-42 50-42Z" />
+        <path d="M-74-78C-54-94 14-88 40-94 52-118 66-138 84-144L88-156 95-142C108-134 118-118 124-108L116-98C106-102 98-104 90-104 84-80 74-56 56-46 20-38-24-38-52-44-76-52-80-68-74-78Z" />
+    </>
+);
+
+/** Three crows circling. */
+export const Crows = ({ x, y }: At) => (
+    <g transform={`translate(${x} ${y})`} fill={INK}>
+        <g className="scene-hover">
+            {[
+                "",
+                "translate(58 -34) scale(0.8)",
+                "translate(-52 -26) scale(0.7)",
+            ].map((t) => (
+                <path
+                    key={t}
+                    transform={t}
+                    d="M0 0C8-14 20-16 30-6 40-16 52-14 60 0 48-7 38-4 31 7 22-4 12-7 0 0Z"
+                />
+            ))}
+        </g>
+    </g>
+);
+
+/** Shot over the walls in both directions, from the middle of the scene. */
+export const Arrows = () => (
+    <>
+        {[
+            ["M330 372C270 270 190 270 96 372", 96, 372, 135],
+            ["M322 392C260 310 200 320 140 440", 140, 440, 118],
+            ["M470 372C530 270 610 270 704 372", 704, 372, 45],
+            ["M478 392C540 310 600 320 660 440", 660, 440, 62],
+        ].map(([d, x, y, turn]) => (
+            <g key={d}>
+                <path
+                    className="scene-launch"
+                    pathLength="1"
+                    d={d as string}
+                    fill="none"
+                    stroke="#e9f1f8"
+                    strokeWidth="2.5"
+                    opacity="0.6"
+                />
+                <path
+                    transform={`translate(${x} ${y}) rotate(${turn})`}
+                    d="M-34-1.5H0V-6L14 0 0 6V1.5H-34L-42 6V-6Z"
+                    fill="#f3ead6"
+                />
+            </g>
+        ))}
+    </>
+);

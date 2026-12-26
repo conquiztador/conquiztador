@@ -6,6 +6,7 @@ export const FONT = '"Onest Variable", system-ui, sans-serif';
 const FONTS: Record<MapEra, string> = {
     modern: FONT,
     medieval: "Alegreya, Georgia, serif",
+    ancient: "Philosopher, Georgia, serif",
 };
 
 /** The canvas's colours; everything else uses the CSS variables. */
@@ -37,6 +38,18 @@ const COLORS: Record<MapEra, typeof MODERN> = {
         highlight: 0xe2ab35,
         gold: 0x7a4d00,
     },
+    /** Marble and terracotta by the Aegean. */
+    ancient: {
+        background: 0xa8c8d2,
+        text: 0x1f2a36,
+        neutral: 0x7d8078,
+        land: 0xe6dcc4,
+        border: 0xfdfaf2,
+        correct: 0x3d6b35,
+        wrong: 0xa63a22,
+        highlight: 0xe8b23a,
+        gold: 0x7d5200,
+    },
 };
 
 /** Distinct, colour-blind-friendly-ish player colours (index = seat). */
@@ -45,6 +58,8 @@ const SEAT_COLORS: Record<MapEra, number[]> = {
     modern: PLAYER_COLORS,
     /** Heraldic tinctures: azure, gules, vert, or, purpure. */
     medieval: [0x2c5a9c, 0xa93232, 0x3f7a3a, 0xc07a10, 0x6f3f83],
+    /** Aegean blue, terracotta, olive, saffron, Tyrian purple. */
+    ancient: [0x1f6390, 0xb4452a, 0x66782c, 0xc98a12, 0x7b2d5e],
 };
 
 /** The current era's canvas colours. Read when drawing, not cached. */

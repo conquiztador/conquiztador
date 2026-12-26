@@ -63,7 +63,7 @@ export const PowerUpSettingsSchema = z
         path: ["kinds"],
     });
 
-/** The map decides the mode: medieval maps are played in medieval style. */
+/** The map decides the mode: e.g. medieval maps are played in medieval style. */
 export const MapIdSchema = z.enum(MAP_IDS);
 
 export const RoomSettings = z.object({

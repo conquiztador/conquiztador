@@ -1,5 +1,5 @@
 import type { Messages, Who } from "./en";
-import { medievalRegions } from "./medievalRegions";
+import { historicRegions } from "./historicRegions";
 
 /** Bulgarian UI text. Addresses the player informally (ти). */
 
@@ -21,20 +21,29 @@ export const bg: Messages = {
     modes: {
         mode: "Режим",
         map: "Карта",
-        names: { modern: "Класически", medieval: "Средновековен" },
+        names: {
+            modern: "Класически",
+            medieval: "Средновековен",
+            ancient: "Античен",
+        },
         titles: {
             modern: "Нова игра",
             medieval: "Средновековен режим",
+            ancient: "Античен режим",
         },
         short: {
             modern: "Завладей днешна България, област по област",
             medieval:
                 "Битка за исторически земи: Балканите, Европа, Британските острови, Иберия",
+            ancient:
+                "Поведи древния свят: Средиземноморието, Гърция, Близкият изток, Пуническите войни",
         },
         details: {
             modern: "Днешна България и нейните 28 области.",
             medieval:
                 "Исторически земи, престоли и обсади. Правилата са същите: отговаряй, за да завладяваш, и накрая дръж най-много земи. Пунктирните линии са морски пътища, през които можеш да нападаш.",
+            ancient:
+                "Градове-държави, легиони и империи от древността. Правилата са същите: отговаряй, за да завладяваш, и накрая дръж най-много земи. Пунктирните линии са морски пътища, през които можеш да нападаш.",
         },
         maps: {
             bulgaria: "България",
@@ -42,6 +51,10 @@ export const bg: Messages = {
             europe: "Европа",
             britishIsles: "Британски острови",
             iberia: "Иберия",
+            mediterranean: "Средиземноморие",
+            greece: "Гръцкият свят",
+            nearEast: "Балкани и Близък изток",
+            punicWars: "Пунически войни",
         },
         mapDetails: {
             bulgaria: (n: number) => `${n} области.`,
@@ -53,6 +66,14 @@ export const bg: Messages = {
                 `${n} саксонски, уелски, гелски и норвежки владения от двете страни на Ирландско море.`,
             iberia: (n: number) =>
                 `${n} християнски кралства и мавърски тайфи, от Галисия до Гранада.`,
+            mediterranean: (n: number) =>
+                `${n} провинции и съседи на Рим, от Лузитания до Месопотамия.`,
+            greece: (n: number) =>
+                `${n} града-държави, острови и царства около Егейско море, от Коркира до Лидия.`,
+            nearEast: (n: number) =>
+                `${n} земи на траки, гърци, египтяни и перси, от Илирия до Партия.`,
+            punicWars: (n: number) =>
+                `${n} града и народа между Рим и Картаген, от Гадес до Сиракуза.`,
         },
     },
 
@@ -356,10 +377,82 @@ export const bg: Messages = {
         pernik: "Перник",
         "sofia-city": "София-град",
         "sofia-province": "Софийска област",
-        ...medievalRegions("bg"),
+        ...historicRegions("bg"),
     },
 
     eras: {
+        ancient: {
+            players: { neutral: "Местни племена" },
+            status: {
+                selectingYourCapital: "Оракулът избира твоята цитадела…",
+                selectingCapital: (name: string) =>
+                    `${name} пита оракула къде да се засели…`,
+                yourCapital: (region: string) => `Твоята цитадела: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} основава цитадела: ${region}`,
+                chooseCapital: "Избери къде да основеш цитаделата си",
+                yourTurn: "Твой ред — избери накъде да поведеш войската",
+                choosingTarget: (name: string) => `${name} тълкува поличбите…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `Повеждаш войската към ${region}!`
+                        : `${who.name} повежда войска към ${region}!`,
+                roundComplete: (round: number) => `Година ${round} приключи`,
+                finalRoundComplete: "Последната година на войната приключи!",
+                gameOver: "Най-сетне мир",
+                botTakesOver: (name: string) =>
+                    `${name} излезе — пълководец (бот) поема командването`,
+                siegeContinues: (battle: number) =>
+                    `Обсадата продължава!\nЩурм ${battle} срещу цитаделата`,
+                tieBreaker: "Щит срещу щит!\nРешава още един въпрос…",
+                holds: (who: Who, region: string) =>
+                    `${
+                        who.you ? "Удържаш" : `${who.name} удържа`
+                    } ${region}!\nСтената от щитове не се огъна`,
+                conquers: (who: Who, region: string) =>
+                    `${
+                        who.you ? "Превземаш" : `${who.name} превзема`
+                    } ${region}!\nНа бойното поле се издига трофей`,
+                capitalCaptured: (eliminated: Who) =>
+                    `Цитаделата падна!\n${
+                        eliminated.you
+                            ? "Боговете те изоставиха"
+                            : `Боговете изоставиха ${eliminated.name}`
+                    }`,
+                wallBreached: "Градската стена е пробита!",
+                capitalHit: (n: number) =>
+                    `Портите поддават!\n${
+                        n === 1 ? "Остава" : "Остават"
+                    } ${shields(n)}`,
+            },
+            battle: {
+                battleFor: (region: string) => `Битката за ${region}`,
+                capitalSiege: (battle: number, n: number) =>
+                    `Обсада на цитаделата — щурм ${battle}, ${remain(
+                        n
+                    )} ${shields(n)}`,
+                walled: "Градска стена",
+                phaseMcq: "Редиците се сблъскват · Избери отговор",
+                phaseNumeric:
+                    "Единоборство · Печели най-близкият отговор, после най-бързият",
+                wins: "ТРИУМФ",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Година ${round}/${rounds}`,
+                regions: "Земи",
+                shields: "Щитове на цитаделата",
+                out: "победен",
+            },
+            gameOver: {
+                draw: "Боговете се колебаят!",
+                victory: "Триумф!",
+                wins: (name: string) => `${name} носи лавровия венец`,
+                eliminated: "победен",
+                regions: (n: number) => (n === 1 ? "1 земя" : `${n} земи`),
+                playAgain: "Нова война",
+            },
+        },
         medieval: {
             players: { neutral: "Местен владетел" },
             status: {

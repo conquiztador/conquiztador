@@ -48,7 +48,7 @@ describe("MenuView", () => {
         expect(onMultiplayer).toHaveBeenCalledTimes(1);
     });
 
-    it("offers medieval mode, saying what it is", () => {
+    it("offers the historic modes, saying what they are", () => {
         const onNewGame = jest.fn();
         menuStore.set({ ...INITIAL, visible: true, onNewGame });
         render(<MenuView />);
@@ -56,7 +56,8 @@ describe("MenuView", () => {
         const button = screen.getByRole("button", { name: "Medieval mode" });
         expect(button.textContent).toMatch(/the Balkans, Europe/);
         fireEvent.click(button);
-        expect(onNewGame.mock.calls).toEqual([["medieval"]]);
+        fireEvent.click(screen.getByRole("button", { name: "Ancient mode" }));
+        expect(onNewGame.mock.calls).toEqual([["medieval"], ["ancient"]]);
     });
 
     it("follows the language", () => {

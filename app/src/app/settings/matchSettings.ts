@@ -96,7 +96,7 @@ export const DEFAULT_LOBBY: LobbySettings = {
     rounds: DEFAULT_ROUNDS,
     placement: "draft",
     powerUps: ALL_POWER_UPS,
-    maps: { medieval: "balkans" },
+    maps: { ancient: "mediterranean", medieval: "balkans" },
 };
 
 /**

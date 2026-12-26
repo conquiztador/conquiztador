@@ -7,9 +7,10 @@ import { Difficulty, GamePhase } from "../types";
 import { MAP_IDS, MAPS, mapsOf } from "./index";
 
 describe("map catalogue", () => {
-    it("has medieval maps next to the modern one", () => {
+    it("has historic maps next to the modern one", () => {
         expect(mapsOf("modern")).toEqual(["bulgaria"]);
         expect(mapsOf("medieval")).toEqual(["balkans", "europe", "britishIsles", "iberia"]);
+        expect(mapsOf("ancient")).toEqual(["mediterranean", "greece", "nearEast", "punicWars"]);
     });
 });
 

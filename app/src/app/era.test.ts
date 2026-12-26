@@ -10,7 +10,7 @@ afterEach(() => {
     setLanguage("en");
 });
 
-describe("medieval era", () => {
+describe("historic eras", () => {
     it("changes the wording in both languages, and back", () => {
         expect(t().gameOver.victory).toBe("Victory!");
         setEra("medieval");
@@ -41,6 +41,18 @@ describe("medieval era", () => {
         expect(document.documentElement.dataset.era).toBe("medieval");
         expect(colors()).not.toEqual(modern);
         expect(playerColors()).toHaveLength(seats);
+    });
+
+    it("has an ancient look and wording of its own", () => {
+        setEra("medieval");
+        const medieval = colors();
+        setEra("ancient");
+        expect(document.documentElement.dataset.era).toBe("ancient");
+        expect(colors()).not.toEqual(medieval);
+        expect(t().gameOver.victory).toBe("Triumph!");
+        expect(t().hud.round(2, 5)).toBe("Year 2/5");
+        setLanguage("bg");
+        expect(t().hud.round(2, 5)).toBe("Година 2/5");
     });
 
     it("tells listeners only about real changes", () => {
