@@ -3195,6 +3195,5128 @@
       "category": "Наука",
       "text": "Колко байта има в един кибибайт (KiB)?",
       "numeric_answer": 1024
+    },
+    {
+      "id": "mcq-086-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which river flows through Paris?",
+      "answers": [
+        "Seine",
+        "Loire",
+        "Rhône",
+        "Garonne"
+      ]
+    },
+    {
+      "id": "mcq-086-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя река минава през Париж?",
+      "answers": [
+        "Сена",
+        "Лоара",
+        "Рона",
+        "Гарона"
+      ]
+    },
+    {
+      "id": "mcq-087-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the longest mountain range on land?",
+      "answers": [
+        "Andes",
+        "Himalayas",
+        "Rocky Mountains",
+        "Alps"
+      ]
+    },
+    {
+      "id": "mcq-087-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е най-дългата планинска верига на сушата?",
+      "answers": [
+        "Андите",
+        "Хималаите",
+        "Скалистите планини",
+        "Алпите"
+      ]
+    },
+    {
+      "id": "mcq-088-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of New Zealand?",
+      "answers": [
+        "Wellington",
+        "Auckland",
+        "Christchurch",
+        "Hamilton"
+      ]
+    },
+    {
+      "id": "mcq-088-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Нова Зеландия?",
+      "answers": [
+        "Уелингтън",
+        "Окланд",
+        "Крайстчърч",
+        "Хамилтън"
+      ]
+    },
+    {
+      "id": "mcq-089-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Brazil?",
+      "answers": [
+        "Brasília",
+        "Rio de Janeiro",
+        "São Paulo",
+        "Salvador"
+      ]
+    },
+    {
+      "id": "mcq-089-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Бразилия?",
+      "answers": [
+        "Бразилия",
+        "Рио де Жанейро",
+        "Сао Пауло",
+        "Салвадор"
+      ]
+    },
+    {
+      "id": "mcq-090-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the deepest lake in the world?",
+      "answers": [
+        "Baikal",
+        "Tanganyika",
+        "Superior",
+        "Victoria"
+      ]
+    },
+    {
+      "id": "mcq-090-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кое е най-дълбокото езеро в света?",
+      "answers": [
+        "Байкал",
+        "Танганайка",
+        "Горно езеро",
+        "Виктория"
+      ]
+    },
+    {
+      "id": "mcq-091-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which city lies on two continents?",
+      "answers": [
+        "Istanbul",
+        "Athens",
+        "Cairo",
+        "Tbilisi"
+      ]
+    },
+    {
+      "id": "mcq-091-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой град е разположен на два континента?",
+      "answers": [
+        "Истанбул",
+        "Атина",
+        "Кайро",
+        "Тбилиси"
+      ]
+    },
+    {
+      "id": "mcq-092-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which country is completely surrounded by South Africa?",
+      "answers": [
+        "Lesotho",
+        "Eswatini",
+        "Botswana",
+        "Malawi"
+      ]
+    },
+    {
+      "id": "mcq-092-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя държава е изцяло обградена от Южна Африка?",
+      "answers": [
+        "Лесото",
+        "Есватини",
+        "Ботсвана",
+        "Малави"
+      ]
+    },
+    {
+      "id": "mcq-093-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the longest river that flows only through Bulgaria?",
+      "answers": [
+        "Iskar",
+        "Yantra",
+        "Osam",
+        "Kamchia"
+      ]
+    },
+    {
+      "id": "mcq-093-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е най-дългата река, която тече само на българска територия?",
+      "answers": [
+        "Искър",
+        "Янтра",
+        "Осъм",
+        "Камчия"
+      ]
+    },
+    {
+      "id": "mcq-094-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which Bulgarian seaside town has an old quarter that is a UNESCO World Heritage Site?",
+      "answers": [
+        "Nessebar",
+        "Sozopol",
+        "Pomorie",
+        "Balchik"
+      ]
+    },
+    {
+      "id": "mcq-094-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Старинната част на кой черноморски град е в списъка на ЮНЕСКО?",
+      "answers": [
+        "Несебър",
+        "Созопол",
+        "Поморие",
+        "Балчик"
+      ]
+    },
+    {
+      "id": "mcq-095-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "On which mountain pass does the Freedom Monument commemorate the battles of 1877?",
+      "answers": [
+        "Shipka",
+        "Petrohan",
+        "Predela",
+        "Vitinya"
+      ]
+    },
+    {
+      "id": "mcq-095-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "На кой проход се намира Паметникът на свободата, посветен на боевете от 1877 г.?",
+      "answers": [
+        "Шипка",
+        "Петрохан",
+        "Предела",
+        "Витиня"
+      ]
+    },
+    {
+      "id": "mcq-096-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "At which cape, according to legend, did 40 girls tie their hair together and leap into the sea?",
+      "answers": [
+        "Kaliakra",
+        "Emine",
+        "Shabla",
+        "Maslen Nos"
+      ]
+    },
+    {
+      "id": "mcq-096-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "От кой нос според легендата 40 девойки сплитат косите си и скачат в морето?",
+      "answers": [
+        "Калиакра",
+        "Емине",
+        "Шабла",
+        "Маслен нос"
+      ]
+    },
+    {
+      "id": "mcq-097-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Iceland?",
+      "answers": [
+        "Reykjavik",
+        "Oslo",
+        "Nuuk",
+        "Helsinki"
+      ]
+    },
+    {
+      "id": "mcq-097-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Исландия?",
+      "answers": [
+        "Рейкявик",
+        "Осло",
+        "Нуук",
+        "Хелзинки"
+      ]
+    },
+    {
+      "id": "mcq-098-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Slovenia?",
+      "answers": [
+        "Ljubljana",
+        "Bratislava",
+        "Zagreb",
+        "Skopje"
+      ]
+    },
+    {
+      "id": "mcq-098-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Коя е столицата на Словения?",
+      "answers": [
+        "Любляна",
+        "Братислава",
+        "Загреб",
+        "Скопие"
+      ]
+    },
+    {
+      "id": "mcq-099-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which is the largest US state by area?",
+      "answers": [
+        "Alaska",
+        "Texas",
+        "California",
+        "Montana"
+      ]
+    },
+    {
+      "id": "mcq-099-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой е най-големият по площ щат в САЩ?",
+      "answers": [
+        "Аляска",
+        "Тексас",
+        "Калифорния",
+        "Монтана"
+      ]
+    },
+    {
+      "id": "mcq-100-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "On which island is the volcano Etna?",
+      "answers": [
+        "Sicily",
+        "Sardinia",
+        "Crete",
+        "Corsica"
+      ]
+    },
+    {
+      "id": "mcq-100-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "На кой остров се намира вулканът Етна?",
+      "answers": [
+        "Сицилия",
+        "Сардиния",
+        "Крит",
+        "Корсика"
+      ]
+    },
+    {
+      "id": "mcq-101-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Off the coast of which country is the Great Barrier Reef?",
+      "answers": [
+        "Australia",
+        "Indonesia",
+        "Mexico",
+        "Philippines"
+      ]
+    },
+    {
+      "id": "mcq-101-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Край бреговете на коя държава е Големият бариерен риф?",
+      "answers": [
+        "Австралия",
+        "Индонезия",
+        "Мексико",
+        "Филипините"
+      ]
+    },
+    {
+      "id": "mcq-102-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "The shores of which body of water are the lowest land on Earth?",
+      "answers": [
+        "Dead Sea",
+        "Caspian Sea",
+        "Lake Assal",
+        "Salton Sea"
+      ]
+    },
+    {
+      "id": "mcq-102-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Бреговете на кой воден басейн са най-ниското място на сушата?",
+      "answers": [
+        "Мъртво море",
+        "Каспийско море",
+        "Езерото Асал",
+        "Аралско море"
+      ]
+    },
+    {
+      "id": "mcq-103-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Roman city was buried by the eruption of Vesuvius in AD 79?",
+      "answers": [
+        "Pompeii",
+        "Ostia",
+        "Ravenna",
+        "Syracuse"
+      ]
+    },
+    {
+      "id": "mcq-103-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой римски град е затрупан при изригването на Везувий през 79 г.?",
+      "answers": [
+        "Помпей",
+        "Остия",
+        "Равена",
+        "Сиракуза"
+      ]
+    },
+    {
+      "id": "mcq-104-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Bulgarian ruler defeated the Byzantine emperor Nicephorus I in 811?",
+      "answers": [
+        "Krum",
+        "Tervel",
+        "Omurtag",
+        "Asparuh"
+      ]
+    },
+    {
+      "id": "mcq-104-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой български владетел побеждава император Никифор I през 811 г.?",
+      "answers": [
+        "Крум",
+        "Тервел",
+        "Омуртаг",
+        "Аспарух"
+      ]
+    },
+    {
+      "id": "mcq-105-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Bulgarian tsar won the Battle of Klokotnitsa in 1230?",
+      "answers": [
+        "Ivan Asen II",
+        "Kaloyan",
+        "Ivan Alexander",
+        "Ivan Shishman"
+      ]
+    },
+    {
+      "id": "mcq-105-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой български цар печели битката при Клокотница през 1230 г.?",
+      "answers": [
+        "Иван Асен II",
+        "Калоян",
+        "Иван Александър",
+        "Иван Шишман"
+      ]
+    },
+    {
+      "id": "mcq-106-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Bulgarian tsar defeated the Latin Emperor Baldwin I near Adrianople in 1205?",
+      "answers": [
+        "Kaloyan",
+        "Ivan Asen II",
+        "Boril",
+        "Peter IV"
+      ]
+    },
+    {
+      "id": "mcq-106-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой български цар побеждава латинския император Балдуин край Одрин през 1205 г.?",
+      "answers": [
+        "Калоян",
+        "Иван Асен II",
+        "Борил",
+        "Петър IV"
+      ]
+    },
+    {
+      "id": "mcq-107-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Bulgarian ruler helped Constantinople withstand the Arab siege of 717–718?",
+      "answers": [
+        "Tervel",
+        "Krum",
+        "Asparuh",
+        "Omurtag"
+      ]
+    },
+    {
+      "id": "mcq-107-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой български владетел помага на Константинопол при арабската обсада от 717–718 г.?",
+      "answers": [
+        "Тервел",
+        "Крум",
+        "Аспарух",
+        "Омуртаг"
+      ]
+    },
+    {
+      "id": "mcq-108-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which peace treaty was signed on 3 March 1878?",
+      "answers": [
+        "San Stefano",
+        "Berlin",
+        "Neuilly",
+        "Bucharest"
+      ]
+    },
+    {
+      "id": "mcq-108-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой мирен договор е подписан на 3 март 1878 г.?",
+      "answers": [
+        "Санстефанският",
+        "Берлинският",
+        "Ньойският",
+        "Букурещкият"
+      ]
+    },
+    {
+      "id": "mcq-109-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first Roman emperor?",
+      "answers": [
+        "Augustus",
+        "Julius Caesar",
+        "Nero",
+        "Trajan"
+      ]
+    },
+    {
+      "id": "mcq-109-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият римски император?",
+      "answers": [
+        "Октавиан Август",
+        "Юлий Цезар",
+        "Нерон",
+        "Траян"
+      ]
+    },
+    {
+      "id": "mcq-110-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which 1815 battle was Napoleon's final defeat?",
+      "answers": [
+        "Waterloo",
+        "Austerlitz",
+        "Leipzig",
+        "Borodino"
+      ]
+    },
+    {
+      "id": "mcq-110-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "При коя битка през 1815 г. Наполеон е окончателно победен?",
+      "answers": [
+        "Ватерло",
+        "Аустерлиц",
+        "Лайпциг",
+        "Бородино"
+      ]
+    },
+    {
+      "id": "mcq-111-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which people built Machu Picchu?",
+      "answers": [
+        "Inca",
+        "Aztecs",
+        "Maya",
+        "Olmecs"
+      ]
+    },
+    {
+      "id": "mcq-111-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой народ построява Мачу Пикчу?",
+      "answers": [
+        "Инките",
+        "Ацтеките",
+        "Маите",
+        "Олмеките"
+      ]
+    },
+    {
+      "id": "mcq-112-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who led the first expedition to reach the South Pole, in 1911?",
+      "answers": [
+        "Roald Amundsen",
+        "Robert Scott",
+        "Ernest Shackleton",
+        "Robert Peary"
+      ]
+    },
+    {
+      "id": "mcq-112-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой води първата експедиция, стигнала до Южния полюс през 1911 г.?",
+      "answers": [
+        "Руал Амундсен",
+        "Робърт Скот",
+        "Ърнест Шакълтън",
+        "Робърт Пири"
+      ]
+    },
+    {
+      "id": "mcq-113-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the last Russian emperor?",
+      "answers": [
+        "Nicholas II",
+        "Alexander III",
+        "Alexander II",
+        "Paul I"
+      ]
+    },
+    {
+      "id": "mcq-113-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е последният руски император?",
+      "answers": [
+        "Николай II",
+        "Александър III",
+        "Александър II",
+        "Павел I"
+      ]
+    },
+    {
+      "id": "mcq-114-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which modern Bulgarian city was known in antiquity as Philippopolis?",
+      "answers": [
+        "Plovdiv",
+        "Varna",
+        "Stara Zagora",
+        "Vidin"
+      ]
+    },
+    {
+      "id": "mcq-114-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой днешен български град в древността се нарича Филипопол?",
+      "answers": [
+        "Пловдив",
+        "Варна",
+        "Стара Загора",
+        "Видин"
+      ]
+    },
+    {
+      "id": "mcq-115-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "What was Sofia called in Roman times?",
+      "answers": [
+        "Serdica",
+        "Odessos",
+        "Ratiaria",
+        "Nicopolis"
+      ]
+    },
+    {
+      "id": "mcq-115-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Как се нарича София в римско време?",
+      "answers": [
+        "Сердика",
+        "Одесос",
+        "Рациария",
+        "Никополис"
+      ]
+    },
+    {
+      "id": "mcq-116-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Wonder of the Ancient World stood in Alexandria?",
+      "answers": [
+        "The Lighthouse",
+        "The Colossus",
+        "The Hanging Gardens",
+        "The Temple of Artemis"
+      ]
+    },
+    {
+      "id": "mcq-116-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кое от седемте чудеса на древния свят се е намирало в Александрия?",
+      "answers": [
+        "Фарът",
+        "Колосът",
+        "Висящите градини",
+        "Храмът на Артемида"
+      ]
+    },
+    {
+      "id": "mcq-117-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Whose expedition of 1519–1522 was the first to sail around the world?",
+      "answers": [
+        "Ferdinand Magellan",
+        "Vasco da Gama",
+        "Francis Drake",
+        "James Cook"
+      ]
+    },
+    {
+      "id": "mcq-117-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Чия експедиция от 1519–1522 г. първа обикаля света по море?",
+      "answers": [
+        "Фернандо Магелан",
+        "Васко да Гама",
+        "Франсис Дрейк",
+        "Джеймс Кук"
+      ]
+    },
+    {
+      "id": "mcq-118-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which country gave the Statue of Liberty to the United States?",
+      "answers": [
+        "France",
+        "United Kingdom",
+        "Italy",
+        "Spain"
+      ]
+    },
+    {
+      "id": "mcq-118-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Коя държава подарява Статуята на свободата на САЩ?",
+      "answers": [
+        "Франция",
+        "Великобритания",
+        "Италия",
+        "Испания"
+      ]
+    },
+    {
+      "id": "mcq-119-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first woman in space?",
+      "answers": [
+        "Valentina Tereshkova",
+        "Svetlana Savitskaya",
+        "Sally Ride",
+        "Mae Jemison"
+      ]
+    },
+    {
+      "id": "mcq-119-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Коя е първата жена в космоса?",
+      "answers": [
+        "Валентина Терешкова",
+        "Светлана Савицкая",
+        "Сали Райд",
+        "Мей Джемисън"
+      ]
+    },
+    {
+      "id": "mcq-120-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who made the sculpture 'The Thinker'?",
+      "answers": [
+        "Auguste Rodin",
+        "Michelangelo",
+        "Constantin Brâncuși",
+        "Gian Lorenzo Bernini"
+      ]
+    },
+    {
+      "id": "mcq-120-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на скулптурата „Мислителят“?",
+      "answers": [
+        "Огюст Роден",
+        "Микеланджело",
+        "Константин Бранкузи",
+        "Джан Лоренцо Бернини"
+      ]
+    },
+    {
+      "id": "mcq-121-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'The Little Prince'?",
+      "answers": [
+        "Antoine de Saint-Exupéry",
+        "Jules Verne",
+        "Alexandre Dumas",
+        "Victor Hugo"
+      ]
+    },
+    {
+      "id": "mcq-121-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал „Малкият принц“?",
+      "answers": [
+        "Антоан дьо Сент-Екзюпери",
+        "Жул Верн",
+        "Александър Дюма",
+        "Виктор Юго"
+      ]
+    },
+    {
+      "id": "mcq-122-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who painted 'Guernica'?",
+      "answers": [
+        "Pablo Picasso",
+        "Salvador Dalí",
+        "Joan Miró",
+        "Francisco Goya"
+      ]
+    },
+    {
+      "id": "mcq-122-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е нарисувал „Герника“?",
+      "answers": [
+        "Пабло Пикасо",
+        "Салвадор Дали",
+        "Жоан Миро",
+        "Франсиско Гоя"
+      ]
+    },
+    {
+      "id": "mcq-123-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "In which city is the Prado Museum?",
+      "answers": [
+        "Madrid",
+        "Barcelona",
+        "Lisbon",
+        "Seville"
+      ]
+    },
+    {
+      "id": "mcq-123-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "В кой град се намира музеят „Прадо“?",
+      "answers": [
+        "Мадрид",
+        "Барселона",
+        "Лисабон",
+        "Севиля"
+      ]
+    },
+    {
+      "id": "mcq-124-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who composed the ballet 'Swan Lake'?",
+      "answers": [
+        "Pyotr Tchaikovsky",
+        "Sergei Prokofiev",
+        "Igor Stravinsky",
+        "Sergei Rachmaninoff"
+      ]
+    },
+    {
+      "id": "mcq-124-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е композирал балета „Лебедово езеро“?",
+      "answers": [
+        "Пьотър Чайковски",
+        "Сергей Прокофиев",
+        "Игор Стравински",
+        "Сергей Рахманинов"
+      ]
+    },
+    {
+      "id": "mcq-125-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who composed the opera 'Carmen'?",
+      "answers": [
+        "Georges Bizet",
+        "Giuseppe Verdi",
+        "Giacomo Puccini",
+        "Charles Gounod"
+      ]
+    },
+    {
+      "id": "mcq-125-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е композирал операта „Кармен“?",
+      "answers": [
+        "Жорж Бизе",
+        "Джузепе Верди",
+        "Джакомо Пучини",
+        "Шарл Гуно"
+      ]
+    },
+    {
+      "id": "mcq-126-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote the novel '1984'?",
+      "answers": [
+        "George Orwell",
+        "Aldous Huxley",
+        "Ray Bradbury",
+        "H. G. Wells"
+      ]
+    },
+    {
+      "id": "mcq-126-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал романа „1984“?",
+      "answers": [
+        "Джордж Оруел",
+        "Олдъс Хъксли",
+        "Рей Бредбъри",
+        "Хърбърт Уелс"
+      ]
+    },
+    {
+      "id": "mcq-127-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who created the detective Hercule Poirot?",
+      "answers": [
+        "Agatha Christie",
+        "Arthur Conan Doyle",
+        "Georges Simenon",
+        "Raymond Chandler"
+      ]
+    },
+    {
+      "id": "mcq-127-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е създал детектива Еркюл Поаро?",
+      "answers": [
+        "Агата Кристи",
+        "Артър Конан Дойл",
+        "Жорж Сименон",
+        "Реймънд Чандлър"
+      ]
+    },
+    {
+      "id": "mcq-128-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who directed the film 'E.T. the Extra-Terrestrial'?",
+      "answers": [
+        "Steven Spielberg",
+        "George Lucas",
+        "James Cameron",
+        "Ridley Scott"
+      ]
+    },
+    {
+      "id": "mcq-128-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е режисьорът на филма „Извънземното“ (1982 г.)?",
+      "answers": [
+        "Стивън Спилбърг",
+        "Джордж Лукас",
+        "Джеймс Камерън",
+        "Ридли Скот"
+      ]
+    },
+    {
+      "id": "mcq-129-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which Bulgarian-born artist wrapped the Reichstag in Berlin together with Jeanne-Claude?",
+      "answers": [
+        "Christo",
+        "Jules Pascin",
+        "Zlatyu Boyadzhiev",
+        "Vladimir Dimitrov"
+      ]
+    },
+    {
+      "id": "mcq-129-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой роден в България художник опакова Райхстага заедно с Жан-Клод?",
+      "answers": [
+        "Кристо",
+        "Жул Паскин",
+        "Златю Бояджиев",
+        "Дечко Узунов"
+      ]
+    },
+    {
+      "id": "mcq-130-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which winner of the Nobel Prize in Literature was born in Ruse?",
+      "answers": [
+        "Elias Canetti",
+        "Ivo Andrić",
+        "Herta Müller",
+        "Thomas Mann"
+      ]
+    },
+    {
+      "id": "mcq-130-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой носител на Нобелова награда за литература е роден в Русе?",
+      "answers": [
+        "Елиас Канети",
+        "Иво Андрич",
+        "Херта Мюлер",
+        "Томас Ман"
+      ]
+    },
+    {
+      "id": "mcq-131-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which novel won Georgi Gospodinov the 2023 International Booker Prize?",
+      "answers": [
+        "Time Shelter",
+        "The Physics of Sorrow",
+        "Natural Novel",
+        "Death and the Gardener"
+      ]
+    },
+    {
+      "id": "mcq-131-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "За кой роман Георги Господинов получава Международната награда „Букър“ през 2023 г.?",
+      "answers": [
+        "„Времеубежище“",
+        "„Физика на тъгата“",
+        "„Естествен роман“",
+        "„Градинарят и смъртта“"
+      ]
+    },
+    {
+      "id": "mcq-132-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "What do Bulgarian nestinari dance on barefoot?",
+      "answers": [
+        "Glowing embers",
+        "Broken glass",
+        "Ice",
+        "Sharp stones"
+      ]
+    },
+    {
+      "id": "mcq-132-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Върху какво танцуват боси нестинарите?",
+      "answers": [
+        "Жарава",
+        "Счупени стъкла",
+        "Лед",
+        "Остри камъни"
+      ]
+    },
+    {
+      "id": "mcq-133-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which Bulgarian city hosts the Surva festival of masquerade games?",
+      "answers": [
+        "Pernik",
+        "Gabrovo",
+        "Sliven",
+        "Pleven"
+      ]
+    },
+    {
+      "id": "mcq-133-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "В кой български град се провежда маскарадният фестивал „Сурва“?",
+      "answers": [
+        "Перник",
+        "Габрово",
+        "Сливен",
+        "Плевен"
+      ]
+    },
+    {
+      "id": "mcq-134-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which Bulgarian city is known as the country's capital of humour?",
+      "answers": [
+        "Gabrovo",
+        "Pernik",
+        "Razgrad",
+        "Haskovo"
+      ]
+    },
+    {
+      "id": "mcq-134-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой български град е известен като столица на хумора?",
+      "answers": [
+        "Габрово",
+        "Перник",
+        "Разград",
+        "Хасково"
+      ]
+    },
+    {
+      "id": "mcq-135-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "In which Beethoven symphony is the 'Ode to Joy' sung?",
+      "answers": [
+        "Ninth",
+        "Fifth",
+        "Third",
+        "Sixth"
+      ]
+    },
+    {
+      "id": "mcq-135-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "В коя симфония на Бетовен звучи „Ода на радостта“?",
+      "answers": [
+        "Деветата",
+        "Петата",
+        "Третата",
+        "Шестата"
+      ]
+    },
+    {
+      "id": "mcq-136-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which band recorded 'Bohemian Rhapsody'?",
+      "answers": [
+        "Queen",
+        "Led Zeppelin",
+        "Pink Floyd",
+        "The Rolling Stones"
+      ]
+    },
+    {
+      "id": "mcq-136-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Коя група записва песента „Бохемска рапсодия“ (Bohemian Rhapsody)?",
+      "answers": [
+        "„Куин“",
+        "„Лед Цепелин“",
+        "„Пинк Флойд“",
+        "„Ролинг Стоунс“"
+      ]
+    },
+    {
+      "id": "mcq-137-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who is the god of the sea in Greek mythology?",
+      "answers": [
+        "Poseidon",
+        "Hades",
+        "Ares",
+        "Hephaestus"
+      ]
+    },
+    {
+      "id": "mcq-137-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е богът на морето в древногръцката митология?",
+      "answers": [
+        "Посейдон",
+        "Хадес",
+        "Арес",
+        "Хефест"
+      ]
+    },
+    {
+      "id": "mcq-138-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Whom does Orpheus try to bring back from the underworld?",
+      "answers": [
+        "Eurydice",
+        "Persephone",
+        "Ariadne",
+        "Penelope"
+      ]
+    },
+    {
+      "id": "mcq-138-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кого се опитва да върне Орфей от подземното царство?",
+      "answers": [
+        "Евридика",
+        "Персефона",
+        "Ариадна",
+        "Пенелопа"
+      ]
+    },
+    {
+      "id": "mcq-139-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote the fairy tale 'The Little Mermaid'?",
+      "answers": [
+        "Hans Christian Andersen",
+        "Charles Perrault",
+        "Jacob Grimm",
+        "Lewis Carroll"
+      ]
+    },
+    {
+      "id": "mcq-139-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал приказката „Малката русалка“?",
+      "answers": [
+        "Ханс Кристиан Андерсен",
+        "Шарл Перо",
+        "Якоб Грим",
+        "Луис Карол"
+      ]
+    },
+    {
+      "id": "mcq-140-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the chemical symbol for silver?",
+      "answers": [
+        "Ag",
+        "Si",
+        "Sr",
+        "Sb"
+      ]
+    },
+    {
+      "id": "mcq-140-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Какъв е химичният символ на среброто?",
+      "answers": [
+        "Ag",
+        "Si",
+        "Sr",
+        "Sb"
+      ]
+    },
+    {
+      "id": "mcq-141-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which is the lightest chemical element?",
+      "answers": [
+        "Hydrogen",
+        "Helium",
+        "Lithium",
+        "Oxygen"
+      ]
+    },
+    {
+      "id": "mcq-141-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой е най-лекият химичен елемент?",
+      "answers": [
+        "Водородът",
+        "Хелият",
+        "Литият",
+        "Кислородът"
+      ]
+    },
+    {
+      "id": "mcq-142-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which instrument measures atmospheric pressure?",
+      "answers": [
+        "Barometer",
+        "Hygrometer",
+        "Anemometer",
+        "Voltmeter"
+      ]
+    },
+    {
+      "id": "mcq-142-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "С кой уред се измерва атмосферното налягане?",
+      "answers": [
+        "Барометър",
+        "Хигрометър",
+        "Анемометър",
+        "Волтметър"
+      ]
+    },
+    {
+      "id": "mcq-143-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which planet rotates almost on its side?",
+      "answers": [
+        "Uranus",
+        "Neptune",
+        "Saturn",
+        "Mars"
+      ]
+    },
+    {
+      "id": "mcq-143-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя планета се върти почти „легнала“ на една страна?",
+      "answers": [
+        "Уран",
+        "Нептун",
+        "Сатурн",
+        "Марс"
+      ]
+    },
+    {
+      "id": "mcq-144-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which is the largest moon in the Solar System?",
+      "answers": [
+        "Ganymede",
+        "Titan",
+        "Callisto",
+        "Europa"
+      ]
+    },
+    {
+      "id": "mcq-144-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой е най-големият спътник на планета в Слънчевата система?",
+      "answers": [
+        "Ганимед",
+        "Титан",
+        "Калисто",
+        "Европа"
+      ]
+    },
+    {
+      "id": "mcq-145-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Who formulated the three laws of motion?",
+      "answers": [
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Johannes Kepler",
+        "Albert Einstein"
+      ]
+    },
+    {
+      "id": "mcq-145-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой формулира трите закона за движението?",
+      "answers": [
+        "Исак Нютон",
+        "Галилео Галилей",
+        "Йоханес Кеплер",
+        "Алберт Айнщайн"
+      ]
+    },
+    {
+      "id": "mcq-146-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which chemist published a periodic table of the elements in 1869?",
+      "answers": [
+        "Dmitri Mendeleev",
+        "Antoine Lavoisier",
+        "John Dalton",
+        "Robert Boyle"
+      ]
+    },
+    {
+      "id": "mcq-146-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой химик публикува периодична таблица на елементите през 1869 г.?",
+      "answers": [
+        "Дмитрий Менделеев",
+        "Антоан Лавоазие",
+        "Джон Далтон",
+        "Робърт Бойл"
+      ]
+    },
+    {
+      "id": "mcq-147-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which cells carry oxygen in the blood?",
+      "answers": [
+        "Red blood cells",
+        "White blood cells",
+        "Platelets",
+        "Neurons"
+      ]
+    },
+    {
+      "id": "mcq-147-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кои клетки пренасят кислорода в кръвта?",
+      "answers": [
+        "Еритроцитите",
+        "Левкоцитите",
+        "Тромбоцитите",
+        "Невроните"
+      ]
+    },
+    {
+      "id": "mcq-148-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which vitamin does human skin produce in sunlight?",
+      "answers": [
+        "Vitamin D",
+        "Vitamin C",
+        "Vitamin A",
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "mcq-148-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой витамин се образува в кожата под действието на слънцето?",
+      "answers": [
+        "Витамин D",
+        "Витамин C",
+        "Витамин A",
+        "Витамин K"
+      ]
+    },
+    {
+      "id": "mcq-149-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which organ produces insulin?",
+      "answers": [
+        "Pancreas",
+        "Liver",
+        "Kidneys",
+        "Spleen"
+      ]
+    },
+    {
+      "id": "mcq-149-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой орган произвежда инсулин?",
+      "answers": [
+        "Панкреасът",
+        "Черният дроб",
+        "Бъбреците",
+        "Далакът"
+      ]
+    },
+    {
+      "id": "mcq-150-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the unit of frequency?",
+      "answers": [
+        "Hertz",
+        "Joule",
+        "Newton",
+        "Pascal"
+      ]
+    },
+    {
+      "id": "mcq-150-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя е мерната единица за честота?",
+      "answers": [
+        "Херц",
+        "Джаул",
+        "Нютон",
+        "Паскал"
+      ]
+    },
+    {
+      "id": "mcq-151-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Who was the first woman to win a Nobel Prize?",
+      "answers": [
+        "Marie Curie",
+        "Irène Joliot-Curie",
+        "Bertha von Suttner",
+        "Lise Meitner"
+      ]
+    },
+    {
+      "id": "mcq-151-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя е първата жена, получила Нобелова награда?",
+      "answers": [
+        "Мария Кюри",
+        "Ирен Жолио-Кюри",
+        "Берта фон Зутнер",
+        "Лиза Майтнер"
+      ]
+    },
+    {
+      "id": "mcq-152-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which metal is liquid at room temperature?",
+      "answers": [
+        "Mercury",
+        "Lead",
+        "Tin",
+        "Zinc"
+      ]
+    },
+    {
+      "id": "mcq-152-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой метал е течен при стайна температура?",
+      "answers": [
+        "Живакът",
+        "Оловото",
+        "Калаят",
+        "Цинкът"
+      ]
+    },
+    {
+      "id": "mcq-153-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which is the longest bone in the human body?",
+      "answers": [
+        "Femur",
+        "Tibia",
+        "Humerus",
+        "Fibula"
+      ]
+    },
+    {
+      "id": "mcq-153-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя е най-дългата кост в човешкото тяло?",
+      "answers": [
+        "Бедрената",
+        "Голямопищялната",
+        "Раменната",
+        "Лъчевата"
+      ]
+    },
+    {
+      "id": "mcq-154-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which is the closest star to the Sun?",
+      "answers": [
+        "Proxima Centauri",
+        "Sirius",
+        "Vega",
+        "Barnard's Star"
+      ]
+    },
+    {
+      "id": "mcq-154-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Коя звезда е най-близо до Слънцето?",
+      "answers": [
+        "Проксима Кентавър",
+        "Сириус",
+        "Вега",
+        "Звездата на Барнард"
+      ]
+    },
+    {
+      "id": "mcq-155-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Who invented dynamite?",
+      "answers": [
+        "Alfred Nobel",
+        "Thomas Edison",
+        "Nikola Tesla",
+        "James Watt"
+      ]
+    },
+    {
+      "id": "mcq-155-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой е изобретил динамита?",
+      "answers": [
+        "Алфред Нобел",
+        "Томас Едисън",
+        "Никола Тесла",
+        "Джеймс Уат"
+      ]
+    },
+    {
+      "id": "mcq-156-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What does a Geiger counter detect?",
+      "answers": [
+        "Ionising radiation",
+        "Magnetic fields",
+        "Humidity",
+        "Sound waves"
+      ]
+    },
+    {
+      "id": "mcq-156-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Какво засича Гайгеровият брояч?",
+      "answers": [
+        "Йонизиращо лъчение",
+        "Магнитно поле",
+        "Влажност",
+        "Звукови вълни"
+      ]
+    },
+    {
+      "id": "mcq-157-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which metal is extracted mainly from bauxite?",
+      "answers": [
+        "Aluminium",
+        "Copper",
+        "Iron",
+        "Titanium"
+      ]
+    },
+    {
+      "id": "mcq-157-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Кой метал се добива главно от боксит?",
+      "answers": [
+        "Алуминий",
+        "Мед",
+        "Желязо",
+        "Титан"
+      ]
+    },
+    {
+      "id": "mcq-158-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which is the fastest land animal over short distances?",
+      "answers": [
+        "Cheetah",
+        "Lion",
+        "Pronghorn",
+        "Greyhound"
+      ]
+    },
+    {
+      "id": "mcq-158-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кое е най-бързото сухоземно животно на къси разстояния?",
+      "answers": [
+        "Гепардът",
+        "Лъвът",
+        "Вилорогът",
+        "Хрътката"
+      ]
+    },
+    {
+      "id": "mcq-159-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which is the largest living bird?",
+      "answers": [
+        "Ostrich",
+        "Emu",
+        "Emperor penguin",
+        "Andean condor"
+      ]
+    },
+    {
+      "id": "mcq-159-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Коя е най-голямата съвременна птица?",
+      "answers": [
+        "Щраусът",
+        "Емуто",
+        "Императорският пингвин",
+        "Андският кондор"
+      ]
+    },
+    {
+      "id": "mcq-160-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which are the only mammals capable of powered flight?",
+      "answers": [
+        "Bats",
+        "Flying squirrels",
+        "Sugar gliders",
+        "Colugos"
+      ]
+    },
+    {
+      "id": "mcq-160-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кои са единствените бозайници, които могат да летят активно?",
+      "answers": [
+        "Прилепите",
+        "Летящите катерици",
+        "Лемурите",
+        "Дългопетите"
+      ]
+    },
+    {
+      "id": "mcq-161-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "On which tree do acorns grow?",
+      "answers": [
+        "Oak",
+        "Beech",
+        "Hornbeam",
+        "Ash"
+      ]
+    },
+    {
+      "id": "mcq-161-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "На кое дърво растат жълъдите?",
+      "answers": [
+        "Дъб",
+        "Бук",
+        "Габър",
+        "Ясен"
+      ]
+    },
+    {
+      "id": "mcq-162-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which of these animals does not live in Antarctica?",
+      "answers": [
+        "Polar bear",
+        "Emperor penguin",
+        "Leopard seal",
+        "Weddell seal"
+      ]
+    },
+    {
+      "id": "mcq-162-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кое от тези животни не живее в Антарктида?",
+      "answers": [
+        "Полярната мечка",
+        "Императорският пингвин",
+        "Морският леопард",
+        "Тюленът на Уедел"
+      ]
+    },
+    {
+      "id": "mcq-163-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "What does the giant panda mostly eat?",
+      "answers": [
+        "Bamboo",
+        "Fish",
+        "Eucalyptus leaves",
+        "Ants"
+      ]
+    },
+    {
+      "id": "mcq-163-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "С какво се храни главно голямата панда?",
+      "answers": [
+        "Бамбук",
+        "Риба",
+        "Листа от евкалипт",
+        "Мравки"
+      ]
+    },
+    {
+      "id": "mcq-164-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which of these animals is a marsupial?",
+      "answers": [
+        "Koala",
+        "Platypus",
+        "Sloth",
+        "Beaver"
+      ]
+    },
+    {
+      "id": "mcq-164-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кое от тези животни е торбесто?",
+      "answers": [
+        "Коалата",
+        "Птицечовката",
+        "Ленивецът",
+        "Бобърът"
+      ]
+    },
+    {
+      "id": "mcq-165-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which of these mammals lays eggs?",
+      "answers": [
+        "Platypus",
+        "Kangaroo",
+        "Armadillo",
+        "Hedgehog"
+      ]
+    },
+    {
+      "id": "mcq-165-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кой от тези бозайници снася яйца?",
+      "answers": [
+        "Птицечовката",
+        "Кенгуруто",
+        "Броненосецът",
+        "Таралежът"
+      ]
+    },
+    {
+      "id": "mcq-166-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which plant, nicknamed the flower of Orpheus, can revive after drying out completely?",
+      "answers": [
+        "Haberlea",
+        "Edelweiss",
+        "Gentian",
+        "Peony"
+      ]
+    },
+    {
+      "id": "mcq-166-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кое растение, наричано „цветето на Орфей“, може да се съживи, след като напълно изсъхне?",
+      "answers": [
+        "Родопският силивряк",
+        "Еделвайсът",
+        "Кокичето",
+        "Божурът"
+      ]
+    },
+    {
+      "id": "mcq-167-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Srebarna reserve in Bulgaria is famous for its colony of which birds?",
+      "answers": [
+        "Dalmatian pelicans",
+        "Flamingos",
+        "Puffins",
+        "Griffon vultures"
+      ]
+    },
+    {
+      "id": "mcq-167-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "С колонията на кои птици е известен резерватът „Сребърна“?",
+      "answers": [
+        "Къдроглавите пеликани",
+        "Фламингото",
+        "Тъпоклюните кайри",
+        "Белоглавите лешояди"
+      ]
+    },
+    {
+      "id": "mcq-168-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which bird is the fastest in a dive?",
+      "answers": [
+        "Peregrine falcon",
+        "Golden eagle",
+        "Common swift",
+        "Snowy owl"
+      ]
+    },
+    {
+      "id": "mcq-168-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Коя птица е най-бърза при пикиране?",
+      "answers": [
+        "Соколът скитник",
+        "Скалният орел",
+        "Черният бързолет",
+        "Снежната сова"
+      ]
+    },
+    {
+      "id": "mcq-169-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which is the tallest living animal?",
+      "answers": [
+        "Giraffe",
+        "African elephant",
+        "Ostrich",
+        "Moose"
+      ]
+    },
+    {
+      "id": "mcq-169-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Кое е най-високото съвременно животно?",
+      "answers": [
+        "Жирафът",
+        "Африканският слон",
+        "Щраусът",
+        "Лосът"
+      ]
+    },
+    {
+      "id": "mcq-170-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which Italian city is the home of pizza Margherita?",
+      "answers": [
+        "Naples",
+        "Rome",
+        "Milan",
+        "Venice"
+      ]
+    },
+    {
+      "id": "mcq-170-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Кой италиански град е родината на пица „Маргарита“?",
+      "answers": [
+        "Неапол",
+        "Рим",
+        "Милано",
+        "Венеция"
+      ]
+    },
+    {
+      "id": "mcq-171-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "What is the main ingredient of guacamole?",
+      "answers": [
+        "Avocado",
+        "Cucumber",
+        "Green peas",
+        "Courgette"
+      ]
+    },
+    {
+      "id": "mcq-171-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Коя е основната съставка на гуакамолето?",
+      "answers": [
+        "Авокадо",
+        "Краставица",
+        "Грах",
+        "Тиквичка"
+      ]
+    },
+    {
+      "id": "mcq-172-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which legume is hummus made from?",
+      "answers": [
+        "Chickpeas",
+        "Lentils",
+        "Broad beans",
+        "Soybeans"
+      ]
+    },
+    {
+      "id": "mcq-172-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "От какво бобово растение се прави хумус?",
+      "answers": [
+        "Нахут",
+        "Леща",
+        "Бакла",
+        "Соя"
+      ]
+    },
+    {
+      "id": "mcq-173-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "From which flower does saffron come?",
+      "answers": [
+        "Crocus",
+        "Tulip",
+        "Lily",
+        "Poppy"
+      ]
+    },
+    {
+      "id": "mcq-173-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "От кое цвете се получава шафранът?",
+      "answers": [
+        "Минзухар",
+        "Лале",
+        "Лилия",
+        "Мак"
+      ]
+    },
+    {
+      "id": "mcq-174-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which nuts are used to make marzipan?",
+      "answers": [
+        "Almonds",
+        "Walnuts",
+        "Hazelnuts",
+        "Peanuts"
+      ]
+    },
+    {
+      "id": "mcq-174-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "От какви ядки се прави марципанът?",
+      "answers": [
+        "Бадеми",
+        "Орехи",
+        "Лешници",
+        "Фъстъци"
+      ]
+    },
+    {
+      "id": "mcq-175-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which country is the home of kimchi?",
+      "answers": [
+        "Korea",
+        "Japan",
+        "Vietnam",
+        "Thailand"
+      ]
+    },
+    {
+      "id": "mcq-175-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "От коя страна произхожда кимчито?",
+      "answers": [
+        "Корея",
+        "Япония",
+        "Виетнам",
+        "Тайланд"
+      ]
+    },
+    {
+      "id": "mcq-176-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which spice gives curry powder its yellow colour?",
+      "answers": [
+        "Turmeric",
+        "Cumin",
+        "Cinnamon",
+        "Black pepper"
+      ]
+    },
+    {
+      "id": "mcq-176-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Коя подправка придава жълтия цвят на кърито?",
+      "answers": [
+        "Куркума",
+        "Кимион",
+        "Канела",
+        "Черен пипер"
+      ]
+    },
+    {
+      "id": "mcq-177-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "What is tofu made from?",
+      "answers": [
+        "Soybeans",
+        "Rice",
+        "Coconut",
+        "Wheat"
+      ]
+    },
+    {
+      "id": "mcq-177-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "От какво се прави тофу?",
+      "answers": [
+        "Соя",
+        "Ориз",
+        "Кокос",
+        "Пшеница"
+      ]
+    },
+    {
+      "id": "mcq-178-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which of these is not in a classic Bulgarian Shopska salad?",
+      "answers": [
+        "Lettuce",
+        "Tomatoes",
+        "Cucumbers",
+        "White brined cheese"
+      ]
+    },
+    {
+      "id": "mcq-178-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Кое от изброените не е част от класическата шопска салата?",
+      "answers": [
+        "Маруля",
+        "Домати",
+        "Краставици",
+        "Сирене"
+      ]
+    },
+    {
+      "id": "mcq-179-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which of these is a Bulgarian red grape variety?",
+      "answers": [
+        "Mavrud",
+        "Tempranillo",
+        "Malbec",
+        "Sangiovese"
+      ]
+    },
+    {
+      "id": "mcq-179-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Кой от тези сортове червено грозде е български?",
+      "answers": [
+        "Мавруд",
+        "Темпранийо",
+        "Малбек",
+        "Санджовезе"
+      ]
+    },
+    {
+      "id": "mcq-180-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which Bulgarian footballer won the Ballon d'Or in 1994?",
+      "answers": [
+        "Hristo Stoichkov",
+        "Emil Kostadinov",
+        "Krasimir Balakov",
+        "Yordan Letchkov"
+      ]
+    },
+    {
+      "id": "mcq-180-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой български футболист печели „Златната топка“ през 1994 г.?",
+      "answers": [
+        "Христо Стоичков",
+        "Емил Костадинов",
+        "Красимир Балъков",
+        "Йордан Лечков"
+      ]
+    },
+    {
+      "id": "mcq-181-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "In which athletics event was Stefka Kostadinova an Olympic champion?",
+      "answers": [
+        "High jump",
+        "Long jump",
+        "Triple jump",
+        "Pole vault"
+      ]
+    },
+    {
+      "id": "mcq-181-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "В коя дисциплина Стефка Костадинова е олимпийска шампионка?",
+      "answers": [
+        "Висок скок",
+        "Дълъг скок",
+        "Троен скок",
+        "Овчарски скок"
+      ]
+    },
+    {
+      "id": "mcq-182-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which team did Bulgaria knock out in the quarter-finals of the 1994 World Cup?",
+      "answers": [
+        "Germany",
+        "Argentina",
+        "Mexico",
+        "Italy"
+      ]
+    },
+    {
+      "id": "mcq-182-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой отбор е отстранен от България на четвъртфинала на Световното първенство през 1994 г.?",
+      "answers": [
+        "Германия",
+        "Аржентина",
+        "Мексико",
+        "Италия"
+      ]
+    },
+    {
+      "id": "mcq-183-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "In which game or sport did Bulgaria's Veselin Topalov become world champion in 2005?",
+      "answers": [
+        "Chess",
+        "Boxing",
+        "Judo",
+        "Snooker"
+      ]
+    },
+    {
+      "id": "mcq-183-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "В кой спорт Веселин Топалов става световен шампион през 2005 г.?",
+      "answers": [
+        "Шахмат",
+        "Бокс",
+        "Джудо",
+        "Снукър"
+      ]
+    },
+    {
+      "id": "mcq-184-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which Grand Slam tennis tournament is played on grass?",
+      "answers": [
+        "Wimbledon",
+        "Roland Garros",
+        "US Open",
+        "Australian Open"
+      ]
+    },
+    {
+      "id": "mcq-184-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой тенис турнир от Големия шлем се играе на трева?",
+      "answers": [
+        "„Уимбълдън“",
+        "„Ролан Гарос“",
+        "Откритото на САЩ",
+        "Откритото на Австралия"
+      ]
+    },
+    {
+      "id": "mcq-185-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which country won the first FIFA World Cup in 1930?",
+      "answers": [
+        "Uruguay",
+        "Argentina",
+        "Brazil",
+        "Italy"
+      ]
+    },
+    {
+      "id": "mcq-185-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Коя държава печели първото Световно първенство по футбол през 1930 г.?",
+      "answers": [
+        "Уругвай",
+        "Аржентина",
+        "Бразилия",
+        "Италия"
+      ]
+    },
+    {
+      "id": "mcq-186-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which city hosted the 2008 Summer Olympics?",
+      "answers": [
+        "Beijing",
+        "Athens",
+        "London",
+        "Sydney"
+      ]
+    },
+    {
+      "id": "mcq-186-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой град е домакин на летните олимпийски игри през 2008 г.?",
+      "answers": [
+        "Пекин",
+        "Атина",
+        "Лондон",
+        "Сидни"
+      ]
+    },
+    {
+      "id": "mcq-187-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which sport is played with a shuttlecock?",
+      "answers": [
+        "Badminton",
+        "Squash",
+        "Lacrosse",
+        "Polo"
+      ]
+    },
+    {
+      "id": "mcq-187-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "В кой спорт се играе с перце?",
+      "answers": [
+        "Бадминтон",
+        "Скуош",
+        "Лакрос",
+        "Поло"
+      ]
+    },
+    {
+      "id": "mcq-188-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which country did sprinter Usain Bolt represent?",
+      "answers": [
+        "Jamaica",
+        "USA",
+        "Trinidad and Tobago",
+        "Canada"
+      ]
+    },
+    {
+      "id": "mcq-188-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "За коя държава се състезава спринтьорът Юсейн Болт?",
+      "answers": [
+        "Ямайка",
+        "САЩ",
+        "Тринидад и Тобаго",
+        "Канада"
+      ]
+    },
+    {
+      "id": "mcq-189-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which tournament did Grigor Dimitrov win in November 2017?",
+      "answers": [
+        "ATP Finals",
+        "Wimbledon",
+        "US Open",
+        "Paris Masters"
+      ]
+    },
+    {
+      "id": "mcq-189-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой турнир печели Григор Димитров през ноември 2017 г.?",
+      "answers": [
+        "Финалния турнир на АТП",
+        "„Уимбълдън“",
+        "Откритото на САЩ",
+        "Мастърса в Париж"
+      ]
+    },
+    {
+      "id": "mcq-190-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "What colour jersey does the overall leader of the Tour de France wear?",
+      "answers": [
+        "Yellow",
+        "Green",
+        "Pink",
+        "Red"
+      ]
+    },
+    {
+      "id": "mcq-190-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Какъв цвят е фланелката на водача в генералното класиране на Тур дьо Франс?",
+      "answers": [
+        "Жълта",
+        "Зелена",
+        "Розова",
+        "Червена"
+      ]
+    },
+    {
+      "id": "mcq-191-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "In which country did judo originate?",
+      "answers": [
+        "Japan",
+        "China",
+        "South Korea",
+        "Thailand"
+      ]
+    },
+    {
+      "id": "mcq-191-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "В коя страна възниква джудото?",
+      "answers": [
+        "Япония",
+        "Китай",
+        "Южна Корея",
+        "Тайланд"
+      ]
+    },
+    {
+      "id": "num-060-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is K2, the world's second-highest mountain (in metres)?",
+      "numeric_answer": 8611
+    },
+    {
+      "id": "num-060-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок К2, вторият по височина връх в света (в метри)?",
+      "numeric_answer": 8611
+    },
+    {
+      "id": "num-061-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Golyam Perelik, the highest peak in the Rhodopes (in metres)?",
+      "numeric_answer": 2191
+    },
+    {
+      "id": "num-061-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок Голям Перелик, първенецът на Родопите (в метри)?",
+      "numeric_answer": 2191
+    },
+    {
+      "id": "num-062-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Mount Fuji in Japan (in metres)?",
+      "numeric_answer": 3776
+    },
+    {
+      "id": "num-062-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висока планината Фуджи в Япония (в метри)?",
+      "numeric_answer": 3776
+    },
+    {
+      "id": "num-063-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is the Burj Khalifa skyscraper in Dubai (in metres)?",
+      "numeric_answer": 828
+    },
+    {
+      "id": "num-063-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко е висок небостъргачът „Бурдж Халифа“ в Дубай (в метри)?",
+      "numeric_answer": 828
+    },
+    {
+      "id": "num-064-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "What is the maximum depth of Lake Baikal (in metres)?",
+      "numeric_answer": 1642
+    },
+    {
+      "id": "num-064-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Каква е най-голямата дълбочина на езерото Байкал (в метри)?",
+      "numeric_answer": 1642
+    },
+    {
+      "id": "num-065-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "Through or along how many countries does the Danube flow?",
+      "numeric_answer": 10
+    },
+    {
+      "id": "num-065-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "През или покрай колко държави тече Дунав?",
+      "numeric_answer": 10
+    },
+    {
+      "id": "num-066-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many cantons does Switzerland have?",
+      "numeric_answer": 26
+    },
+    {
+      "id": "num-066-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко кантона има Швейцария?",
+      "numeric_answer": 26
+    },
+    {
+      "id": "num-067-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many federal states does Germany have?",
+      "numeric_answer": 16
+    },
+    {
+      "id": "num-067-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко федерални провинции има Германия?",
+      "numeric_answer": 16
+    },
+    {
+      "id": "num-068-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many independent countries are there in South America?",
+      "numeric_answer": 12
+    },
+    {
+      "id": "num-068-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "Колко независими държави има в Южна Америка?",
+      "numeric_answer": 12
+    },
+    {
+      "id": "num-069-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How many countries share a land border with China?",
+      "numeric_answer": 14
+    },
+    {
+      "id": "num-069-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "С колко държави граничи Китай по суша?",
+      "numeric_answer": 14
+    },
+    {
+      "id": "num-070-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was Magna Carta first sealed?",
+      "numeric_answer": 1215
+    },
+    {
+      "id": "num-070-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година в Англия е издадена за първи път Магна харта?",
+      "numeric_answer": 1215
+    },
+    {
+      "id": "num-071-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the American colonies adopt the Declaration of Independence?",
+      "numeric_answer": 1776
+    },
+    {
+      "id": "num-071-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е приета Декларацията за независимост на САЩ?",
+      "numeric_answer": 1776
+    },
+    {
+      "id": "num-072-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the Chernobyl nuclear disaster happen?",
+      "numeric_answer": 1986
+    },
+    {
+      "id": "num-072-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година става аварията в Чернобилската АЕЦ?",
+      "numeric_answer": 1986
+    },
+    {
+      "id": "num-073-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the Battle of Achelous, where Simeon I crushed the Byzantine army?",
+      "numeric_answer": 917
+    },
+    {
+      "id": "num-073-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е битката при Ахелой, в която Симеон I разгромява византийците?",
+      "numeric_answer": 917
+    },
+    {
+      "id": "num-074-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the Tarnovo Constitution, Bulgaria's first, adopted?",
+      "numeric_answer": 1879
+    },
+    {
+      "id": "num-074-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е приета Търновската конституция?",
+      "numeric_answer": 1879
+    },
+    {
+      "id": "num-075-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was Vasil Levski born?",
+      "numeric_answer": 1837
+    },
+    {
+      "id": "num-075-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е роден Васил Левски?",
+      "numeric_answer": 1837
+    },
+    {
+      "id": "num-076-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did Bulgaria adopt the euro?",
+      "numeric_answer": 2026
+    },
+    {
+      "id": "num-076-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година България въвежда еврото?",
+      "numeric_answer": 2026
+    },
+    {
+      "id": "num-077-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the Western Roman emperor Romulus Augustulus deposed?",
+      "numeric_answer": 476
+    },
+    {
+      "id": "num-077-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е свален западноримският император Ромул Августул?",
+      "numeric_answer": 476
+    },
+    {
+      "id": "num-078-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the Wright brothers make their first powered flight?",
+      "numeric_answer": 1903
+    },
+    {
+      "id": "num-078-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година братята Райт извършват първия си полет с моторен самолет?",
+      "numeric_answer": 1903
+    },
+    {
+      "id": "num-079-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the United Nations founded?",
+      "numeric_answer": 1945
+    },
+    {
+      "id": "num-079-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е основана Организацията на обединените нации?",
+      "numeric_answer": 1945
+    },
+    {
+      "id": "num-080-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the Suez Canal opened?",
+      "numeric_answer": 1869
+    },
+    {
+      "id": "num-080-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е открит Суецкият канал?",
+      "numeric_answer": 1869
+    },
+    {
+      "id": "num-081-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the Soviet Union cease to exist?",
+      "numeric_answer": 1991
+    },
+    {
+      "id": "num-081-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година престава да съществува Съветският съюз?",
+      "numeric_answer": 1991
+    },
+    {
+      "id": "num-082-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many chemical elements had official names by the end of 2016?",
+      "numeric_answer": 118
+    },
+    {
+      "id": "num-082-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко химични елемента имат официални имена към края на 2016 г.?",
+      "numeric_answer": 118
+    },
+    {
+      "id": "num-083-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "What is the atomic number of iron?",
+      "numeric_answer": 26
+    },
+    {
+      "id": "num-083-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Какъв е атомният номер на желязото?",
+      "numeric_answer": 26
+    },
+    {
+      "id": "num-084-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many vertebrae are there in the human neck?",
+      "numeric_answer": 7
+    },
+    {
+      "id": "num-084-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко шийни прешлена има човекът?",
+      "numeric_answer": 7
+    },
+    {
+      "id": "num-085-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many ribs does a person normally have?",
+      "numeric_answer": 24
+    },
+    {
+      "id": "num-085-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко ребра обикновено има човекът?",
+      "numeric_answer": 24
+    },
+    {
+      "id": "num-086-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "In which year was the first artificial satellite, Sputnik 1, launched?",
+      "numeric_answer": 1957
+    },
+    {
+      "id": "num-086-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "През коя година е изстрелян първият изкуствен спътник „Спутник 1“?",
+      "numeric_answer": 1957
+    },
+    {
+      "id": "num-087-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "In which year did astronomers reclassify Pluto as a dwarf planet?",
+      "numeric_answer": 2006
+    },
+    {
+      "id": "num-087-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "През коя година астрономите обявяват Плутон за планета джудже?",
+      "numeric_answer": 2006
+    },
+    {
+      "id": "num-088-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "In which year was Dolly the sheep, the first mammal cloned from an adult cell, born?",
+      "numeric_answer": 1996
+    },
+    {
+      "id": "num-088-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "През коя година се ражда овцата Доли, първият бозайник, клониран от клетка на възрастно животно?",
+      "numeric_answer": 1996
+    },
+    {
+      "id": "num-089-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many Earth days does Mercury take to orbit the Sun, to the nearest day?",
+      "numeric_answer": 88
+    },
+    {
+      "id": "num-089-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "За колко земни дни Меркурий обикаля Слънцето, закръглено до цял ден?",
+      "numeric_answer": 88
+    },
+    {
+      "id": "num-090-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "What is the sum of all whole numbers from 1 to 100?",
+      "numeric_answer": 5050
+    },
+    {
+      "id": "num-090-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко е сборът на всички цели числа от 1 до 100?",
+      "numeric_answer": 5050
+    },
+    {
+      "id": "num-091-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many seconds are there in 24 hours?",
+      "numeric_answer": 86400
+    },
+    {
+      "id": "num-091-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "Колко секунди има в 24 часа?",
+      "numeric_answer": 86400
+    },
+    {
+      "id": "num-092-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Nature",
+      "text": "How many hearts does an octopus have?",
+      "numeric_answer": 3
+    },
+    {
+      "id": "num-092-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Природа",
+      "text": "Колко сърца има октоподът?",
+      "numeric_answer": 3
+    },
+    {
+      "id": "num-093-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Nature",
+      "text": "How many eyes does a honeybee have?",
+      "numeric_answer": 5
+    },
+    {
+      "id": "num-093-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Природа",
+      "text": "Колко очи има медоносната пчела?",
+      "numeric_answer": 5
+    },
+    {
+      "id": "num-094-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Nature",
+      "text": "How many vertebrae are there in a giraffe's neck?",
+      "numeric_answer": 7
+    },
+    {
+      "id": "num-094-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Природа",
+      "text": "Колко прешлена има във врата на жирафа?",
+      "numeric_answer": 7
+    },
+    {
+      "id": "num-095-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Nature",
+      "text": "How many permanent teeth does an adult dog normally have?",
+      "numeric_answer": 42
+    },
+    {
+      "id": "num-095-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Природа",
+      "text": "Колко постоянни зъба обикновено има възрастното куче?",
+      "numeric_answer": 42
+    },
+    {
+      "id": "num-096-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Nature",
+      "text": "How many permanent teeth does an adult cat normally have?",
+      "numeric_answer": 30
+    },
+    {
+      "id": "num-096-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Природа",
+      "text": "Колко постоянни зъба обикновено има възрастната котка?",
+      "numeric_answer": 30
+    },
+    {
+      "id": "num-097-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many symphonies did Beethoven complete?",
+      "numeric_answer": 9
+    },
+    {
+      "id": "num-097-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко завършени симфонии има Бетовен?",
+      "numeric_answer": 9
+    },
+    {
+      "id": "num-098-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "At what age did Mozart die?",
+      "numeric_answer": 35
+    },
+    {
+      "id": "num-098-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "На колко години умира Моцарт?",
+      "numeric_answer": 35
+    },
+    {
+      "id": "num-099-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many Oscars did the film 'Titanic' (1997) win?",
+      "numeric_answer": 11
+    },
+    {
+      "id": "num-099-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко награди „Оскар“ печели филмът „Титаник“ (1997 г.)?",
+      "numeric_answer": 11
+    },
+    {
+      "id": "num-100-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many letters are there in the modern Greek alphabet?",
+      "numeric_answer": 24
+    },
+    {
+      "id": "num-100-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко букви има съвременната гръцка азбука?",
+      "numeric_answer": 24
+    },
+    {
+      "id": "num-101-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many circles of Hell are there in Dante's 'Divine Comedy'?",
+      "numeric_answer": 9
+    },
+    {
+      "id": "num-101-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "Колко кръга има адът в „Божествена комедия“ на Данте?",
+      "numeric_answer": 9
+    },
+    {
+      "id": "num-102-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "How high did Stefka Kostadinova jump to set her world record in Rome in 1987 (in cm)?",
+      "numeric_answer": 209
+    },
+    {
+      "id": "num-102-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "Колко сантиметра прескача Стефка Костадинова при световния си рекорд в Рим през 1987 г.?",
+      "numeric_answer": 209
+    },
+    {
+      "id": "num-103-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "How many goals did Hristo Stoichkov score at the 1994 World Cup?",
+      "numeric_answer": 6
+    },
+    {
+      "id": "num-103-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "Колко гола вкарва Христо Стоичков на Световното първенство през 1994 г.?",
+      "numeric_answer": 6
+    },
+    {
+      "id": "num-104-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "What is the highest possible break in snooker without fouls by the opponent?",
+      "numeric_answer": 147
+    },
+    {
+      "id": "num-104-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "Колко точки е максималният брейк в снукъра без фал на противника?",
+      "numeric_answer": 147
+    },
+    {
+      "id": "num-105-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "How wide is a full-size football goal between the posts (in cm)?",
+      "numeric_answer": 732
+    },
+    {
+      "id": "num-105-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "Колко е широка футболната врата между гредите (в сантиметри)?",
+      "numeric_answer": 732
+    },
+    {
+      "id": "num-106-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "How high is a basketball hoop above the floor, to the nearest centimetre?",
+      "numeric_answer": 305
+    },
+    {
+      "id": "num-106-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "На каква височина е баскетболният кош, закръглено до цял сантиметър?",
+      "numeric_answer": 305
+    },
+    {
+      "id": "num-107-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Food & Drink",
+      "text": "How many millilitres are there in a standard bottle of wine?",
+      "numeric_answer": 750
+    },
+    {
+      "id": "num-107-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Храна и напитки",
+      "text": "Колко милилитра има в стандартна бутилка вино?",
+      "numeric_answer": 750
+    },
+    {
+      "id": "num-108-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Food & Drink",
+      "text": "In which year was Coca-Cola first sold, at a pharmacy in Atlanta?",
+      "numeric_answer": 1886
+    },
+    {
+      "id": "num-108-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Храна и напитки",
+      "text": "През коя година „Кока-Кола“ се продава за първи път в аптека в Атланта?",
+      "numeric_answer": 1886
+    },
+    {
+      "id": "mcq-192-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which river flows through Baghdad?",
+      "answers": [
+        "Tigris",
+        "Euphrates",
+        "Jordan",
+        "Indus"
+      ]
+    },
+    {
+      "id": "mcq-193-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Morocco?",
+      "answers": [
+        "Rabat",
+        "Casablanca",
+        "Marrakesh",
+        "Fez"
+      ]
+    },
+    {
+      "id": "mcq-194-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Vietnam?",
+      "answers": [
+        "Hanoi",
+        "Ho Chi Minh City",
+        "Da Nang",
+        "Hue"
+      ]
+    },
+    {
+      "id": "mcq-195-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "What is the capital of Kenya?",
+      "answers": [
+        "Nairobi",
+        "Mombasa",
+        "Kampala",
+        "Dodoma"
+      ]
+    },
+    {
+      "id": "mcq-196-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which US state is most of the Grand Canyon?",
+      "answers": [
+        "Arizona",
+        "Nevada",
+        "Colorado",
+        "New Mexico"
+      ]
+    },
+    {
+      "id": "mcq-197-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which country is the temple complex of Angkor Wat?",
+      "answers": [
+        "Cambodia",
+        "Thailand",
+        "Laos",
+        "Myanmar"
+      ]
+    },
+    {
+      "id": "mcq-198-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "In which country is the ancient city of Petra?",
+      "answers": [
+        "Jordan",
+        "Egypt",
+        "Lebanon",
+        "Syria"
+      ]
+    },
+    {
+      "id": "mcq-199-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which strait separates Asia from North America?",
+      "answers": [
+        "Bering Strait",
+        "Davis Strait",
+        "Cook Strait",
+        "Denmark Strait"
+      ]
+    },
+    {
+      "id": "mcq-200-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "To which country does Easter Island belong?",
+      "answers": [
+        "Chile",
+        "Ecuador",
+        "Peru",
+        "Argentina"
+      ]
+    },
+    {
+      "id": "mcq-201-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Geography",
+      "text": "Which country was formerly called Ceylon?",
+      "answers": [
+        "Sri Lanka",
+        "Myanmar",
+        "Malaysia",
+        "Bangladesh"
+      ]
+    },
+    {
+      "id": "mcq-202-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which archaeologist found the tomb of Tutankhamun in 1922?",
+      "answers": [
+        "Howard Carter",
+        "Arthur Evans",
+        "Heinrich Schliemann",
+        "Flinders Petrie"
+      ]
+    },
+    {
+      "id": "mcq-203-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who assassinated Abraham Lincoln?",
+      "answers": [
+        "John Wilkes Booth",
+        "Lee Harvey Oswald",
+        "Leon Czolgosz",
+        "Charles Guiteau"
+      ]
+    },
+    {
+      "id": "mcq-204-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was the first female prime minister of the United Kingdom?",
+      "answers": [
+        "Margaret Thatcher",
+        "Theresa May",
+        "Nancy Astor",
+        "Barbara Castle"
+      ]
+    },
+    {
+      "id": "mcq-205-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who was US president during the Cuban Missile Crisis?",
+      "answers": [
+        "John F. Kennedy",
+        "Dwight D. Eisenhower",
+        "Lyndon B. Johnson",
+        "Richard Nixon"
+      ]
+    },
+    {
+      "id": "mcq-206-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "In which city was Joan of Arc executed?",
+      "answers": [
+        "Rouen",
+        "Orléans",
+        "Reims",
+        "Paris"
+      ]
+    },
+    {
+      "id": "mcq-207-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which German cipher machine did the codebreakers at Bletchley Park famously crack?",
+      "answers": [
+        "Enigma",
+        "Purple",
+        "Typex",
+        "SIGABA"
+      ]
+    },
+    {
+      "id": "mcq-208-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Who founded the Mongol Empire in 1206?",
+      "answers": [
+        "Genghis Khan",
+        "Kublai Khan",
+        "Attila",
+        "Tamerlane"
+      ]
+    },
+    {
+      "id": "mcq-209-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which gladiator led a great slave revolt against Rome?",
+      "answers": [
+        "Spartacus",
+        "Verus",
+        "Commodus",
+        "Hannibal"
+      ]
+    },
+    {
+      "id": "mcq-210-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which ancient stone was the key to deciphering Egyptian hieroglyphs?",
+      "answers": [
+        "Rosetta Stone",
+        "Moabite Stone",
+        "Palermo Stone",
+        "Black Stone"
+      ]
+    },
+    {
+      "id": "mcq-211-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "History",
+      "text": "Which Greek island was the centre of the Minoan civilisation?",
+      "answers": [
+        "Crete",
+        "Rhodes",
+        "Lesbos",
+        "Naxos"
+      ]
+    },
+    {
+      "id": "mcq-212-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'Frankenstein'?",
+      "answers": [
+        "Mary Shelley",
+        "Bram Stoker",
+        "Edgar Allan Poe",
+        "Emily Brontë"
+      ]
+    },
+    {
+      "id": "mcq-213-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'Pride and Prejudice'?",
+      "answers": [
+        "Jane Austen",
+        "Charlotte Brontë",
+        "George Eliot",
+        "Virginia Woolf"
+      ]
+    },
+    {
+      "id": "mcq-214-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "On which London street does Sherlock Holmes live?",
+      "answers": [
+        "Baker Street",
+        "Fleet Street",
+        "Downing Street",
+        "Oxford Street"
+      ]
+    },
+    {
+      "id": "mcq-215-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which captain hunts the whale Moby Dick?",
+      "answers": [
+        "Ahab",
+        "Nemo",
+        "Hook",
+        "Flint"
+      ]
+    },
+    {
+      "id": "mcq-216-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who played drums for the Beatles on most of their records?",
+      "answers": [
+        "Ringo Starr",
+        "George Harrison",
+        "Keith Moon",
+        "Charlie Watts"
+      ]
+    },
+    {
+      "id": "mcq-217-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who recorded the album 'Thriller'?",
+      "answers": [
+        "Michael Jackson",
+        "Prince",
+        "Stevie Wonder",
+        "Lionel Richie"
+      ]
+    },
+    {
+      "id": "mcq-218-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who painted 'Girl with a Pearl Earring'?",
+      "answers": [
+        "Johannes Vermeer",
+        "Rembrandt",
+        "Frans Hals",
+        "Jan van Eyck"
+      ]
+    },
+    {
+      "id": "mcq-219-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who painted 'The Scream'?",
+      "answers": [
+        "Edvard Munch",
+        "Gustav Klimt",
+        "Egon Schiele",
+        "Wassily Kandinsky"
+      ]
+    },
+    {
+      "id": "mcq-220-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who painted the melting clocks of 'The Persistence of Memory'?",
+      "answers": [
+        "Salvador Dalí",
+        "René Magritte",
+        "Max Ernst",
+        "Pablo Picasso"
+      ]
+    },
+    {
+      "id": "mcq-221-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who directed the first 'Star Wars' film?",
+      "answers": [
+        "George Lucas",
+        "Steven Spielberg",
+        "Francis Ford Coppola",
+        "Stanley Kubrick"
+      ]
+    },
+    {
+      "id": "mcq-222-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "What was Pixar's first feature-length film?",
+      "answers": [
+        "Toy Story",
+        "A Bug's Life",
+        "Finding Nemo",
+        "Monsters, Inc."
+      ]
+    },
+    {
+      "id": "mcq-223-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who directed the 1960 film 'Psycho'?",
+      "answers": [
+        "Alfred Hitchcock",
+        "Orson Welles",
+        "Billy Wilder",
+        "Roman Polanski"
+      ]
+    },
+    {
+      "id": "mcq-224-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which country is the pop group ABBA from?",
+      "answers": [
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Finland"
+      ]
+    },
+    {
+      "id": "mcq-225-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Which weapon does the Norse god Thor carry?",
+      "answers": [
+        "A hammer",
+        "A spear",
+        "A trident",
+        "A bow"
+      ]
+    },
+    {
+      "id": "mcq-226-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Culture",
+      "text": "Who wrote 'The Great Gatsby'?",
+      "answers": [
+        "F. Scott Fitzgerald",
+        "Ernest Hemingway",
+        "John Steinbeck",
+        "William Faulkner"
+      ]
+    },
+    {
+      "id": "mcq-227-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the most common element in the universe?",
+      "answers": [
+        "Hydrogen",
+        "Oxygen",
+        "Carbon",
+        "Iron"
+      ]
+    },
+    {
+      "id": "mcq-228-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which scientist is said to have shouted 'Eureka!' in his bath?",
+      "answers": [
+        "Archimedes",
+        "Pythagoras",
+        "Euclid",
+        "Aristotle"
+      ]
+    },
+    {
+      "id": "mcq-229-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What does the 'www' in a web address stand for?",
+      "answers": [
+        "World Wide Web",
+        "World Web Wire",
+        "Wide World Web",
+        "Web World Wide"
+      ]
+    },
+    {
+      "id": "mcq-230-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "Which programmer wrote notes on Babbage's Analytical Engine?",
+      "answers": [
+        "Ada Lovelace",
+        "Grace Hopper",
+        "Margaret Hamilton",
+        "Hedy Lamarr"
+      ]
+    },
+    {
+      "id": "mcq-231-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Science",
+      "text": "What is the study of fungi called?",
+      "answers": [
+        "Mycology",
+        "Botany",
+        "Virology",
+        "Entomology"
+      ]
+    },
+    {
+      "id": "mcq-232-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "What do monarch butterfly caterpillars feed on?",
+      "answers": [
+        "Milkweed",
+        "Nettles",
+        "Oak leaves",
+        "Clover"
+      ]
+    },
+    {
+      "id": "mcq-233-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "What is a group of lions called?",
+      "answers": [
+        "A pride",
+        "A pack",
+        "A herd",
+        "A flock"
+      ]
+    },
+    {
+      "id": "mcq-234-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which is the largest living species of shark?",
+      "answers": [
+        "Whale shark",
+        "Great white shark",
+        "Basking shark",
+        "Tiger shark"
+      ]
+    },
+    {
+      "id": "mcq-235-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Nature",
+      "text": "Which tree species grows the tallest?",
+      "answers": [
+        "Coast redwood",
+        "Giant sequoia",
+        "Douglas fir",
+        "Sitka spruce"
+      ]
+    },
+    {
+      "id": "mcq-236-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "From which country does the cheese Gouda come?",
+      "answers": [
+        "Netherlands",
+        "Belgium",
+        "Switzerland",
+        "Denmark"
+      ]
+    },
+    {
+      "id": "mcq-237-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which spirit is the base of a mojito?",
+      "answers": [
+        "Rum",
+        "Vodka",
+        "Gin",
+        "Tequila"
+      ]
+    },
+    {
+      "id": "mcq-238-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Food & Drink",
+      "text": "Which fish is commonly used in Caesar salad dressing?",
+      "answers": [
+        "Anchovies",
+        "Tuna",
+        "Salmon",
+        "Cod"
+      ]
+    },
+    {
+      "id": "mcq-239-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "In which sport is the Stanley Cup awarded?",
+      "answers": [
+        "Ice hockey",
+        "Basketball",
+        "Baseball",
+        "American football"
+      ]
+    },
+    {
+      "id": "mcq-240-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which boxer beat George Foreman in the 1974 'Rumble in the Jungle'?",
+      "answers": [
+        "Muhammad Ali",
+        "Joe Frazier",
+        "Ken Norton",
+        "Sonny Liston"
+      ]
+    },
+    {
+      "id": "mcq-241-en",
+      "language": "en",
+      "kind": "multiple_choice",
+      "category": "Sport",
+      "text": "Which national rugby team performs the haka called 'Ka Mate'?",
+      "answers": [
+        "New Zealand",
+        "Australia",
+        "South Africa",
+        "Argentina"
+      ]
+    },
+    {
+      "id": "num-109-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How tall is Ben Nevis, the highest mountain in the United Kingdom (in metres)?",
+      "numeric_answer": 1345
+    },
+    {
+      "id": "num-110-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Geography",
+      "text": "How long is the main span of the Golden Gate Bridge (in metres)?",
+      "numeric_answer": 1280
+    },
+    {
+      "id": "num-111-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was the Battle of Hastings?",
+      "numeric_answer": 1066
+    },
+    {
+      "id": "num-112-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year did the Great Fire of London break out?",
+      "numeric_answer": 1666
+    },
+    {
+      "id": "num-113-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year was Abraham Lincoln assassinated?",
+      "numeric_answer": 1865
+    },
+    {
+      "id": "num-114-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "History",
+      "text": "In which year were the first Nobel Prizes awarded?",
+      "numeric_answer": 1901
+    },
+    {
+      "id": "num-115-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many feet are there in a mile?",
+      "numeric_answer": 5280
+    },
+    {
+      "id": "num-116-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "How many square metres are there in a hectare?",
+      "numeric_answer": 10000
+    },
+    {
+      "id": "num-117-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "In which year was the Hubble Space Telescope launched?",
+      "numeric_answer": 1990
+    },
+    {
+      "id": "num-118-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Science",
+      "text": "What is 2 to the power of 16?",
+      "numeric_answer": 65536
+    },
+    {
+      "id": "num-119-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many tiles are there in a standard English Scrabble set, including blanks?",
+      "numeric_answer": 100
+    },
+    {
+      "id": "num-120-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "In which year was the first Harry Potter book published in the UK?",
+      "numeric_answer": 1997
+    },
+    {
+      "id": "num-121-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "What is a perfect score in a game of ten-pin bowling?",
+      "numeric_answer": 300
+    },
+    {
+      "id": "num-122-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Culture",
+      "text": "How many cards are there in a standard deck, not counting jokers?",
+      "numeric_answer": 52
+    },
+    {
+      "id": "num-123-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Sport",
+      "text": "How many players does a rugby union team have on the field at the start of a match?",
+      "numeric_answer": 15
+    },
+    {
+      "id": "num-124-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Food & Drink",
+      "text": "What number appears on Heinz's famous 'varieties' label?",
+      "numeric_answer": 57
+    },
+    {
+      "id": "num-125-en",
+      "language": "en",
+      "kind": "numeric",
+      "category": "Food & Drink",
+      "text": "How many items are there in a baker's dozen?",
+      "numeric_answer": 13
+    },
+    {
+      "id": "mcq-242-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кое е най-голямото по площ от Седемте рилски езера?",
+      "answers": [
+        "Близнака",
+        "Окото",
+        "Сълзата",
+        "Бъбрека"
+      ]
+    },
+    {
+      "id": "mcq-243-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой е най-големият български остров?",
+      "answers": [
+        "Белене (Персин)",
+        "Света Анастасия",
+        "Свети Иван",
+        "Вардим"
+      ]
+    },
+    {
+      "id": "mcq-244-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "До кой град се намира Мадарският конник?",
+      "answers": [
+        "Шумен",
+        "Варна",
+        "Русе",
+        "Ловеч"
+      ]
+    },
+    {
+      "id": "mcq-245-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Край кой град е древният скален комплекс Перперикон?",
+      "answers": [
+        "Кърджали",
+        "Смолян",
+        "Хасково",
+        "Сандански"
+      ]
+    },
+    {
+      "id": "mcq-246-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "В кой град се намира крепостта „Баба Вида“?",
+      "answers": [
+        "Видин",
+        "Лом",
+        "Силистра",
+        "Никопол"
+      ]
+    },
+    {
+      "id": "mcq-247-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой град е носил името Михайловград?",
+      "answers": [
+        "Монтана",
+        "Враца",
+        "Добрич",
+        "Благоевград"
+      ]
+    },
+    {
+      "id": "mcq-248-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой град е известен като „Градът на стоте войводи“?",
+      "answers": [
+        "Сливен",
+        "Котел",
+        "Карлово",
+        "Ямбол"
+      ]
+    },
+    {
+      "id": "mcq-249-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Край кой град се намира пещерата Леденика?",
+      "answers": [
+        "Враца",
+        "Ловеч",
+        "Девин",
+        "Белоградчик"
+      ]
+    },
+    {
+      "id": "mcq-250-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "География",
+      "text": "Кой е най-малкият град в България по население?",
+      "answers": [
+        "Мелник",
+        "Копривщица",
+        "Тетевен",
+        "Созопол"
+      ]
+    },
+    {
+      "id": "mcq-251-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой въстанически водач става български цар през 1278 г.?",
+      "answers": [
+        "Ивайло",
+        "Момчил",
+        "Петър Делян",
+        "Георги Войтех"
+      ]
+    },
+    {
+      "id": "mcq-252-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият български екзарх, оглавил Екзархията през 1872 г.?",
+      "answers": [
+        "Антим I",
+        "Йосиф I",
+        "Стефан I",
+        "Климент Търновски"
+      ]
+    },
+    {
+      "id": "mcq-253-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой изпраща „Кървавото писмо“, с което обявява Априлското въстание?",
+      "answers": [
+        "Тодор Каблешков",
+        "Георги Бенковски",
+        "Панайот Волов",
+        "Захари Стоянов"
+      ]
+    },
+    {
+      "id": "mcq-254-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой води Хвърковатата чета в Априлското въстание?",
+      "answers": [
+        "Георги Бенковски",
+        "Христо Ботев",
+        "Стефан Караджа",
+        "Филип Тотю"
+      ]
+    },
+    {
+      "id": "mcq-255-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "В кой град е обявена независимостта на България през 1908 г.?",
+      "answers": [
+        "Велико Търново",
+        "София",
+        "Пловдив",
+        "Русе"
+      ]
+    },
+    {
+      "id": "mcq-256-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "В кой град е роден Христо Ботев?",
+      "answers": [
+        "Калофер",
+        "Сопот",
+        "Копривщица",
+        "Котел"
+      ]
+    },
+    {
+      "id": "mcq-257-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "С кой параход четата на Христо Ботев стига до Козлодуй?",
+      "answers": [
+        "„Радецки“",
+        "„Дръзки“",
+        "„Надежда“",
+        "„Измаил“"
+      ]
+    },
+    {
+      "id": "mcq-258-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой майстор построява моста над река Янтра край Бяла?",
+      "answers": [
+        "Кольо Фичето",
+        "Алекси Рилец",
+        "Генчо Кънев",
+        "Миленко Радомирски"
+      ]
+    },
+    {
+      "id": "mcq-259-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е първият министър-председател на България?",
+      "answers": [
+        "Тодор Бурмов",
+        "Драган Цанков",
+        "Петко Каравелов",
+        "Стефан Стамболов"
+      ]
+    },
+    {
+      "id": "mcq-260-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "В кой град е открито първото светско взаимно училище в България през 1835 г.?",
+      "answers": [
+        "Габрово",
+        "Копривщица",
+        "Сливен",
+        "Свищов"
+      ]
+    },
+    {
+      "id": "mcq-261-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой е авторът на „Рибния буквар“?",
+      "answers": [
+        "Петър Берон",
+        "Неофит Рилски",
+        "Васил Априлов",
+        "Найден Геров"
+      ]
+    },
+    {
+      "id": "mcq-262-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "История",
+      "text": "Кой владетел въвежда първите известни писани закони в българската държава?",
+      "answers": [
+        "Крум",
+        "Аспарух",
+        "Борис I",
+        "Кубрат"
+      ]
+    },
+    {
+      "id": "mcq-263-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на „Записки по българските въстания“?",
+      "answers": [
+        "Захари Стоянов",
+        "Иван Вазов",
+        "Любен Каравелов",
+        "Константин Величков"
+      ]
+    },
+    {
+      "id": "mcq-264-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал поемата „Септември“?",
+      "answers": [
+        "Гео Милев",
+        "Христо Смирненски",
+        "Никола Вапцаров",
+        "Пейо Яворов"
+      ]
+    },
+    {
+      "id": "mcq-265-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на повестта „Крадецът на праскови“?",
+      "answers": [
+        "Емилиян Станев",
+        "Павел Вежинов",
+        "Йордан Йовков",
+        "Димитър Талев"
+      ]
+    },
+    {
+      "id": "mcq-266-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на романа „Време разделно“?",
+      "answers": [
+        "Антон Дончев",
+        "Вера Мутафчиева",
+        "Николай Хайтов",
+        "Стоян Загорчинов"
+      ]
+    },
+    {
+      "id": "mcq-267-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал повестта „Гераците“?",
+      "answers": [
+        "Елин Пелин",
+        "Йордан Йовков",
+        "Тодор Влайков",
+        "Георги Караславов"
+      ]
+    },
+    {
+      "id": "mcq-268-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Коя поетеса е авторка на стихосбирката „Вечната и святата“?",
+      "answers": [
+        "Елисавета Багряна",
+        "Дора Габе",
+        "Блага Димитрова",
+        "Мара Белчева"
+      ]
+    },
+    {
+      "id": "mcq-269-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Как се казва учителката, в която е влюбен Бойчо Огнянов в „Под игото“?",
+      "answers": [
+        "Рада",
+        "Лалка",
+        "Милка",
+        "Султана"
+      ]
+    },
+    {
+      "id": "mcq-270-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "В коя стихосбирка на Вазов е „Опълченците на Шипка“?",
+      "answers": [
+        "„Епопея на забравените“",
+        "„Пряпорец и гусла“",
+        "„Тъгите на България“",
+        "„Поля и гори“"
+      ]
+    },
+    {
+      "id": "mcq-271-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е режисьорът на филма „Козият рог“ от 1972 г.?",
+      "answers": [
+        "Методи Андонов",
+        "Людмил Стайков",
+        "Бинка Желязкова",
+        "Рангел Вълчанов"
+      ]
+    },
+    {
+      "id": "mcq-272-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Коя певица изпълнява „Една българска роза“ на „Златният Орфей“ през 1970 г.?",
+      "answers": [
+        "Паша Христова",
+        "Лили Иванова",
+        "Маргрет Николова",
+        "Йорданка Христова"
+      ]
+    },
+    {
+      "id": "mcq-273-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой композитор е автор на рапсодията „Вардар“?",
+      "answers": [
+        "Панчо Владигеров",
+        "Петко Стайнов",
+        "Любомир Пипков",
+        "Марин Големинов"
+      ]
+    },
+    {
+      "id": "mcq-274-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е авторът на песента, от която произлиза химнът „Мила Родино“?",
+      "answers": [
+        "Цветан Радославов",
+        "Добри Чинтулов",
+        "Панайот Пипков",
+        "Стоян Михайловски"
+      ]
+    },
+    {
+      "id": "mcq-275-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой е написал стиховете на „Върви, народе възродени“?",
+      "answers": [
+        "Стоян Михайловски",
+        "Иван Вазов",
+        "Константин Величков",
+        "Пенчо Славейков"
+      ]
+    },
+    {
+      "id": "mcq-276-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Какъв глас е Борис Христов, прочутият оперен певец?",
+      "answers": [
+        "Бас",
+        "Тенор",
+        "Баритон",
+        "Контратенор"
+      ]
+    },
+    {
+      "id": "mcq-277-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "Кой български художник е известен като Майстора?",
+      "answers": [
+        "Владимир Димитров",
+        "Златю Бояджиев",
+        "Цанко Лавренов",
+        "Димитър Казаков"
+      ]
+    },
+    {
+      "id": "mcq-278-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "На кой празник лозарите зарязват лозята?",
+      "answers": [
+        "Трифоновден",
+        "Гергьовден",
+        "Еньовден",
+        "Димитровден"
+      ]
+    },
+    {
+      "id": "mcq-279-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "От какво дърво се прави традиционната сурвачка?",
+      "answers": [
+        "Дрян",
+        "Бор",
+        "Липа",
+        "Орех"
+      ]
+    },
+    {
+      "id": "mcq-280-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Култура",
+      "text": "На кой празник според поверието билките имат най-голяма лечебна сила?",
+      "answers": [
+        "Еньовден",
+        "Лазаровден",
+        "Никулден",
+        "Илинден"
+      ]
+    },
+    {
+      "id": "mcq-281-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "В коя област на науката се прочува акад. Георги Наджаков, открил фотоелектретното състояние?",
+      "answers": [
+        "Физика",
+        "Химия",
+        "Биология",
+        "Математика"
+      ]
+    },
+    {
+      "id": "mcq-282-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Наука",
+      "text": "Как се казва първият български изкуствен спътник, изстрелян през 1981 г.?",
+      "answers": [
+        "„Интеркосмос България 1300“",
+        "„България Сат 1“",
+        "„Ендуросат 1“",
+        "„Шипка 1“"
+      ]
+    },
+    {
+      "id": "mcq-283-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "От кой вид е Байкушевата мура в Пирин?",
+      "answers": [
+        "Черна мура",
+        "Бяла мура",
+        "Смърч",
+        "Ела"
+      ]
+    },
+    {
+      "id": "mcq-284-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Коя планина е обявена през 1934 г. за първия природен парк на Балканите?",
+      "answers": [
+        "Витоша",
+        "Рила",
+        "Странджа",
+        "Пирин"
+      ]
+    },
+    {
+      "id": "mcq-285-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Природа",
+      "text": "Какво е прочутото вековно дърво край село Гранит?",
+      "answers": [
+        "Дъб",
+        "Чинар",
+        "Бук",
+        "Кестен"
+      ]
+    },
+    {
+      "id": "mcq-286-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "От кой зеленчук се прави кьопоолу?",
+      "answers": [
+        "Патладжан",
+        "Тиква",
+        "Карфиол",
+        "Зеле"
+      ]
+    },
+    {
+      "id": "mcq-287-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Кое родопско село е прочуто със своя фасул?",
+      "answers": [
+        "Смилян",
+        "Широка лъка",
+        "Момчиловци",
+        "Гела"
+      ]
+    },
+    {
+      "id": "mcq-288-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Храна и напитки",
+      "text": "Какво ястие по традиция се приготвя на Никулден?",
+      "answers": [
+        "Рибник",
+        "Печено агне",
+        "Козунак",
+        "Капама"
+      ]
+    },
+    {
+      "id": "mcq-289-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой легендарен нападател на „Левски“ е наричан Гунди?",
+      "answers": [
+        "Георги Аспарухов",
+        "Георги Соколов",
+        "Павел Панов",
+        "Наско Сираков"
+      ]
+    },
+    {
+      "id": "mcq-290-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой вкарва двата гола за България срещу Франция в Париж на 17 ноември 1993 г.?",
+      "answers": [
+        "Емил Костадинов",
+        "Христо Стоичков",
+        "Любослав Пенев",
+        "Йордан Лечков"
+      ]
+    },
+    {
+      "id": "mcq-291-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "В кой спорт Екатерина Дафовска става олимпийска шампионка през 1998 г.?",
+      "answers": [
+        "Биатлон",
+        "Ски бягане",
+        "Шорттрек",
+        "Сноуборд"
+      ]
+    },
+    {
+      "id": "mcq-292-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "Кой е първият български олимпийски шампион?",
+      "answers": [
+        "Никола Станчев",
+        "Боян Радев",
+        "Борис Георгиев",
+        "Еньо Вълчев"
+      ]
+    },
+    {
+      "id": "mcq-293-bg",
+      "language": "bg",
+      "kind": "multiple_choice",
+      "category": "Спорт",
+      "text": "В кой спорт Румяна Нейкова печели олимпийско злато в Пекин през 2008 г.?",
+      "answers": [
+        "Гребане",
+        "Плуване",
+        "Борба",
+        "Стрелба"
+      ]
+    },
+    {
+      "id": "num-126-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "География",
+      "text": "По официалния курс колко лева се равняват на 100 000 евро?",
+      "numeric_answer": 195583
+    },
+    {
+      "id": "num-127-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е битката при Никопол, в която султан Баязид I разбива кръстоносците?",
+      "numeric_answer": 1396
+    },
+    {
+      "id": "num-128-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е основана Българската екзархия със султански ферман?",
+      "numeric_answer": 1870
+    },
+    {
+      "id": "num-129-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година избухва Чипровското въстание?",
+      "numeric_answer": 1688
+    },
+    {
+      "id": "num-130-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година в Свищов е основано първото българско читалище?",
+      "numeric_answer": 1856
+    },
+    {
+      "id": "num-131-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е пусната жп линията Русе – Варна, първата по българските земи?",
+      "numeric_answer": 1866
+    },
+    {
+      "id": "num-132-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година избухва Илинденско-Преображенското въстание?",
+      "numeric_answer": 1903
+    },
+    {
+      "id": "num-133-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година е пусната първата отсечка на софийското метро?",
+      "numeric_answer": 1998
+    },
+    {
+      "id": "num-134-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "История",
+      "text": "През коя година загива Христо Ботев?",
+      "numeric_answer": 1876
+    },
+    {
+      "id": "num-135-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "През коя година първият българин лети в космоса?",
+      "numeric_answer": 1979
+    },
+    {
+      "id": "num-136-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Наука",
+      "text": "През коя година е основан Софийският университет (като Висш педагогически курс)?",
+      "numeric_answer": 1888
+    },
+    {
+      "id": "num-137-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Култура",
+      "text": "През коя година е осветен храм-паметникът „Св. Александър Невски“ в София?",
+      "numeric_answer": 1924
+    },
+    {
+      "id": "num-138-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Природа",
+      "text": "През коя година е обявен националният парк „Пирин“ (първоначално „Вихрен“)?",
+      "numeric_answer": 1962
+    },
+    {
+      "id": "num-139-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "Колко златни медала печели България на олимпийските игри в Сеул през 1988 г.?",
+      "numeric_answer": 10
+    },
+    {
+      "id": "num-140-bg",
+      "language": "bg",
+      "kind": "numeric",
+      "category": "Спорт",
+      "text": "Колко гола вкарва Димитър Бербатов във Висшата лига на Англия през сезон 2010/2011?",
+      "numeric_answer": 20
     }
   ]
 }
