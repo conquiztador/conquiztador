@@ -1,6 +1,7 @@
 import * as PIXI from "pixi.js";
 
-import { COLORS } from "app/game/ui";
+import { onEraChange } from "app/era";
+import { colors } from "app/game/ui";
 
 export const AppEvent = {
     /** Emitted on the stage after every resize. */
@@ -20,7 +21,7 @@ export default class Application extends PIXI.Application {
         await this.init({
             width: window.innerWidth,
             height: window.innerHeight,
-            background: COLORS.background,
+            background: colors().background,
             antialias: true,
             resizeTo: window,
             // Render at the device's pixel density so text is sharp on phones.
@@ -34,6 +35,9 @@ export default class Application extends PIXI.Application {
         this.screenRoot.id = "screen-root";
         document.body.appendChild(this.screenRoot);
 
+        onEraChange(() => {
+            this.renderer.background.color = colors().background;
+        });
         window.addEventListener("resize", () =>
             this.stage.emit(AppEvent.layout)
         );

@@ -1,6 +1,8 @@
 import {
     ALL_POWER_UPS,
     Difficulty,
+    MapId,
+    mapsOf,
     POWER_UP_KINDS,
     PowerUpKind,
     PowerUpMode,
@@ -11,6 +13,8 @@ import {
     ROUNDS_MAX,
     ROUNDS_MIN,
 } from "@conquiztador/core";
+
+import { HISTORIC_ERAS, HistoricEra } from "app/era";
 
 /**
  * Match settings shared by the single-player lobby and room settings:
@@ -82,6 +86,8 @@ export interface LobbySettings {
     rounds: number;
     placement: "draft" | "random";
     powerUps: PowerUpSettings;
+    /** The map to play in each historic mode (the classic mode has just one). */
+    maps: Record<HistoricEra, MapId>;
 }
 
 export const DEFAULT_LOBBY: LobbySettings = {
@@ -90,6 +96,7 @@ export const DEFAULT_LOBBY: LobbySettings = {
     rounds: DEFAULT_ROUNDS,
     placement: "draft",
     powerUps: ALL_POWER_UPS,
+    maps: { ancient: "mediterranean", medieval: "balkans" },
 };
 
 /**
@@ -122,5 +129,20 @@ export function sanitizeLobby(raw: unknown): LobbySettings {
             : DEFAULT_LOBBY.placement;
     const powerUps =
         "powerUps" in o ? sanitizePowerUps(o.powerUps) : ALL_POWER_UPS;
-    return { opponents, difficulty, rounds, placement, powerUps };
+    const saved = (o.maps ?? {}) as Record<string, unknown>;
+    const maps = Object.fromEntries(
+        HISTORIC_ERAS.map((era) => [
+            era,
+            mapsOf(era).find((id) => id === saved[era]) ??
+                DEFAULT_LOBBY.maps[era],
+        ])
+    ) as LobbySettings["maps"];
+    return {
+        opponents,
+        difficulty,
+        rounds,
+        placement,
+        powerUps,
+        maps,
+    };
 }

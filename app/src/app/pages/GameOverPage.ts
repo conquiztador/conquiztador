@@ -8,6 +8,7 @@ import {
     pointsTotal,
 } from "@conquiztador/core";
 import { sfx } from "app/audio/sfx";
+import { era } from "app/era";
 import { gameClient, multiplayerStore } from "app/multiplayer/GameClient";
 import { gameOverStore } from "./GameOverView";
 
@@ -26,7 +27,10 @@ export class GameOverPage extends Page {
                 this.hide();
                 gameClient.afterMatch("again");
                 if (gameOverStore.get().solo)
-                    this.app.stage.emit(ButtonEvent.newGameButtonClicked);
+                    this.app.stage.emit(
+                        ButtonEvent.newGameButtonClicked,
+                        era()
+                    );
             },
         }));
         this.app.stage.on(

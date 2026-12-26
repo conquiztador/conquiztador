@@ -94,7 +94,16 @@ describe("sanitizeLobby", () => {
             rounds: 7,
             placement: "random",
             powerUps: ALL_POWER_UPS,
+            maps: { ancient: "mediterranean", medieval: "balkans" },
         });
+    });
+
+    it("remembers the medieval map, but only a medieval one", () => {
+        const medieval = (map: unknown) =>
+            sanitizeLobby({ maps: { medieval: map } }).maps.medieval;
+        expect(medieval("iberia")).toBe("iberia");
+        for (const map of ["bulgaria", "atlantis", 3])
+            expect(medieval(map)).toBe("balkans");
     });
 
     it("replaces invalid fields only", () => {

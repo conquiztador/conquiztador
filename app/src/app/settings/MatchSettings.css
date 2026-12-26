@@ -65,6 +65,13 @@
     border-radius: var(--radius);
     background: var(--sunken);
 }
+/* Names too long for one row on a phone. */
+@media (max-width: 480px) {
+    .choice.names {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
 .choice button {
     flex: 1;
     min-height: 38px;
@@ -185,4 +192,8 @@
     min-height: 0;
     margin: 0;
     accent-color: var(--ink);
+}
+.lobby-intro {
+    margin: -8px 0 0;
+    color: var(--muted);
 }

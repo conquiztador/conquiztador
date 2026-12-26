@@ -5,6 +5,8 @@ import {
     enabledKinds,
     ErrorCode,
     GamePhase,
+    MapId,
+    MAPS,
     MATCH_TIMING,
     MatchEvent,
     MatchSnapshot,
@@ -31,17 +33,12 @@ import {
     playerName,
     who,
 } from "app/i18n";
-import { COLORS, PLAYER_COLORS, wait } from "app/game/ui";
+import { setEra, onEraChange } from "app/era";
+import { colors, playerColors, wait } from "app/game/ui";
 import type { SceneKind } from "app/ui/Scene";
 import { gameClient } from "app/multiplayer/GameClient";
 import { sfx } from "app/audio/sfx";
 
-const NEUTRAL: Combatant = {
-    id: null,
-    name: "",
-    color: COLORS.neutral,
-    isHuman: false,
-};
 /** Status text, re-read from the dictionary when the language changes. */
 type Text = (m: Messages) => string;
 /** Map labels never render smaller than this many CSS pixels. */
@@ -114,6 +111,8 @@ export class ConquestPage extends Page {
         // Region labels on the map; HUD and battle card are React and
         // re-render on their own.
         onLanguageChange(() => this.state && this.refresh());
+        // Also when the era's font arrives.
+        onEraChange(() => this.visible && this.refresh());
         this.layout();
     }
 
@@ -193,7 +192,7 @@ export class ConquestPage extends Page {
     /** Plays server events one after another; `started` resets everything. */
     private enqueue(event: MatchEvent) {
         if (event.kind === "started") {
-            this.reset(event.state);
+            this.reset(event.state, event.map);
             this.queue = Promise.resolve();
         }
         const id = this.matchId;
@@ -371,7 +370,10 @@ export class ConquestPage extends Page {
     }
 
     /** A new match: fresh map, colours and HUD. */
-    private reset(state: MatchSnapshot) {
+    private reset(state: MatchSnapshot, map: MapId) {
+        this.visible = false;
+        // First, so everything below is drawn in the right style.
+        setEra(MAPS[map].era);
         this.matchId++;
         this.state = state;
         this.revealed.clear();
@@ -381,12 +383,13 @@ export class ConquestPage extends Page {
         this.setPending(null);
         powerUpStore.set((p) => ({ ...p, scouted: null }));
         clearToast();
+        const palette = playerColors();
         this.colors = Object.fromEntries(
-            state.config.players.map((p, i) => [p.id, PLAYER_COLORS[i]])
+            state.config.players.map((p, i) => [p.id, palette[i]])
         );
 
         this.map?.destroy({ children: true });
-        this.map = new MapView(this.app.ticker, 1.1);
+        this.map = new MapView(this.app.ticker, MAPS[map], 1.1);
         this.map.setPlayerColors(this.colors);
         this.map.on(MapEvent.regionSelected, (r: RegionId) => {
             if (this.fortifying) {
@@ -542,7 +545,13 @@ export class ConquestPage extends Page {
     }
 
     private combatant(id: PlayerId | null): Combatant {
-        if (id === null) return NEUTRAL;
+        if (id === null)
+            return {
+                id: null,
+                name: "",
+                color: colors().neutral,
+                isHuman: false,
+            };
         return {
             id,
             name: this.player(id).name,

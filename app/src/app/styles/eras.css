@@ -1,0 +1,83 @@
+/*
+ * The look of the historic eras: the same screens as main.css with other
+ * colours, type and paper. `colors()` in game/ui.ts has the canvas's share.
+ */
+:root[data-era="medieval"] {
+    --background: #d9c9a0;
+    --surface: #f6ecd0;
+    --sunken: #e6d8b2;
+    --line: #cbb588;
+    --land: #dccba0;
+    --ink: #2f1c0e;
+    --ink-hover: #55351b;
+    --muted: #6b5030;
+    --gold: #e2ab35;
+    --gold-soft: #f3dc9c;
+    --gold-text: #7a4d00;
+    --correct: #3f6b2a;
+    --correct-soft: #dde4b4;
+    --wrong: #9c2420;
+    --wrong-soft: #f1d0bd;
+    --radius: 6px;
+    --shadow: 0 1px 2px rgba(47, 28, 14, 0.12),
+        0 10px 28px rgba(47, 28, 14, 0.22);
+    --font: Alegreya, Georgia, serif;
+    /* Uncial Antiqua has no Cyrillic; Ruslan Display fills in. */
+    --display: "Uncial Antiqua", "Ruslan Display", serif;
+}
+
+:root[data-era="ancient"] {
+    --background: #cfdfe2;
+    --surface: #fbf8f0;
+    --sunken: #ece5d5;
+    --line: #d5c9af;
+    --land: #e6dcc4;
+    --ink: #1f2a36;
+    --ink-hover: #3a4a5c;
+    --muted: #5d6470;
+    --gold: #e8b23a;
+    --gold-soft: #f7e4b0;
+    --gold-text: #7d5200;
+    --correct: #3d6b35;
+    --correct-soft: #dfe8c8;
+    --wrong: #a63a22;
+    --wrong-soft: #f6d8cc;
+    --radius: 4px;
+    --shadow: 0 1px 2px rgba(31, 42, 54, 0.1),
+        0 10px 28px rgba(31, 42, 54, 0.18);
+    --font: Philosopher, Georgia, serif;
+    --display: Forum, Georgia, serif;
+}
+
+:root[data-era]:not([data-era="modern"]) body {
+    font-size: 17px;
+    font-variant-numeric: lining-nums;
+}
+:root[data-era]:not([data-era="modern"])
+    :is(h1, h2, .battle-announce, .round-banner, .hud-round) {
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* Cards are sheets of parchment in a ruled frame. */
+:root[data-era="medieval"] :is(.card, .battle-box) {
+    border-radius: 6px;
+}
+:root[data-era="medieval"] .card,
+:root[data-era="medieval"] .battle-box:not(.staged) {
+    background: radial-gradient(#fbf4de 40%, #efe0b8);
+    outline: 1px solid var(--gold-text);
+    outline-offset: -7px;
+}
+
+/* Cards are marble slabs with a Greek key along the top. */
+:root[data-era="ancient"] :is(.card, .battle-box) {
+    border-radius: 4px;
+}
+:root[data-era="ancient"] .card,
+:root[data-era="ancient"] .battle-box:not(.staged) {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' fill='none' stroke='%23b4452a' stroke-width='1.5'%3E%3Cpath d='M0 10.5H2V1.5H14V8H6V5H10.5M14 8V10.5H16'/%3E%3C/svg%3E")
+            repeat-x top center,
+        linear-gradient(#fdfbf5, #f3eddf);
+}

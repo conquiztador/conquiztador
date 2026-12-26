@@ -1,6 +1,7 @@
 import {
     ALL_POWER_UPS,
     DEFAULT_CONFIG,
+    DEFAULT_MAP,
     Difficulty,
     GameConfig,
     PlayerId,
@@ -85,16 +86,21 @@ export interface LobbyOptions {
     shutdownMs?: number;
 }
 
-/** Room settings as a caller may give them: power-ups default to all kinds, one each. */
-export type RoomSettingsInput = Omit<RoomSettings, "powerUps"> & Partial<Pick<RoomSettings, "powerUps">>;
-export type SoloSettingsInput = Omit<SoloSettings, "powerUps"> & Partial<Pick<SoloSettings, "powerUps">>;
+/** Settings a caller may leave out: power-ups default to all kinds, one each; the map to Bulgaria. */
+type Defaulted = "powerUps" | "map";
+export type RoomSettingsInput = Omit<RoomSettings, Defaulted> & Partial<Pick<RoomSettings, Defaulted>>;
+export type SoloSettingsInput = Omit<SoloSettings, Defaulted> & Partial<Pick<SoloSettings, Defaulted>>;
 
 /** Default supply for new rooms and single-player (agents.md §2.5). */
 export const DEFAULT_POWER_UPS = ALL_POWER_UPS;
 
 /** Validates settings (the protocol schema), copying them so callers can't mutate the room's. */
 function checkSettings(settings: RoomSettingsInput): RoomSettings {
-    const parsed = RoomSettings.safeParse({ ...settings, powerUps: settings.powerUps ?? DEFAULT_POWER_UPS });
+    const parsed = RoomSettings.safeParse({
+        ...settings,
+        map: settings.map ?? DEFAULT_MAP,
+        powerUps: settings.powerUps ?? DEFAULT_POWER_UPS,
+    });
     if (!parsed.success) throw new RoomError("invalid", parsed.error.issues[0]?.message ?? "Invalid settings");
     const { powerUps } = parsed.data;
     return { ...parsed.data, powerUps: { mode: powerUps.mode, kinds: [...new Set(powerUps.kinds)] } };
@@ -265,6 +271,7 @@ export class Lobby {
             name: "solo",
             private: true,
             settings: {
+                map: settings.map,
                 rounds: settings.rounds,
                 placement: settings.placement,
                 language: settings.language,
@@ -461,7 +468,7 @@ export class Lobby {
 
         const match = new Match(this.gameConfig(room), deck, {
             send: (id, event) => this.members.get(id)?.send({ type: "match", event }),
-        }, { timing: this.options.matchTiming });
+        }, { timing: this.options.matchTiming, map: room.settings.map });
         room.match = match;
         let points: Record<PlayerId, PointsTally> = {};
         try {

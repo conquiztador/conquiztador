@@ -1,7 +1,9 @@
 import { FormEvent, ReactNode, useEffect, useState } from "react";
 import {
     ALL_POWER_UPS,
+    DEFAULT_MAP,
     Difficulty,
+    MAPS,
     ROOM_SEATS_MAX,
     ROOM_SEATS_MIN,
     RoomSettings,
@@ -11,10 +13,12 @@ import {
     SeatView,
 } from "@conquiztador/core";
 
+import { setEra } from "app/era";
 import { formatNumber, language, playerName, useMessages } from "app/i18n";
 import { DEFAULT_ROUNDS } from "app/settings/matchSettings";
 import {
     Choice,
+    ModeFields,
     PowerUpFields,
     RoundsField,
     Setting,
@@ -27,6 +31,18 @@ import "./Multiplayer.css";
 export function MultiplayerView() {
     const state = multiplayerStore.use();
     const m = useMessages();
+    // A room is shown in the style of its map; the room list is neutral.
+    // Elsewhere the page on screen decides.
+    const { screen, room } = state;
+    const shown =
+        screen === "room" && room
+            ? MAPS[room.settings.map].era
+            : screen === "rooms"
+            ? "modern"
+            : null;
+    useEffect(() => {
+        if (shown) setEra(shown);
+    }, [shown]);
     if (state.screen === "closed") return null;
     // During a match the PIXI pages are on screen; only say if we lost them.
     if (state.screen === "match")
@@ -183,6 +199,7 @@ function AccountForm({
 // ---------------------------------------------------------------- room list
 
 const DEFAULT_SETTINGS: RoomSettings = {
+    map: DEFAULT_MAP,
     rounds: DEFAULT_ROUNDS,
     placement: "draft",
     seats: 2,
@@ -239,6 +256,7 @@ function RoomList({ rooms }: { rooms: RoomSummary[] }) {
                                     </span>
                                     <span className="muted">
                                         {m.rooms.byAuthor(r.author)} ·{" "}
+                                        {m.modes.maps[r.settings.map]} ·{" "}
                                         {m.rooms.rounds(r.settings.rounds)} ·{" "}
                                         {r.settings.language.toUpperCase()} ·{" "}
                                         {
@@ -381,6 +399,10 @@ function SettingsEditor({
     for (let n = ROOM_SEATS_MIN; n <= ROOM_SEATS_MAX; n++) seatCounts.push(n);
     return (
         <div className="settings">
+            <ModeFields
+                map={settings.map}
+                onChange={onChange && ((map) => onChange({ map }))}
+            />
             <Setting label={m.rooms.seatCount}>
                 <Choice<number>
                     options={seatCounts.map((n) => ({
@@ -528,6 +550,7 @@ function RoomScreen({
                 <summary>
                     <span>{m.rooms.settings}</span>
                     <span className="muted">
+                        {m.modes.maps[room.settings.map]} ·{" "}
                         {m.rooms.rounds(room.settings.rounds)} ·{" "}
                         {room.settings.language.toUpperCase()} ·{" "}
                         {m.powerUps.modes[room.settings.powerUps.mode]}

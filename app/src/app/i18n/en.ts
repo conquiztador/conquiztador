@@ -1,4 +1,6 @@
-import type { PowerUpKind, PowerUpMode } from "@conquiztador/core";
+import type { MapId, PowerUpKind, PowerUpMode } from "@conquiztador/core";
+
+import { historicRegions } from "./historicRegions";
 
 /**
  * English UI text. This file defines the shape of `Messages`; every other
@@ -23,9 +25,66 @@ export const en = {
 
     menu: {
         title: "Conquiztador",
-        tagline: "Conquer Bulgaria, one question at a time",
-        newGame: "New game",
+        tagline: "Conquer the map, one question at a time",
         multiplayer: "Multiplayer",
+        multiplayerDetails: "Play with friends in any mode",
+    },
+
+    /** Game modes and their maps, for the lobby and room settings. */
+    modes: {
+        mode: "Mode",
+        map: "Map",
+        names: { modern: "Classic", medieval: "Medieval", ancient: "Ancient" },
+        /** Buttons in the main menu. */
+        titles: {
+            modern: "New game",
+            medieval: "Medieval mode",
+            ancient: "Ancient mode",
+        },
+        short: {
+            modern: "Conquer today's Bulgaria, province by province",
+            medieval:
+                "Fight for historic realms: the Balkans, Europe, the British Isles, Iberia",
+            ancient:
+                "Lead the ancient world: the Mediterranean, Greece, the Near East, the Punic Wars",
+        },
+        details: {
+            modern: "Today's Bulgaria and its 28 provinces.",
+            medieval:
+                "Historic realms, thrones and sieges. The rules are the same: answer to conquer, and hold the most realms at the end. Dashed lines are sea routes you can attack across.",
+            ancient:
+                "City-states, legions and empires of antiquity. The rules are the same: answer to conquer, and hold the most lands at the end. Dashed lines are sea routes you can attack across.",
+        },
+        maps: {
+            bulgaria: "Bulgaria",
+            balkans: "The Balkans",
+            europe: "Europe",
+            britishIsles: "British Isles",
+            iberia: "Iberia",
+            mediterranean: "Mediterranean",
+            greece: "Greek world",
+            nearEast: "Balkans & Near East",
+            punicWars: "Punic Wars",
+        } as Record<MapId, string>,
+        mapDetails: {
+            bulgaria: (n: number) => `${n} provinces.`,
+            balkans: (n: number) =>
+                `${n} lands of tsars, despots and emperors, from Croatia to Constantinople.`,
+            europe: (n: number) =>
+                `${n} kingdoms and empires, from Portugal to the steppes of Cumania.`,
+            britishIsles: (n: number) =>
+                `${n} Saxon, Welsh, Gaelic and Norse realms, with the Irish Sea to cross.`,
+            iberia: (n: number) =>
+                `${n} Christian kingdoms and Moorish taifas, from Galicia to Granada.`,
+            mediterranean: (n: number) =>
+                `${n} provinces and neighbours of Rome, from Lusitania to Mesopotamia.`,
+            greece: (n: number) =>
+                `${n} city-states, islands and kingdoms around the Aegean, from Corcyra to Lydia.`,
+            nearEast: (n: number) =>
+                `${n} lands of Thracians, Greeks, Egyptians and Persians, from Illyria to Parthia.`,
+            punicWars: (n: number) =>
+                `${n} cities and peoples caught between Rome and Carthage, from Gades to Syracuse.`,
+        } as Record<MapId, (n: number) => string>,
     },
 
     account: {
@@ -331,7 +390,170 @@ export const en = {
         pernik: "Pernik",
         "sofia-city": "Sofia City",
         "sofia-province": "Sofia Province",
+        ...historicRegions("en"),
     } as Record<string, string>,
+
+    /** Replaces the messages above while playing in a historic mode. */
+    eras: {
+        ancient: {
+            players: { neutral: "Local tribes" },
+            status: {
+                selectingYourCapital: "The oracle is choosing your citadel…",
+                selectingCapital: (name: string) =>
+                    `${name} asks the oracle where to settle…`,
+                yourCapital: (region: string) => `Your citadel: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} founds a citadel in ${region}`,
+                chooseCapital: "Choose where to found your citadel",
+                yourTurn: "Your turn — choose a land to march on",
+                choosingTarget: (name: string) => `${name} reads the omens…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `You lead your army to ${region}!`
+                        : `${who.name} leads an army to ${region}!`,
+                roundComplete: (round: number) => `Year ${round} is over`,
+                finalRoundComplete: "The last year of war is over!",
+                gameOver: "Peace at last",
+                botTakesOver: (name: string) =>
+                    `${name} left — a general (bot) takes command`,
+                siegeContinues: (battle: number) =>
+                    `The siege goes on!\nAssault ${battle} on the citadel`,
+                tieBreaker:
+                    "Shield against shield!\nOne more question decides…",
+                holds: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You hold" : `${who.name} holds`
+                    } ${region}!\nThe shield wall did not break`,
+                conquers: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You take" : `${who.name} takes`
+                    } ${region}!\nA trophy rises on the battlefield`,
+                capitalCaptured: (eliminated: Who) =>
+                    `The citadel has fallen!\n${
+                        eliminated.you
+                            ? "The gods have left you"
+                            : `The gods have left ${eliminated.name}`
+                    }`,
+                wallBreached: "The city walls are breached!",
+                capitalHit: (shields: number) =>
+                    `The gates give way!\n${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+            },
+            battle: {
+                battleFor: (region: string) => `The battle for ${region}`,
+                capitalSiege: (battle: number, shields: number) =>
+                    `Siege of the citadel — assault ${battle}, ${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+                walled: "City walls",
+                phaseMcq: "The lines meet · Choose your answer",
+                phaseNumeric:
+                    "Single combat · The closest answer wins, then the fastest",
+                wins: "TRIUMPHANT",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Year ${round}/${rounds}`,
+                regions: "Lands",
+                shields: "Shields of the citadel",
+                out: "defeated",
+            },
+            gameOver: {
+                draw: "The gods are undecided!",
+                victory: "Triumph!",
+                wins: (name: string) => `${name} wears the laurels`,
+                eliminated: "conquered",
+                regions: (n: number) => plural(n, "land", "lands"),
+                playAgain: "Another war",
+            },
+        },
+        medieval: {
+            players: { neutral: "Local lord" },
+            status: {
+                selectingYourCapital: "A seat for your throne is being chosen…",
+                selectingCapital: (name: string) =>
+                    `${name} seeks a seat for the throne…`,
+                yourCapital: (region: string) =>
+                    `Your throne stands in ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} raises a throne in ${region}`,
+                chooseCapital: "Choose where to raise your throne",
+                yourTurn: "Your turn — choose a realm to march on",
+                choosingTarget: (name: string) => `${name} musters an army…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `You march on ${region}!`
+                        : `${who.name} marches on ${region}!`,
+                roundComplete: (round: number) => `Campaign ${round} is over`,
+                finalRoundComplete: "The last campaign is over!",
+                gameOver: "The war is over",
+                botTakesOver: (name: string) =>
+                    `${name} left — a steward (bot) rules on`,
+                siegeContinues: (battle: number) =>
+                    `The siege goes on!\nAssault ${battle} on the throne`,
+                tieBreaker: "Swords locked!\nOne more question decides…",
+                holds: (who: Who, region: string) =>
+                    `${region} stands!\n${
+                        who.you
+                            ? "Your banner still flies"
+                            : `${who.name} holds the walls`
+                    }`,
+                conquers: (who: Who, region: string) =>
+                    `${region} has fallen!\n${
+                        who.you
+                            ? "Your banner flies over it"
+                            : `${who.name} raises a banner over it`
+                    }`,
+                capitalCaptured: (eliminated: Who) =>
+                    `The throne has fallen!\n${
+                        eliminated.you
+                            ? "Your reign is over"
+                            : `The reign of ${eliminated.name} is over`
+                    }`,
+                wallBreached: "The ramparts are breached!",
+                capitalHit: (shields: number) =>
+                    `The gates splinter!\n${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+            },
+            battle: {
+                battleFor: (region: string) => `The battle for ${region}`,
+                capitalSiege: (battle: number, shields: number) =>
+                    `Siege of the throne — assault ${battle}, ${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+                walled: "Ramparts",
+                phaseMcq: "First clash · Choose your answer",
+                phaseNumeric:
+                    "Duel · The closest answer wins, then the fastest",
+                wins: "VICTORIOUS",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Campaign ${round}/${rounds}`,
+                regions: "Realms",
+                shields: "Shields of the throne",
+                out: "fallen",
+            },
+            gameOver: {
+                draw: "An uneasy truce!",
+                victory: "Hail the conqueror!",
+                wins: (name: string) => `${name} takes the crown`,
+                eliminated: "dethroned",
+                regions: (n: number) => plural(n, "realm", "realms"),
+                playAgain: "March again",
+            },
+        },
+    },
 };
 
 export type Messages = typeof en;

@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-**Conquiztador** is a turn-based, trivia-driven territory conquest game inspired by classic map-control trivia games. Players compete to conquer regions on a map (initially **Bulgaria**, divided into its 28 provinces/oblasts) by answering multiple-choice and numerical estimation trivia questions.
+**Conquiztador** is a turn-based, trivia-driven territory conquest game inspired by classic map-control trivia games. Players compete to conquer regions on a map (**Bulgaria**, divided into its 28 provinces/oblasts, or a historic map, §2.9) by answering multiple-choice and numerical estimation trivia questions.
 
 - **Game Modes:** Single-Player (vs. AI Bots) and Multiplayer (2 to 5 players in a room, any mix of humans and bots — see §2.6).
 - **Match Formats:** Configurable round limits (e.g., Short: 3 rounds, Standard: 5 rounds, Long: 7 rounds).
@@ -18,12 +18,13 @@
 
 1. **Lobby Configuration:**
    - Select Game Mode (Single-Player / Multiplayer). Multiplayer setup happens in a room (§2.6).
+   - Select the map, which also decides the mode: classic, medieval or ancient (§2.9).
    - Select Player Count (2–5 participants).
    - Select Match Length (presets 3, 5, 7, or any custom whole number from 1 to 15).
    - Select power-ups: supply mode and which kinds are in play (§2.5).
    - Select Starting Placement Mode: **Random** or **Draft/Selected** (players pick their starting Capital region in turn order).
    - Capitals may not border each other: at least one region must separate any two capitals.
-2. **Map Data (Bulgaria):**
+2. **Map Data:**
    - The map consists of interconnected nodes (regions/oblasts).
    - Each region must define an adjacency list (`neighbors: string[]`) to validate legal attacks.
    - Each player starts with **1 Capital territory** (3 HP/shields). All other territories start as **Neutral/Unoccupied** (1 HP).
@@ -106,7 +107,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 2. **Access:** A room is either **open** (anyone can join) or **protected with a password** (joining requires the password). After 5 wrong passwords for a room, a player must wait up to a minute before trying again.
 3. **Joining:** Players join a room by taking a free seat that is open for players.
 4. **Room author (host):** The player who created the room controls it:
-   - **Settings:** match length, placement mode, number of seats (2–5), power-ups (§2.5) and **question language** (all players in a room get questions from the same language pool; each player still sees the UI in their own language).
+   - **Settings:** map (§2.9), match length, placement mode, number of seats (2–5), power-ups (§2.5) and **question language** (all players in a room get questions from the same language pool; each player still sees the UI in their own language).
    - **Seats:** each seat is either **open for a player** or a **Bot** with its own difficulty (**Easy**, **Medium**, **Hard**). Turning an occupied seat into a bot removes that player from the seat.
 5. **Locking & start:** When every seat is filled (by a player or a bot), the author can **lock** the room. A short **5-second countdown** follows, then the match starts.
 6. **After the match:** the room reopens with the same seats, so the players can go again (the author locks it again). A seat whose player quit mid-match stays a bot.
@@ -143,6 +144,21 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 - **Server shutdown:** running matches stop, and the points earned so far are saved (without a victory bonus) before the server exits, waiting at most 8 seconds.
 - **Before the match:** if anyone leaves during the 5-second countdown, it is cancelled and the room unlocks; the author can also cancel it. If the author leaves, the next player becomes author; an empty room is closed.
 
+### 2.9 Modes & Maps
+
+The room setting `map` picks the map, and every map belongs to an **era**, which is the mode. There's no separate mode setting. Rules, points and questions are the same in every mode; only the map, wording and look differ.
+
+| Mode (era) | Maps |
+| --- | --- |
+| Classic (`modern`) | `bulgaria` (28 provinces) |
+| Medieval (`medieval`) | `balkans` (32), `europe` (40), `britishIsles` (33), `iberia` (22) |
+| Ancient (`ancient`) | `mediterranean` (41), `greece` (42), `nearEast` (40), `punicWars` (41) |
+
+- The main menu has one button per mode with a one-line description; the lobby and room settings explain the chosen mode and map in a few words.
+- Historic regions are unions of modern provinces, so their borders are approximate and don't claim to show one exact year.
+- Some regions border each other **across the sea** (drawn as dashed lines); those attacks work like any other.
+- Each historic mode has its own wording (medieval: capital → throne, round → campaign; ancient: capital → citadel, round → year), palette, fonts and battle / victory screens.
+
 ---
 
 ## 3. Architecture & Engineering Guidelines for AI Agents
@@ -161,7 +177,9 @@ When writing code, designing schemas, or implementing features for Conquiztador,
 
 ### 3.2 Map & Graph Integrity
 
-- Represent the Bulgaria map as a clean JSON/TypeScript graph structure:
+- Maps live in `core/src/maps` (`MAPS`, by id): a clean TypeScript graph plus the shapes to draw. The server tells clients which map a match uses in its `started` event.
+- Historic maps are generated by `app/scripts/gen_historic_maps.py` from Natural Earth data (Greek municipalities: geoBoundaries); edit the region lists there and rerun it, never the generated files. Region names (all languages) are in `app/src/app/i18n/historicRegions.ts`.
+- A mode's look: `app/src/app/era.ts` holds the era on screen. Each era brings a palette (CSS variables in `styles/eras.css`, canvas colours in `game/ui.ts`; keep the two in step), wording (`eras` in each dictionary, replacing the plain messages) and a scene set (`ui/scenes`). Screens themselves are shared: don't branch on the era in a component when a variable or message can do it.
 - Always validate graph symmetry in unit tests (if Region A lists Region B as a neighbor, Region B must list Region A).
 
 ### 3.3 Bot / AI Opponent Design
@@ -183,8 +201,8 @@ Bots are required for both Single-Player mode and defending Unoccupied territori
 - **Interactive Map:** Regions should clearly display ownership color, Capital icon + HP indicator (3 shields/hearts), Wall status, and highlight valid attackable neighbors on the active player's turn.
 - **Clear Feedback:** Clearly animate Capital siege chains so players understand why they are immediately entering a second or third consecutive question.
 - **Motion:** Animate what the player did or won: the attack crossing the map, provinces flooding with the new colour *after* the battle card closes, points floating up. Motion never blocks input: answers are clickable while they appear. Under `prefers-reduced-motion`, confetti, sparks and map shake are off (`prefersCalm` in `ui/motion.ts`) and CSS animations are cut short. Map tweens run by the clock, so slow devices drop frames instead of falling behind the server.
-- **Scenes:** the theme is modern warfare. Big moments (battle opening, results, victory, defeat) play over dark vector scenes from `ui/Scene.tsx`; everything you read or tap for longer stays on the light look below. Scenes are cropped to fill their box from the bottom centre, so keep the main subject low and in the middle, where phones show it. Flags fly in the winner's player colour.
-- **Look:** light and flat. Colours, radii and shadows are CSS variables in `app/src/app/styles/main.css` (the canvas uses `COLORS` in `game/ui.ts`; keep the two in step). Gold means "your move / you can choose this"; green and red only mean right and wrong. Icons are line drawings from `ui/Icon.tsx`, not emoji. The font (Onest) is bundled and covers Cyrillic.
+- **Scenes:** the classic theme is modern warfare; medieval mode has knights, castles and siege engines; ancient mode has hoplites, war elephants and temples. Big moments (battle opening, results, victory, defeat) play over dark vector scenes from `ui/Scene.tsx`, with the artwork of each era in `ui/scenes`; everything you read or tap for longer stays on the light look below. Scenes are cropped to fill their box from the bottom centre, so keep the main subject low and in the middle, where phones show it. Flags fly in the winner's player colour.
+- **Look:** light and flat. Colours, radii and shadows are CSS variables in `app/src/app/styles/main.css` (the canvas uses `colors()` in `game/ui.ts`; keep the two in step). Gold means "your move / you can choose this"; green and red only mean right and wrong. Icons are line drawings from `ui/Icon.tsx`, not emoji. The font (Onest) is bundled and covers Cyrillic.
 - **Layout:** only the map is drawn on the canvas; every other screen is React in real CSS pixels, never scaled. A timed question must fit without scrolling, down to 320×568 and on phones held sideways.
 - **Simple first:** settings most players leave alone (power-ups, a room's settings) are folded behind a one-line summary.
 

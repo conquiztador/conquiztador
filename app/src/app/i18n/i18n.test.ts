@@ -1,6 +1,11 @@
 import { describe, it, expect } from "@jest/globals";
 
-import { BULGARIA, POWER_UP_KINDS, POWER_UP_MODES } from "@conquiztador/core";
+import {
+    MAP_IDS,
+    MAPS,
+    POWER_UP_KINDS,
+    POWER_UP_MODES,
+} from "@conquiztador/core";
 
 import { bg } from "./bg";
 import { en } from "./en";
@@ -11,10 +16,13 @@ describe.each([
     ["en", en],
     ["bg", bg],
 ])("%s messages", (_, messages) => {
-    it("name every region on the map", () => {
-        for (const id of Object.keys(BULGARIA.regions)) {
-            expect(messages.regions[id]).toBeTruthy();
-        }
+    it.each(MAP_IDS)("name %s and all its regions", (map) => {
+        const ids = Object.keys(MAPS[map].graph.regions);
+        expect(messages.modes.maps[map]).toBeTruthy();
+        expect(messages.modes.mapDetails[map](ids.length)).toContain(
+            `${ids.length}`
+        );
+        expect(ids.filter((id) => !messages.regions[id])).toEqual([]);
     });
 
     it("name every bot", () => {
