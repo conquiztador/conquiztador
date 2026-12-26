@@ -130,7 +130,8 @@ export const MATCH_TIMING = {
     ownCapitalRevealMs: 1_800,
     botThinkMs: 700,
     botAttackMs: 900,
-    battleIntroMs: 400,
+    /** The attack crosses the map and the two sides clash. */
+    battleIntroMs: 1_300,
     chainAnnounceMs: 1_600,
     /** Extra wait for answers in flight when a question's time runs out. */
     answerGraceMs: 600,
@@ -139,7 +140,8 @@ export const MATCH_TIMING = {
     mcqRevealMs: 2_300,
     tieBreakerMs: 1_100,
     numericRevealMs: 2_700,
-    resultMs: 1_800,
+    /** The result in words, then on the map (conquest, hit or defence). */
+    resultMs: 2_700,
     roundEndMs: 1_400,
 } as const;
 

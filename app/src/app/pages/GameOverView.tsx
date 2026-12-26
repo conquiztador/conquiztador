@@ -1,9 +1,11 @@
+import { CSSProperties, useState } from "react";
 import { MatchSnapshot, PlayerId, territoriesOf } from "@conquiztador/core";
 
 import { sfx } from "app/audio/sfx";
 import { PLAYER_COLORS } from "app/game/ui";
 import { formatNumber, playerName, useMessages } from "app/i18n";
 import { Icon } from "app/ui/Icon";
+import { prefersCalm, useCountUp } from "app/ui/motion";
 import { createStore, css } from "app/ui/store";
 import "./GameOverView.css";
 
@@ -28,6 +30,38 @@ export const gameOverStore = createStore<GameOverViewState>({
     onMenu: () => undefined,
     onAgain: () => undefined,
 });
+
+const CONFETTI = 60;
+
+function Confetti() {
+    // Random once per celebration, not on every render.
+    const [pieces] = useState(() =>
+        Array.from({ length: CONFETTI }, (_, i) => ({
+            left: `${Math.random() * 100}%`,
+            background: css(PLAYER_COLORS[i % PLAYER_COLORS.length]),
+            animationDelay: `${Math.random() * 1.2}s`,
+            animationDuration: `${2.2 + Math.random() * 1.8}s`,
+            "--drift": `${Math.random() * 160 - 80}px`,
+            "--spin": `${Math.random() * 1080 - 540}deg`,
+        }))
+    );
+    return (
+        <div className="confetti" aria-hidden="true">
+            {pieces.map((style, i) => (
+                <i key={i} style={style as CSSProperties} />
+            ))}
+        </div>
+    );
+}
+
+function Points({ earned }: { earned: number }) {
+    const m = useMessages().gameOver;
+    return (
+        <p className="game-over-points">
+            {m.pointsEarned(formatNumber(useCountUp(earned, 1200)))}
+        </p>
+    );
+}
 
 /** Final standings and the points you earned. */
 export function GameOverView() {
@@ -65,14 +99,17 @@ export function GameOverView() {
     };
     return (
         <main className="screen">
+            {won(you) && !prefersCalm() && <Confetti />}
             <div className="card game-over">
                 <h1>{title}</h1>
-                <p className="game-over-points">
-                    {m.pointsEarned(formatNumber(earned))}
-                </p>
+                <Points earned={earned} />
                 <ol className="game-over-list">
-                    {ranked.map((p) => (
-                        <li key={p.id} className={won(p.id) ? "winner" : ""}>
+                    {ranked.map((p, i) => (
+                        <li
+                            key={p.id}
+                            className={won(p.id) ? "winner" : ""}
+                            style={{ animationDelay: `${150 + i * 110}ms` }}
+                        >
                             <span
                                 className="dot"
                                 style={{ background: p.color }}

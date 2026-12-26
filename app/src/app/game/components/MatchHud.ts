@@ -49,6 +49,17 @@ export const matchHud = createStore<MatchHudState>({
     onQuit: () => undefined,
 });
 
+const BANNER_MS = 1300;
+
+/** The round shown in big letters across the map, or null. */
+export const bannerStore = createStore<number | null>(null);
+
+/** Announces the round that's about to start. */
+export function showBanner(round: number) {
+    bannerStore.set(round);
+    setTimeout(() => bannerStore.set(null), BANNER_MS);
+}
+
 /** Sizes shared by the HUD view and the map layout. */
 export const HUD = {
     margin: 8,

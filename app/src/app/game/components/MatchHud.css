@@ -200,3 +200,76 @@
         gap: 6px;
     }
 }
+
+/* ------------------------------------------------------------- motion */
+.hud-player {
+    transition: border-color 250ms, opacity 400ms;
+}
+.hud-stats .bump {
+    animation: bump 450ms ease-out;
+}
+@keyframes bump {
+    40% {
+        color: var(--gold-text);
+        transform: scale(1.6);
+    }
+}
+.hud-hp span {
+    transition: opacity 400ms;
+}
+.hud .hud-message.yours {
+    animation: your-turn 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes your-turn {
+    from {
+        transform: scale(0.9);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+.hud-timer.urgent {
+    animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.round-banner {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    overflow: hidden;
+}
+.round-banner span {
+    width: 100%;
+    padding: 18px;
+    background: var(--ink);
+    color: #fff;
+    font-size: clamp(34px, 8vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-align: center;
+    animation: banner 1300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes banner {
+    0% {
+        clip-path: inset(0 100% 0 0);
+        text-indent: -12%;
+    }
+    30%,
+    72% {
+        clip-path: inset(0);
+        text-indent: 0;
+    }
+    100% {
+        clip-path: inset(0 0 0 100%);
+        text-indent: 12%;
+    }
+}

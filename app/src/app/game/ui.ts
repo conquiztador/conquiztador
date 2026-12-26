@@ -50,10 +50,11 @@ export function tween(
     update: (t: number) => void
 ): Promise<void> {
     return new Promise((resolve) => {
-        let elapsed = 0;
-        const step = (tk: PIXI.Ticker) => {
-            elapsed += tk.deltaMS;
-            const t = Math.min(1, elapsed / durationMs);
+        // By the clock: Pixi caps its delta when frames are slow, and the
+        // animation would outlast the server's pause.
+        const start = performance.now();
+        const step = () => {
+            const t = Math.min(1, (performance.now() - start) / durationMs);
             update(t);
             if (t >= 1) {
                 ticker.remove(step);
@@ -63,6 +64,8 @@ export function tween(
         ticker.add(step);
     });
 }
+
+export const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 export const easeOutBack = (t: number) => {
     const c1 = 1.70158;

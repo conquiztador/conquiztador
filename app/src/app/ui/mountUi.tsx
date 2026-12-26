@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { BattleOverlayView } from "app/game/components/BattleOverlayView";
-import { MatchHudView } from "app/game/components/MatchHudView";
+import { MatchHudView, RoundBanner } from "app/game/components/MatchHudView";
 import { PowerUpToast } from "app/game/components/PowerUpBar";
 import { MultiplayerView } from "app/multiplayer/MultiplayerView";
 import { GameOverView } from "app/pages/GameOverView";
@@ -15,6 +15,7 @@ export function mountUi(root: HTMLElement): void {
     createRoot(root).render(
         <StrictMode>
             <MatchHudView />
+            <RoundBanner />
             <BattleOverlayView />
             <PowerUpToast />
             <MenuView />

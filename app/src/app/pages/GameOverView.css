@@ -50,3 +50,43 @@
 .game-over .button {
     flex: 1;
 }
+
+.game-over h1 {
+    animation: slam 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.game-over-list li {
+    animation: rise-in 350ms ease-out backwards;
+}
+.game-over-list .icon {
+    animation: crown-in 600ms 700ms cubic-bezier(0.34, 1.8, 0.64, 1) backwards;
+}
+@keyframes crown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-28px) rotate(-35deg);
+    }
+}
+.confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 1; /* over the card */
+    overflow: hidden;
+    pointer-events: none;
+}
+.confetti i {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    animation: confetti-fall 3s linear both;
+}
+@keyframes confetti-fall {
+    80% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translate(var(--drift), 105vh) rotate(var(--spin));
+    }
+}

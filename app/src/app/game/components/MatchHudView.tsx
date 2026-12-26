@@ -7,7 +7,7 @@ import { css } from "app/ui/store";
 import { CAPITAL_HP, POWER_UP_KINDS } from "@conquiztador/core";
 
 import { totalCharges } from "../powerUpRules";
-import { HudPlayer, matchHud } from "./MatchHud";
+import { bannerStore, HudPlayer, matchHud } from "./MatchHud";
 import { HudPowerUps } from "./PowerUpBar";
 import "./MatchHud.css";
 
@@ -79,6 +79,19 @@ export function MatchHudView() {
     );
 }
 
+/** "Round 3", sweeping across the screen between rounds. */
+export function RoundBanner() {
+    const round = bannerStore.use();
+    const { visible, rounds } = matchHud.use();
+    const m = useMessages();
+    if (round === null || !visible) return null;
+    return (
+        <div className="round-banner" aria-hidden="true">
+            <span>{m.hud.round(round, rounds)}</span>
+        </div>
+    );
+}
+
 /** Status line, with the seconds left while it's your move. */
 function Message({
     text,
@@ -130,7 +143,9 @@ function Player({ player: p }: { player: HudPlayer }) {
                     <>
                         <span title={m.hud.regions}>
                             <Icon name="region" />
-                            {p.regions}
+                            <span key={p.regions} className="bump">
+                                {p.regions}
+                            </span>
                         </span>
                         {p.charges && (
                             <span

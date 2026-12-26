@@ -9,6 +9,7 @@ import {
     MatchEvent,
     MatchSnapshot,
     PlayerId,
+    POINT_VALUES,
     PowerUpEffect,
     PowerUpKind,
     RegionId,
@@ -16,7 +17,7 @@ import {
     territoriesOf,
 } from "@conquiztador/core";
 import { BattleOverlay, Combatant } from "app/game/components/BattleOverlay";
-import { HUD, matchHud } from "app/game/components/MatchHud";
+import { HUD, matchHud, showBanner } from "app/game/components/MatchHud";
 import { MapEvent, MapView } from "app/game/components/MapView";
 import {
     clearToast,
@@ -45,6 +46,10 @@ type Text = (m: Messages) => string;
 /** Map labels never render smaller than this many CSS pixels. */
 const MIN_LABEL_PX = 9;
 const MAP_LABEL_FONT = 11;
+/** Your attack line reaching the target. */
+const ATTACK_MS = 450;
+/** The result in words, before the map shows it. */
+const RESULT_TEXT_MS = 800;
 /** Leave the server's pause a little slack so we never fall behind. */
 const SLACK_MS = 100;
 /**
@@ -239,6 +244,7 @@ export class ConquestPage extends Page {
                 const player = this.player(e.playerId);
                 const target = e.targetId;
                 this.map.setFocus(target);
+                this.map.showAttack(target, e.playerId);
                 this.status = (m) =>
                     m.status.attacks(who(player), m.regions[target]);
                 return;
@@ -301,6 +307,7 @@ export class ConquestPage extends Page {
                     e.final
                         ? m.status.finalRoundComplete
                         : m.status.roundComplete(e.round);
+                if (!late && !e.final) showBanner(e.round + 1);
                 return;
             case "powerUpUsed": {
                 // Fortify adds a wall; aids only change charges (keep the
@@ -512,7 +519,7 @@ export class ConquestPage extends Page {
 
             this.refresh(playerId);
             sfx.select();
-            await this.map.claim(region, this.colors[playerId], () => {
+            await this.map.conquer([region], this.colors[playerId], () => {
                 this.revealed.add(playerId);
                 this.refresh(playerId);
             });
@@ -704,6 +711,7 @@ export class ConquestPage extends Page {
         e: Extract<MatchEvent, { kind: "battle" }>,
         late: boolean
     ) {
+        const id = this.matchId;
         const attacker = this.combatant(e.attackerId);
         const defender = this.combatant(e.defenderId);
         this.battleInfo = {
@@ -718,6 +726,10 @@ export class ConquestPage extends Page {
                 : null,
         };
         this.map.setFocus(e.targetId);
+        // Let your attack cross the map before the card covers it.
+        if (!late && e.chainIndex === 1 && attacker.isHuman)
+            await wait(ATTACK_MS);
+        if (id !== this.matchId) return;
         const opening = this.overlay.open({
             attacker,
             defender,
@@ -756,8 +768,10 @@ export class ConquestPage extends Page {
         r: Extract<MatchEvent, { kind: "battleResult" }>["result"]
     ) {
         const info = this.battleInfo;
-        this.refresh();
-        if (!info) return;
+        if (!info) {
+            this.refresh();
+            return;
+        }
         const { attacker, defender, humanSide } = info;
         const region = info.targetId;
         /** Who a combatant is, in the current language (neutral included). */
@@ -796,13 +810,53 @@ export class ConquestPage extends Page {
         if (color === COLORS.correct) sfx.conquer();
         else if (color === COLORS.wrong) sfx.defeat();
         else sfx.impact();
-        await this.overlay.announce(
-            text,
-            color,
-            MATCH_TIMING.resultMs - 300 - SLACK_MS,
-            false
-        );
-        this.closeBattle();
+        const id = this.matchId;
+        await this.overlay.announce(text, color, RESULT_TEXT_MS, false);
+        if (id !== this.matchId) return;
+        this.overlay.close();
+        this.battleInfo = null;
+        this.map.setFocus(null);
+        await this.showResultOnMap(r, info);
+    }
+
+    /** What the battle changed, where you can see it: on the map. */
+    private async showResultOnMap(
+        r: Extract<MatchEvent, { kind: "battleResult" }>["result"],
+        info: ConquestPage["battleInfo"]
+    ) {
+        const { attacker, defender, targetId, wasCapital } = info;
+        const points =
+            r.winner === "attacker" && attacker.isHuman
+                ? wasCapital
+                    ? POINT_VALUES.capital_hit +
+                      (r.captured ? POINT_VALUES.capital_captured : 0)
+                    : r.captured
+                    ? POINT_VALUES.region_taken
+                    : 0
+                : 0;
+        if (points) this.map.float(targetId, `+${points}`);
+
+        if (r.winner === "defender") {
+            this.refresh();
+            await this.map.defend(targetId, defender.color);
+        } else if (r.captured) {
+            // A fallen capital can bring the rest of that player's land.
+            const taken = Object.values(this.state.territories)
+                .filter(
+                    (t) =>
+                        t.ownerId === attacker.id &&
+                        t.regionId !== targetId &&
+                        r.eliminatedPlayerId !== null &&
+                        this.map.ownerOf(t.regionId) === r.eliminatedPlayerId
+                )
+                .map((t) => t.regionId);
+            await this.map.conquer([targetId, ...taken], attacker.color, () =>
+                this.refresh()
+            );
+        } else {
+            this.refresh();
+            await this.map.hit(targetId);
+        }
     }
 
     private closeBattle() {

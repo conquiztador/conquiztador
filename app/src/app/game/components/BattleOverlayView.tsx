@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { Side } from "@conquiztador/core";
+import { POINT_VALUES, Side } from "@conquiztador/core";
 import { formatNumber, Messages, playerName, useMessages } from "app/i18n";
 import { Icon } from "app/ui/Icon";
 import { css } from "app/ui/store";
@@ -60,7 +60,7 @@ function StepInner({
 }) {
     switch (step.kind) {
         case "header":
-            return null;
+            return info.chainIndex === 1 ? <Clash info={info} /> : null;
         case "announce":
             return (
                 <div
@@ -77,6 +77,26 @@ function StepInner({
         case "numericReveal":
             return <NumericReveal info={info} step={step} />;
     }
+}
+
+/** The two sides run into each other as the battle opens. */
+function Clash({ info }: { info: BattleInfo }) {
+    return (
+        <div className="clash" aria-hidden="true">
+            <Chip who={info.attacker} />
+            <Icon name="swords" />
+            <Chip who={info.defender} />
+        </div>
+    );
+}
+
+/** Points you just earned, floating up. */
+function Earned({ points }: { points: number }) {
+    return (
+        <span className="earned" aria-hidden="true">
+            +{points}
+        </span>
+    );
 }
 
 function Header({ info }: { info: BattleInfo }) {
@@ -162,6 +182,7 @@ function Mcq({
 
     const chosenBy = (i: number) =>
         reveal ? SIDES.filter((s) => reveal.answers[s]?.optionIndex === i) : [];
+    const youChose = (i: number) => chosenBy(i).some((s) => info[s].isHuman);
 
     return (
         <>
@@ -198,6 +219,9 @@ function Mcq({
                                     <Chip key={s} who={info[s]} />
                                 ))}
                             </span>
+                            {youChose(i) && i === reveal.correctIndex && (
+                                <Earned points={POINT_VALUES.correct_answer} />
+                            )}
                             <span className="mcq-key">{i + 1}.</span> {option}
                         </button>
                     );
@@ -383,7 +407,14 @@ function NumericReveal({
                             </div>
                         </div>
                         {side === winner && (
-                            <div className="numeric-win">{m.battle.wins}</div>
+                            <div className="numeric-win">
+                                {m.battle.wins}
+                                {who.isHuman && (
+                                    <Earned
+                                        points={POINT_VALUES.tiebreaker_win}
+                                    />
+                                )}
+                            </div>
                         )}
                     </div>
                 );
@@ -416,7 +447,11 @@ function TimerStatus({ info, step }: { info: BattleInfo; step: Running }) {
     const opponentDone =
         step.opponentResponseMs !== null && elapsed >= step.opponentResponseMs;
     return (
-        <div className="battle-status">
+        <div
+            className={`battle-status${
+                !step.spectating && secs <= 5 ? " hurry" : ""
+            }`}
+        >
             {step.spectating
                 ? m.battle.bothAnswering(
                       nameOf(info.attacker, m),

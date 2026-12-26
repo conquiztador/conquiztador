@@ -119,7 +119,8 @@ export class BattleOverlay {
             onAnswer: null,
         }));
         sfx.battleStart();
-        await wait(250);
+        // The first battle opens with the two sides clashing.
+        await wait(info.chainIndex === 1 ? 750 : 250);
     }
 
     close() {

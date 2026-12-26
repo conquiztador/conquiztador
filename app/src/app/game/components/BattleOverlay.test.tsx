@@ -86,7 +86,7 @@ function run<T>(call: () => T): T {
 async function opened(battle: BattleInfo = info()) {
     render(<BattleOverlayView />);
     const opening = run(() => overlay.open(battle));
-    await pass(250);
+    await pass(750);
     await opening;
 }
 
