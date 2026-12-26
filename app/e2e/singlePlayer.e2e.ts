@@ -5,12 +5,15 @@ import { expect, Page, test } from "@playwright/test";
  * how many answers were given. Clicks with the mouse: Pixi renders every
  * frame, which starves Playwright's actionability checks.
  */
-async function playUntilGameOver(page: Page): Promise<number> {
+async function playUntilGameOver(
+    page: Page,
+    gameOver = "Game over"
+): Promise<number> {
     let answers = 0;
     const hud = page.locator(".hud");
     const option = page.locator(".mcq-option:enabled").first();
     const pad = page.locator(".numeric-key:enabled").first();
-    while (!(await page.getByText("Game over").isVisible())) {
+    while (!(await page.getByText(gameOver).isVisible())) {
         const box = (await option.isVisible())
             ? await option.boundingBox()
             : null;
@@ -34,9 +37,8 @@ async function playUntilGameOver(page: Page): Promise<number> {
     return answers;
 }
 
-test("plays a single-player match from the menu to the game over screen", async ({
-    page,
-}) => {
+/** Opens the menu with a fake Django login; returns the page's errors. */
+async function openMenu(page: Page): Promise<string[]> {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -48,11 +50,11 @@ test("plays a single-player match from the menu to the game over screen", async 
     );
 
     await page.goto("/");
-    await page.getByRole("button", { name: "New game" }).click();
-    await expect(
-        page.getByRole("heading", { name: "New conquest" })
-    ).toBeVisible();
+    return errors;
+}
 
+/** One opponent, one round, random capitals; logs in on the way. */
+async function startShortMatch(page: Page) {
     await page.getByRole("button", { name: "1", exact: true }).click();
     await page.getByRole("spinbutton").fill("1");
     await page.getByRole("button", { name: "Random" }).click();
@@ -62,6 +64,17 @@ test("plays a single-player match from the menu to the game over screen", async 
     await page.getByLabel("Email").fill("tester@example.com");
     await page.getByLabel("Password").fill("secret");
     await page.getByRole("button", { name: "Log in" }).click();
+}
+
+test("plays a single-player match from the menu to the game over screen", async ({
+    page,
+}) => {
+    const errors = await openMenu(page);
+    await page.getByRole("button", { name: "New game" }).click();
+    await expect(
+        page.getByRole("heading", { name: "New conquest" })
+    ).toBeVisible();
+    await startShortMatch(page);
 
     // The match screen: map on the canvas, HUD and battles in the DOM.
     await expect(page.getByText("Round 1/1")).toBeVisible({ timeout: 15_000 });
@@ -81,5 +94,36 @@ test("plays a single-player match from the menu to the game over screen", async 
         page.getByRole("heading", { name: "New conquest" })
     ).toBeVisible();
 
+    expect(errors).toEqual([]);
+});
+
+test("plays a medieval match on a historic map, in medieval style", async ({
+    page,
+}) => {
+    const errors = await openMenu(page);
+    const root = page.locator("html");
+
+    await page.getByRole("button", { name: "Medieval mode" }).click();
+    await expect(
+        page.getByRole("heading", { name: "Medieval mode" })
+    ).toBeVisible();
+    await expect(root).toHaveAttribute("data-era", "medieval");
+    await page.getByRole("button", { name: "British Isles" }).click();
+    await expect(page.getByText(/Saxon, Welsh, Gaelic/)).toBeVisible();
+    await startShortMatch(page);
+
+    await expect(page.getByText("Campaign 1/1")).toBeVisible({
+        timeout: 15_000,
+    });
+    await expect(page.locator(".battle-box")).toBeVisible({ timeout: 30_000 });
+    expect(await playUntilGameOver(page, "The war is over")).toBeGreaterThan(0);
+
+    await expect(page.locator(".game-over-list li")).toHaveCount(2, {
+        timeout: 10_000,
+    });
+    await page.getByRole("button", { name: "Main menu" }).click();
+
+    // The menu is back in the classic style.
+    await expect(root).toHaveAttribute("data-era", "modern");
     expect(errors).toEqual([]);
 });

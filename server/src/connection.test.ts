@@ -190,7 +190,7 @@ describe("connection routing", () => {
         return client;
     }
 
-    const settings = { rounds: 3, placement: "random", seats: 2, language: "en", powerUps: ALL_POWER_UPS };
+    const settings = { map: "bulgaria", rounds: 3, placement: "random", seats: 2, language: "en", powerUps: ALL_POWER_UPS };
 
     it("runs a room from creation to countdown and back", async () => {
         const alice = await login("good-token");
@@ -243,7 +243,7 @@ describe("connection routing", () => {
         console.error = () => undefined;
         try {
             // The fake Django can't serve a deck: the start fails cleanly.
-            alice.send({ type: "startSolo", settings: { rounds: 1, placement: "random", language: "en", powerUps: ALL_POWER_UPS, bots: [Difficulty.Easy] } });
+            alice.send({ type: "startSolo", settings: { map: "bulgaria", rounds: 1, placement: "random", language: "en", powerUps: ALL_POWER_UPS, bots: [Difficulty.Easy] } });
             assert.equal((await alice.nextOf("error")).code, "internal");
         } finally {
             console.error = logged;

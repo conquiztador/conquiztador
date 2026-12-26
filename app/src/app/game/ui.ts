@@ -1,9 +1,15 @@
 import * as PIXI from "pixi.js";
 
-export const FONT = '"Onest Variable", system-ui, sans-serif';
+import { era, MapEra } from "app/era";
 
-/** Shared by the canvas and the battle texts; the rest is in main.css. */
-export const COLORS = {
+export const FONT = '"Onest Variable", system-ui, sans-serif';
+const FONTS: Record<MapEra, string> = {
+    modern: FONT,
+    medieval: "Alegreya, Georgia, serif",
+};
+
+/** The canvas's colours; everything else uses the CSS variables. */
+const MODERN = {
     background: 0xeef1f6,
     text: 0x1a2130,
     neutral: 0x8792a5,
@@ -17,20 +23,44 @@ export const COLORS = {
     /** Gold that stays readable as text on white. */
     gold: 0x8a5a00,
 };
+const COLORS: Record<MapEra, typeof MODERN> = {
+    modern: MODERN,
+    /** Ink and dyes on parchment, over a pale sea. */
+    medieval: {
+        background: 0xb4c4b7,
+        text: 0x2f1c0e,
+        neutral: 0x7c684a,
+        land: 0xdccba0,
+        border: 0xf6ecd0,
+        correct: 0x3f6b2a,
+        wrong: 0x9c2420,
+        highlight: 0xe2ab35,
+        gold: 0x7a4d00,
+    },
+};
 
 /** Distinct, colour-blind-friendly-ish player colours (index = seat). */
 export const PLAYER_COLORS = [0x2f6fe0, 0xdc4450, 0x2b9a5a, 0xe5850f, 0x8b4fd0];
+const SEAT_COLORS: Record<MapEra, number[]> = {
+    modern: PLAYER_COLORS,
+    /** Heraldic tinctures: azure, gules, vert, or, purpure. */
+    medieval: [0x2c5a9c, 0xa93232, 0x3f7a3a, 0xc07a10, 0x6f3f83],
+};
+
+/** The current era's canvas colours. Read when drawing, not cached. */
+export const colors = () => COLORS[era()];
+export const playerColors = () => SEAT_COLORS[era()];
 
 export function label(
     text: string,
     size = 20,
-    color: number = COLORS.text,
+    color: number = colors().text,
     options: Partial<PIXI.TextStyleOptions> = {}
 ): PIXI.Text {
     return new PIXI.Text({
         text,
         style: {
-            fontFamily: FONT,
+            fontFamily: FONTS[era()],
             fontSize: size,
             fill: color,
             fontWeight: "600",

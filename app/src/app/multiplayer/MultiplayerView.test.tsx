@@ -22,12 +22,14 @@ import {
     RoomView,
 } from "@conquiztador/core";
 
+import { era, setEra } from "app/era";
 import { setLanguage } from "app/i18n";
 import { gameClient, MultiplayerState, multiplayerStore } from "./GameClient";
 import { MultiplayerView } from "./MultiplayerView";
 
 const ALICE = { uuid: "u-alice", displayName: "alice", points: 1234 };
 const SETTINGS: RoomSettings = {
+    map: "bulgaria",
     rounds: 5,
     placement: "draft",
     seats: 2,
@@ -93,6 +95,7 @@ let calls: Record<string, jest.Mock>;
 
 beforeEach(() => {
     setLanguage("en");
+    setEra("modern");
     calls = {};
     for (const method of [
         "exit",
@@ -247,7 +250,7 @@ describe("room list", () => {
 
         expect(screen.getByText("Open room")).toBeTruthy();
         expect(
-            screen.getByText(/by bob · 5 rounds · EN · One of each/)
+            screen.getByText(/by bob · Bulgaria · 5 rounds · EN · One of each/)
         ).toBeTruthy();
         expect(screen.getByText("1/2")).toBeTruthy();
         fireEvent.click(button("Join"));
@@ -313,6 +316,22 @@ describe("room list", () => {
         });
     });
 
+    it("creates a medieval room, explaining the mode and the map", () => {
+        online();
+
+        fireEvent.click(button("Create room"));
+        expect(screen.queryByRole("button", { name: "Iberia" })).toBeNull();
+        fireEvent.click(button("Medieval"));
+        expect(screen.getByText(/Historic realms, thrones/)).toBeTruthy();
+        expect(screen.getByText(/^32 lands of tsars/)).toBeTruthy();
+        fireEvent.click(button("Iberia"));
+        fireEvent.click(button("Create room"));
+
+        expect(calls.createRoom.mock.calls[0][2]).toMatchObject({
+            map: "iberia",
+        });
+    });
+
     it("cancels creating a room", () => {
         online();
 
@@ -324,6 +343,19 @@ describe("room list", () => {
 });
 
 describe("room", () => {
+    it("takes the style of its map, and drops it back in the list", () => {
+        online({
+            screen: "room",
+            room: room({ settings: { ...SETTINGS, map: "europe" } }),
+        });
+        expect(era()).toBe("medieval");
+
+        act(() =>
+            multiplayerStore.set((s) => ({ ...s, screen: "rooms", room: null }))
+        );
+        expect(era()).toBe("modern");
+    });
+
     it("the host edits settings and seats, but can't start until full", () => {
         online({ screen: "room", room: room() });
 

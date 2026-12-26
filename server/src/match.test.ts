@@ -192,7 +192,7 @@ describe("matches", () => {
         const { lobby, awards, human } = setup();
         const alice = human("alice");
         const bob = human("bob");
-        const settings: RoomSettings = { rounds: 3, placement: "random", seats: 2, language: "en", powerUps: ALL_POWER_UPS };
+        const settings: RoomSettings = { map: "bulgaria", rounds: 3, placement: "random", seats: 2, language: "en", powerUps: ALL_POWER_UPS };
         const room = await lobby.create(alice, { name: "r", settings });
         await lobby.join(bob, room.id);
         lobby.lock(alice);
@@ -623,6 +623,19 @@ describe("match settings", () => {
         assert.deepEqual(await charges(), { "u-alice": one, "bot-2": one });
         assert.deepEqual(await charges({ mode: "none", kinds: [] }), { "u-alice": none, "bot-2": none });
         assert.deepEqual((await charges({ mode: "oneEach", kinds: ["scout"] }))["u-alice"], { ...none, scout: 1 });
+    });
+});
+
+describe("maps", () => {
+    it("plays a medieval map from start to finish, and tells the client which", async () => {
+        const { lobby, human } = setup();
+        const alice = human("alice");
+        await lobby.startSolo(alice, { map: "britishIsles", rounds: 1, placement: "random", language: "en", bots: [Difficulty.Easy] });
+        const over = await alice.done();
+        const started = alice.events.find((e) => e.kind === "started");
+        assert.equal(started?.kind === "started" && started.map, "britishIsles");
+        assert.ok("wessex" in over.state.territories);
+        assert.ok(!("sofia-city" in over.state.territories));
     });
 });
 

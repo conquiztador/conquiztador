@@ -1,6 +1,10 @@
 import * as PIXI from "pixi.js";
 
 import "@fontsource-variable/onest/index.css";
+import "@fontsource/alegreya/500.css";
+import "@fontsource/alegreya/700.css";
+import "@fontsource/ruslan-display/400.css";
+import "@fontsource/uncial-antiqua/400.css";
 import "./styles/main.css";
 import Application from "./Application";
 import { FONT } from "./game/ui";
@@ -9,6 +13,8 @@ import { MenuPage } from "./pages/MenuPage";
 import { LobbyPage } from "./pages/LobbyPage";
 import { ConquestPage } from "./pages/ConquestPage";
 import { GameOverPage } from "./pages/GameOverPage";
+// Last, so it wins over the components' own styles.
+import "./styles/eras.css";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 (window as any).PIXI = PIXI;

@@ -1,11 +1,12 @@
 import { FormEvent, useState } from "react";
-import { Difficulty } from "@conquiztador/core";
+import { Difficulty, MapEra } from "@conquiztador/core";
 
 import { useMessages } from "app/i18n";
 import { createStore } from "app/ui/store";
 import { LobbySettings, powerUpProblem, sanitizeLobby } from "./matchSettings";
 import {
     Choice,
+    MapField,
     PowerUpFields,
     RoundsField,
     Setting,
@@ -33,24 +34,27 @@ function saveLobbySettings(settings: LobbySettings) {
 
 export interface LobbyViewState {
     visible: boolean;
+    /** The mode being set up. */
+    era: MapEra;
     onStart: (settings: LobbySettings) => void;
     onBack: () => void;
 }
 
 export const lobbyStore = createStore<LobbyViewState>({
     visible: false,
+    era: "modern",
     onStart: () => undefined,
     onBack: () => undefined,
 });
 
 /** Single-player match setup: opponents, difficulty, length, power-ups. */
 export function LobbyView() {
-    const { visible } = lobbyStore.use();
+    const { visible, era } = lobbyStore.use();
     if (!visible) return null;
-    return <LobbyForm />;
+    return <LobbyForm era={era} />;
 }
 
-function LobbyForm() {
+function LobbyForm({ era }: { era: MapEra }) {
     const m = useMessages();
     const [settings, setSettings] = useState(loadLobbySettings);
     const [roundsValid, setRoundsValid] = useState(true);
@@ -71,8 +75,24 @@ function LobbyForm() {
     return (
         <div className="screen">
             <form className="card" onSubmit={submit}>
-                <h2>{m.lobby.title}</h2>
+                <h2>
+                    {era === "modern" ? m.lobby.title : m.modes.titles[era]}
+                </h2>
+                {era !== "modern" && (
+                    <p className="lobby-intro">{m.modes.details[era]}</p>
+                )}
                 <div className="settings">
+                    {era !== "modern" && (
+                        <MapField
+                            era={era}
+                            map={settings.maps[era]}
+                            onChange={(map) =>
+                                update({
+                                    maps: { ...settings.maps, [era]: map },
+                                })
+                            }
+                        />
+                    )}
                     <Setting label={m.lobby.opponents}>
                         <Choice<number>
                             options={[1, 2, 3, 4].map((n) => ({

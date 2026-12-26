@@ -14,7 +14,7 @@ import {
     render,
     screen,
 } from "@testing-library/react";
-import { Difficulty } from "@conquiztador/core";
+import { Difficulty, MapEra } from "@conquiztador/core";
 
 import { setLanguage } from "app/i18n";
 import { loadLobbySettings, lobbyStore, LobbyView } from "./LobbyView";
@@ -25,9 +25,9 @@ const STORAGE_KEY = "conquiztador.lobby";
 let onStart: jest.Mock;
 let onBack: jest.Mock;
 
-function open() {
+function open(era: MapEra = "modern") {
     render(<LobbyView />);
-    act(() => lobbyStore.set({ visible: true, onStart, onBack }));
+    act(() => lobbyStore.set({ visible: true, era, onStart, onBack }));
 }
 
 const button = (name: string) => screen.getByRole("button", { name });
@@ -43,7 +43,12 @@ beforeEach(() => {
 
 afterEach(() => {
     cleanup();
-    lobbyStore.set({ visible: false, onStart: jest.fn(), onBack: jest.fn() });
+    lobbyStore.set({
+        visible: false,
+        era: "modern",
+        onStart: jest.fn(),
+        onBack: jest.fn(),
+    });
 });
 
 describe("LobbyView", () => {
@@ -79,6 +84,7 @@ describe("LobbyView", () => {
             rounds: 7,
             placement: "random",
             powerUps: { ...DEFAULT_LOBBY.powerUps, mode: "reward" },
+            maps: DEFAULT_LOBBY.maps,
         };
         expect(onStart).toHaveBeenCalledWith(chosen);
         expect(loadLobbySettings()).toEqual(chosen);
@@ -143,6 +149,28 @@ describe("LobbyView", () => {
 
         expect(screen.queryAllByRole("checkbox")).toHaveLength(0);
         expect(screen.getByText("No power-ups in this match.")).toBeTruthy();
+    });
+
+    it("explains medieval mode and lets you pick its map", () => {
+        open("medieval");
+
+        expect(
+            screen.getByRole("heading", { name: "Medieval mode" })
+        ).toBeTruthy();
+        expect(screen.getByText(/Historic realms, thrones/)).toBeTruthy();
+        fireEvent.click(button("British Isles"));
+        expect(screen.getByText(/^33 Saxon, Welsh/)).toBeTruthy();
+        fireEvent.click(start());
+
+        expect(onStart.mock.calls[0][0]).toMatchObject({
+            maps: { medieval: "britishIsles" },
+        });
+    });
+
+    it("has no map choice in the classic mode", () => {
+        open();
+
+        expect(screen.queryByText("Map")).toBeNull();
     });
 
     it("goes back", () => {

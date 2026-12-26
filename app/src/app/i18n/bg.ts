@@ -1,4 +1,5 @@
 import type { Messages, Who } from "./en";
+import { medievalRegions } from "./medievalRegions";
 
 /** Bulgarian UI text. Addresses the player informally (ти). */
 
@@ -12,9 +13,47 @@ export const bg: Messages = {
 
     menu: {
         title: "Conquiztador",
-        tagline: "Завладей България, въпрос по въпрос",
-        newGame: "Нова игра",
+        tagline: "Завладей картата, въпрос по въпрос",
         multiplayer: "Мултиплейър",
+        multiplayerDetails: "Играй с приятели във всеки режим",
+    },
+
+    modes: {
+        mode: "Режим",
+        map: "Карта",
+        names: { modern: "Класически", medieval: "Средновековен" },
+        titles: {
+            modern: "Нова игра",
+            medieval: "Средновековен режим",
+        },
+        short: {
+            modern: "Завладей днешна България, област по област",
+            medieval:
+                "Битка за исторически земи: Балканите, Европа, Британските острови, Иберия",
+        },
+        details: {
+            modern: "Днешна България и нейните 28 области.",
+            medieval:
+                "Исторически земи, престоли и обсади. Правилата са същите: отговаряй, за да завладяваш, и накрая дръж най-много земи. Пунктирните линии са морски пътища, през които можеш да нападаш.",
+        },
+        maps: {
+            bulgaria: "България",
+            balkans: "Балканите",
+            europe: "Европа",
+            britishIsles: "Британски острови",
+            iberia: "Иберия",
+        },
+        mapDetails: {
+            bulgaria: (n: number) => `${n} области.`,
+            balkans: (n: number) =>
+                `${n} земи на царе, деспоти и императори, от Хърватия до Константинопол.`,
+            europe: (n: number) =>
+                `${n} кралства и империи, от Португалия до степите на Кумания.`,
+            britishIsles: (n: number) =>
+                `${n} саксонски, уелски, гелски и норвежки владения от двете страни на Ирландско море.`,
+            iberia: (n: number) =>
+                `${n} християнски кралства и мавърски тайфи, от Галисия до Гранада.`,
+        },
     },
 
     account: {
@@ -317,5 +356,85 @@ export const bg: Messages = {
         pernik: "Перник",
         "sofia-city": "София-град",
         "sofia-province": "Софийска област",
+        ...medievalRegions("bg"),
+    },
+
+    eras: {
+        medieval: {
+            players: { neutral: "Местен владетел" },
+            status: {
+                selectingYourCapital: "Търси се място за твоя престол…",
+                selectingCapital: (name: string) =>
+                    `${name} търси място за престол…`,
+                yourCapital: (region: string) => `Твоят престол: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} издига престол: ${region}`,
+                chooseCapital: "Избери къде да издигнеш престола си",
+                yourTurn: "Твой ред — избери накъде да поведеш войската",
+                choosingTarget: (name: string) => `${name} събира войска…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `Тръгваш на поход към ${region}!`
+                        : `${who.name} тръгва на поход към ${region}!`,
+                roundComplete: (round: number) => `Поход ${round} приключи`,
+                finalRoundComplete: "Последният поход приключи!",
+                gameOver: "Войната свърши",
+                botTakesOver: (name: string) =>
+                    `${name} излезе — наместник (бот) поема властта`,
+                siegeContinues: (battle: number) =>
+                    `Обсадата продължава!\nЩурм ${battle} срещу престола`,
+                tieBreaker: "Мечовете се кръстосаха!\nРешава още един въпрос…",
+                holds: (who: Who, region: string) =>
+                    `${region} устоя!\n${
+                        who.you
+                            ? "Твоето знаме още се вее"
+                            : `${who.name} удържа стените`
+                    }`,
+                conquers: (who: Who, region: string) =>
+                    `${region} падна!\n${
+                        who.you
+                            ? "Твоето знаме се вее над стените"
+                            : `${who.name} издига знаме над стените`
+                    }`,
+                capitalCaptured: (eliminated: Who) =>
+                    `Престолът падна!\n${
+                        eliminated.you
+                            ? "Твоето царуване свърши"
+                            : `Свърши царуването на ${eliminated.name}`
+                    }`,
+                wallBreached: "Крепостната стена е пробита!",
+                capitalHit: (n: number) =>
+                    `Портите се цепят!\n${
+                        n === 1 ? "Остава" : "Остават"
+                    } ${shields(n)}`,
+            },
+            battle: {
+                battleFor: (region: string) => `Битката за ${region}`,
+                capitalSiege: (battle: number, n: number) =>
+                    `Обсада на престола — щурм ${battle}, ${remain(
+                        n
+                    )} ${shields(n)}`,
+                walled: "Крепостна стена",
+                phaseMcq: "Първи сблъсък · Избери отговор",
+                phaseNumeric:
+                    "Двубой · Печели най-близкият отговор, после най-бързият",
+                wins: "ПОБЕДА",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Поход ${round}/${rounds}`,
+                regions: "Земи",
+                shields: "Щитове на престола",
+                out: "падна",
+            },
+            gameOver: {
+                draw: "Крехко примирие!",
+                victory: "Слава на победителя!",
+                wins: (name: string) => `${name} взема короната`,
+                eliminated: "без престол",
+                regions: (n: number) => (n === 1 ? "1 земя" : `${n} земи`),
+                playAgain: "Нов поход",
+            },
+        },
     },
 };

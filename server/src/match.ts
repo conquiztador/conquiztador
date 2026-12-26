@@ -1,6 +1,6 @@
 import {
     BattleAids,
-    BULGARIA,
+    DEFAULT_MAP,
     botChooseCapital,
     botChooseFortify,
     botChooseTarget,
@@ -12,6 +12,8 @@ import {
     GameRuleError,
     GameState,
     isAnswerCorrect,
+    MapId,
+    MAPS,
     MATCH_TIMING,
     MatchEvent,
     MatchSnapshot,
@@ -114,16 +116,18 @@ export class Match {
         config: GameConfig,
         deck: QuestionDeck,
         private readonly hooks: MatchHooks,
-        options: { timing?: Partial<MatchTiming>; rng?: Rng } = {}
+        options: { timing?: Partial<MatchTiming>; rng?: Rng; map?: MapId } = {}
     ) {
         const rng = options.rng ?? Math.random;
+        this.map = options.map ?? DEFAULT_MAP;
         this.timing = { ...MATCH_TIMING, ...options.timing };
-        this.engine = new GameEngine(config, BULGARIA, new DeckQuestionProvider(deck, rng), rng);
+        this.engine = new GameEngine(config, MAPS[this.map].graph, new DeckQuestionProvider(deck, rng), rng);
         this.rng = rng;
         for (const p of config.players) if (p.kind === "human") this.tallies[p.id] = {};
     }
 
     private readonly rng: Rng;
+    private readonly map: MapId;
 
     // ------------------------------------------------------------ queries
 
@@ -227,6 +231,7 @@ export class Match {
             kind: "started",
             matchId: this.id,
             you: playerId,
+            map: this.map,
             // Mid-battle: what the others see (the engine may be ahead of the reveal).
             state: (this.current && this.shown) || this.snapshot(),
             resumed: true,
@@ -278,7 +283,7 @@ export class Match {
         engine.start();
         this.shown = this.snapshot();
         for (const id of this.humans())
-            this.hooks.send(id, { kind: "started", matchId: this.id, you: id, state: this.shown, resumed: false });
+            this.hooks.send(id, { kind: "started", matchId: this.id, you: id, map: this.map, state: this.shown, resumed: false });
 
         while (engine.phase !== GamePhase.GameOver) {
             await this.revealCapitals();

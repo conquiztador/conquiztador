@@ -1,11 +1,8 @@
-import { useEffect, useState } from "react";
-import {
-    BULGARIA,
-    BULGARIA_SHAPES,
-    BULGARIA_SHAPE_SIZE,
-} from "@conquiztador/core";
+import { useEffect, useId, useState } from "react";
+import { MAPS } from "@conquiztador/core";
 
 import { sfx } from "app/audio/sfx";
+import { HISTORIC_ERAS, MapEra } from "app/era";
 import { PLAYER_COLORS } from "app/game/ui";
 import { useMessages } from "app/i18n";
 import { prefersCalm } from "app/ui/motion";
@@ -14,7 +11,8 @@ import "./MenuView.css";
 
 export interface MenuViewState {
     visible: boolean;
-    onNewGame: () => void;
+    /** Payload: the mode to set up. */
+    onNewGame: (era: MapEra) => void;
     onMultiplayer: () => void;
 }
 
@@ -23,6 +21,8 @@ export const menuStore = createStore<MenuViewState>({
     onNewGame: () => undefined,
     onMultiplayer: () => undefined,
 });
+
+const { graph: BULGARIA, shapes, size } = MAPS.bulgaria;
 
 /** Provinces coloured in the menu picture at first, by player colour. */
 const CONQUERED: string[][] = [
@@ -69,10 +69,10 @@ function MapPicture() {
     return (
         <svg
             className="menu-map"
-            viewBox={`0 0 ${BULGARIA_SHAPE_SIZE.width} ${BULGARIA_SHAPE_SIZE.height}`}
+            viewBox={`0 0 ${size.width} ${size.height}`}
             aria-hidden="true"
         >
-            {Object.entries(BULGARIA_SHAPES).map(([id, points]) => (
+            {Object.entries(shapes).map(([id, [points]]) => (
                 <polygon
                     key={id}
                     points={points.join(" ")}
@@ -90,27 +90,60 @@ function MapPicture() {
     );
 }
 
+/** A big button with a few words about what it opens. */
+function MenuButton({
+    title,
+    details,
+    primary,
+    onClick,
+}: {
+    title: string;
+    details: string;
+    primary?: boolean;
+    onClick: () => void;
+}) {
+    const id = useId();
+    return (
+        <button
+            className={`button menu-button${primary ? " primary" : ""}`}
+            aria-label={title}
+            aria-describedby={id}
+            onClick={() => {
+                sfx.click();
+                onClick();
+            }}
+        >
+            <b>{title}</b>
+            <span id={id}>{details}</span>
+        </button>
+    );
+}
+
 export function MenuView() {
     const { visible, onNewGame, onMultiplayer } = menuStore.use();
-    const m = useMessages().menu;
+    const { menu: m, modes } = useMessages();
     if (!visible) return null;
 
-    const click = (action: () => void) => () => {
-        sfx.click();
-        action();
-    };
     return (
         <main className="menu">
             <MapPicture />
             <div className="menu-content">
                 <h1>{m.title}</h1>
                 <p>{m.tagline}</p>
-                <button className="button primary" onClick={click(onNewGame)}>
-                    {m.newGame}
-                </button>
-                <button className="button" onClick={click(onMultiplayer)}>
-                    {m.multiplayer}
-                </button>
+                {(["modern", ...HISTORIC_ERAS] as const).map((era) => (
+                    <MenuButton
+                        key={era}
+                        title={modes.titles[era]}
+                        details={modes.short[era]}
+                        primary={era === "modern"}
+                        onClick={() => onNewGame(era)}
+                    />
+                ))}
+                <MenuButton
+                    title={m.multiplayer}
+                    details={m.multiplayerDetails}
+                    onClick={onMultiplayer}
+                />
             </div>
         </main>
     );

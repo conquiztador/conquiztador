@@ -1,5 +1,9 @@
 import { ReactNode, useEffect, useState } from "react";
 import {
+    MapEra,
+    MapId,
+    MAPS,
+    mapsOf,
     POWER_UP_KINDS,
     POWER_UP_MODES,
     PowerUpMode,
@@ -9,6 +13,7 @@ import {
     ROUNDS_MIN,
 } from "@conquiztador/core";
 
+import { HISTORIC_ERAS } from "app/era";
 import { useMessages } from "app/i18n";
 import { Icon } from "app/ui/Icon";
 import {
@@ -69,6 +74,69 @@ export function Choice<T extends string | number>({
                 </button>
             ))}
         </div>
+    );
+}
+
+/** Which map of an era to play, with a few words about it. */
+export function MapField({
+    era,
+    map,
+    onChange,
+}: {
+    era: MapEra;
+    map: MapId;
+    onChange?: (map: MapId) => void;
+}) {
+    const m = useMessages();
+    const regions = Object.keys(MAPS[map].graph.regions).length;
+    return (
+        <Setting label={m.modes.map}>
+            <Choice<MapId>
+                options={mapsOf(era).map((id) => ({
+                    value: id,
+                    label: m.modes.maps[id],
+                }))}
+                value={map}
+                onChange={onChange}
+            />
+            <span className="hint">{m.modes.mapDetails[map](regions)}</span>
+        </Setting>
+    );
+}
+
+/** Classic or a historic era, with what that means, then the map. */
+export function ModeFields({
+    map,
+    onChange,
+}: {
+    map: MapId;
+    onChange?: (map: MapId) => void;
+}) {
+    const m = useMessages();
+    const { era } = MAPS[map];
+    return (
+        <>
+            <Setting label={m.modes.mode}>
+                <Choice<MapEra>
+                    options={([
+                        "modern",
+                        ...HISTORIC_ERAS,
+                    ] as const).map((e) => ({
+                        value: e,
+                        label: m.modes.names[e],
+                    }))}
+                    value={era}
+                    onChange={
+                        onChange &&
+                        ((next) => next !== era && onChange(mapsOf(next)[0]))
+                    }
+                />
+                <span className="hint">{m.modes.details[era]}</span>
+            </Setting>
+            {mapsOf(era).length > 1 && (
+                <MapField era={era} map={map} onChange={onChange} />
+            )}
+        </>
     );
 }
 

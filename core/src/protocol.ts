@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { PublicGameState } from "./GameEngine";
+import { MAP_IDS, MapId } from "./maps";
 import {
     BattleResult,
     Difficulty,
@@ -25,7 +26,7 @@ import {
  * extend the two unions below.
  */
 
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 
 // ---------------------------------------------------------------- client → server
 
@@ -62,7 +63,11 @@ export const PowerUpSettingsSchema = z
         path: ["kinds"],
     });
 
+/** The map decides the mode: medieval maps are played in medieval style. */
+export const MapIdSchema = z.enum(MAP_IDS);
+
 export const RoomSettings = z.object({
+    map: MapIdSchema,
     rounds: z.number().int().min(ROUNDS_MIN).max(ROUNDS_MAX),
     placement: z.enum(["draft", "random"]),
     seats: z.number().int().min(ROOM_SEATS_MIN).max(ROOM_SEATS_MAX),
@@ -166,6 +171,7 @@ export function pointsTotal(tally: PointsTally): number {
 }
 
 export const SoloSettings = z.object({
+    map: RoomSettings.shape.map,
     rounds: RoomSettings.shape.rounds,
     placement: RoomSettings.shape.placement,
     language: QuestionLanguage,
@@ -300,6 +306,7 @@ export type MatchEvent =
           kind: "started";
           matchId: string;
           you: PlayerId;
+          map: MapId;
           state: MatchSnapshot;
           /** Re-sent after a reconnect: show the board as it is, no intro. */
           resumed: boolean;

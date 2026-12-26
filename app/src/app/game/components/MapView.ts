@@ -1,12 +1,11 @@
 import * as PIXI from "pixi.js";
 
-import { BULGARIA, GameState, PlayerId, RegionId } from "@conquiztador/core";
-import { BULGARIA_SHAPES, BULGARIA_SHAPE_SIZE } from "@conquiztador/core";
+import { GameMap, GameState, PlayerId, RegionId } from "@conquiztador/core";
 
 import { regionName } from "app/i18n";
 
 import { prefersCalm } from "app/ui/motion";
-import { COLORS, easeOut, easeOutBack, label, tween } from "../ui";
+import { colors, easeOut, easeOutBack, label, tween } from "../ui";
 
 export const MapEvent = {
     regionSelected: "regionSelected",
@@ -15,10 +14,29 @@ export const MapEvent = {
 interface RegionView {
     id: RegionId;
     shape: PIXI.Graphics;
-    points: number[];
+    /** Mainland first, then islands. */
+    outlines: number[][];
     centroid: PIXI.Point;
     name: PIXI.Text;
     badge: PIXI.Container;
+}
+
+/** Lets a region with islands be clicked on any of them. */
+class Outlines implements PIXI.IHitArea {
+    private polygons: PIXI.Polygon[];
+
+    constructor(outlines: number[][]) {
+        this.polygons = outlines.map((o) => new PIXI.Polygon(o));
+    }
+
+    contains(x: number, y: number) {
+        return this.polygons.some((p) => p.contains(x, y));
+    }
+}
+
+function drawOutlines(g: PIXI.Graphics, outlines: number[][]): PIXI.Graphics {
+    for (const o of outlines) g.poly(o);
+    return g;
 }
 
 type MapState = Pick<GameState, "territories" | "players">;
@@ -53,7 +71,7 @@ const FLOOD_MS = 700;
 /** The last of several regions starts flooding this much later at most. */
 const SPREAD_MS = 350;
 const ATTACK_SECONDS = 0.45;
-const BORDER = { width: 1.5, color: COLORS.border };
+const border = () => ({ width: 1.5, color: colors().border });
 
 /** Small nudges so labels don't overlap in the crowded areas. */
 const LABEL_OFFSETS: Record<RegionId, [number, number]> = {
@@ -88,11 +106,16 @@ export class MapView extends PIXI.Container {
     } | null = null;
     private labelScale = 1;
 
-    constructor(private ticker: PIXI.Ticker, public readonly mapScale = 1) {
+    constructor(
+        private ticker: PIXI.Ticker,
+        private readonly gameMap: GameMap,
+        public readonly mapScale = 1
+    ) {
         super();
         const shapeLayer = new PIXI.Container();
         const labelLayer = new PIXI.Container();
         this.addChild(
+            this.drawCrossings(),
             shapeLayer,
             this.effectLayer,
             this.highlightLayer,
@@ -102,11 +125,11 @@ export class MapView extends PIXI.Container {
         // Effects never get in the way of choosing a region.
         this.sparkLayer.eventMode = "none";
 
-        for (const [id, raw] of Object.entries(BULGARIA_SHAPES)) {
-            const points = raw.map((v) => v * mapScale);
+        for (const [id, raw] of Object.entries(gameMap.shapes)) {
+            const outlines = raw.map((o) => o.map((v) => v * mapScale));
             const shape = new PIXI.Graphics();
             shape.eventMode = "static";
-            shape.hitArea = new PIXI.Polygon(points);
+            shape.hitArea = new Outlines(outlines);
             shape.on("pointerover", () => this.setHovered(id));
             shape.on("pointerout", () => this.setHovered(null));
             shape.on("pointertap", () => {
@@ -116,12 +139,16 @@ export class MapView extends PIXI.Container {
             });
             shapeLayer.addChild(shape);
 
-            const c = centroid(points);
+            const at = gameMap.labels[id];
+            const c = at
+                ? new PIXI.Point(at[0] * mapScale, at[1] * mapScale)
+                : centroid(outlines[0]);
             const [ox, oy] = LABEL_OFFSETS[id] ?? [0, 0];
             c.set(c.x + ox, c.y + oy);
 
-            const name = label("", 11, COLORS.text, {
-                stroke: { color: 0xffffff, width: 3, join: "round" },
+            const name = label("", 11, colors().text, {
+                align: "center",
+                stroke: { color: colors().border, width: 3, join: "round" },
             });
             name.anchor.set(0.5, 0);
             name.position.set(c.x, c.y + 8);
@@ -133,7 +160,7 @@ export class MapView extends PIXI.Container {
             this.regions.set(id, {
                 id,
                 shape,
-                points,
+                outlines,
                 centroid: c,
                 name,
                 badge,
@@ -143,12 +170,32 @@ export class MapView extends PIXI.Container {
         this.ticker.add(this.animate, this);
     }
 
+    /** Dashed lines for the sea routes, under the land. */
+    private drawCrossings(): PIXI.Graphics {
+        const g = new PIXI.Graphics();
+        const dash = 6;
+        for (const line of this.gameMap.crossings) {
+            const [x0, y0, x1, y1] = line.map((v) => v * this.mapScale);
+            const length = Math.hypot(x1 - x0, y1 - y0);
+            const ux = (x1 - x0) / length;
+            const uy = (y1 - y0) / length;
+            for (let d = 0; d < length; d += dash * 1.7) {
+                const end = Math.min(length, d + dash);
+                g.moveTo(x0 + ux * d, y0 + uy * d);
+                g.lineTo(x0 + ux * end, y0 + uy * end);
+            }
+        }
+        if (this.gameMap.crossings.length)
+            g.stroke({ width: 2, color: colors().neutral });
+        return g;
+    }
+
     get mapWidth() {
-        return BULGARIA_SHAPE_SIZE.width * this.mapScale;
+        return this.gameMap.size.width * this.mapScale;
     }
 
     get mapHeight() {
-        return BULGARIA_SHAPE_SIZE.height * this.mapScale;
+        return this.gameMap.size.height * this.mapScale;
     }
 
     regionCenter(id: RegionId): PIXI.Point {
@@ -170,8 +217,9 @@ export class MapView extends PIXI.Container {
         for (const view of this.regions.values()) {
             this.drawRegion(view);
             this.drawBadge(view);
-            view.name.text = regionName(view.id);
+            this.placeName(view);
         }
+        this.separateNames();
     }
 
     setSelectable(ids: RegionId[]) {
@@ -196,15 +244,15 @@ export class MapView extends PIXI.Container {
             const view = this.regions.get(id);
             const { x, y } = view.centroid;
             let radius = 0;
-            for (let i = 0; i < view.points.length; i += 2)
-                radius = Math.max(
-                    radius,
-                    Math.hypot(view.points[i] - x, view.points[i + 1] - y)
-                );
-            const fill = new PIXI.Graphics()
-                .poly(view.points)
+            for (const o of view.outlines)
+                for (let i = 0; i < o.length; i += 2)
+                    radius = Math.max(
+                        radius,
+                        Math.hypot(o[i] - x, o[i + 1] - y)
+                    );
+            const fill = drawOutlines(new PIXI.Graphics(), view.outlines)
                 .fill({ color })
-                .stroke(BORDER);
+                .stroke(border());
             const mask = new PIXI.Graphics();
             const ring = new PIXI.Graphics();
             fill.mask = mask;
@@ -275,7 +323,7 @@ export class MapView extends PIXI.Container {
 
     /** A capital loses a shield, or a wall breaks: sparks and a jolt. */
     async hit(id: RegionId) {
-        this.burst(id, COLORS.wrong);
+        this.burst(id, colors().wrong);
         void this.popBadge(id);
         if (prefersCalm()) return;
         await tween(this.ticker, 400, (t) => {
@@ -292,8 +340,8 @@ export class MapView extends PIXI.Container {
     /** A few words rising from a region, e.g. the points it earned you. */
     float(id: RegionId, text: string) {
         const { x, y } = this.regions.get(id).centroid;
-        const words = label(text, 20, COLORS.gold, {
-            stroke: { color: 0xffffff, width: 5, join: "round" },
+        const words = label(text, 20, colors().gold, {
+            stroke: { color: colors().border, width: 5, join: "round" },
             fontWeight: "800",
         });
         words.anchor.set(0.5);
@@ -309,7 +357,7 @@ export class MapView extends PIXI.Container {
     /** Draws an attack from the attacker's nearest region to the target. */
     showAttack(target: RegionId, attacker: PlayerId) {
         const to = this.regions.get(target).centroid;
-        const from = BULGARIA.regions[target].neighbors
+        const from = this.gameMap.graph.regions[target].neighbors
             .filter((id) => this.state.territories[id].ownerId === attacker)
             .map((id) => this.regions.get(id).centroid)
             .sort(
@@ -337,7 +385,7 @@ export class MapView extends PIXI.Container {
             angle: ((i + Math.random()) / 16) * Math.PI * 2,
             reach: 35 + Math.random() * 45,
             size: 2 + Math.random() * 3.5,
-            color: i % 3 ? color : COLORS.highlight,
+            color: i % 3 ? color : colors().highlight,
         }));
         void this.effect(750, (g, t) => {
             for (const s of sparks) {
@@ -373,11 +421,49 @@ export class MapView extends PIXI.Container {
         for (const view of this.regions.values()) {
             view.name.scale.set(scale);
             view.badge.scale.set(scale);
-            view.name.position.set(
-                view.centroid.x,
-                view.centroid.y + 8 * scale
-            );
+            this.placeName(view);
         }
+        this.separateNames();
+    }
+
+    /**
+     * Names go under the badge. Generated maps have a label point well inside
+     * each region, so there a name without a badge is centred on it instead of
+     * hanging over the border. Where the map is drawn small, long names break
+     * into lines; none may stick out of the map.
+     */
+    private placeName({ id, name, centroid }: RegionView) {
+        const text = regionName(id);
+        const generated = !!this.gameMap.labels[id];
+        name.text =
+            generated && this.labelScale > 1 ? text.replace(/ /g, "\n") : text;
+
+        const t = this.state?.territories[id];
+        const badge = !generated || t?.isCapital || t?.walled;
+        const dy = badge ? 8 * this.labelScale : -name.height / 2;
+        const half = name.width / 2;
+        const x = generated
+            ? Math.max(half, Math.min(this.mapWidth - half, centroid.x))
+            : centroid.x;
+        name.position.set(x, centroid.y + dy);
+    }
+
+    /** Nudges overlapping names of a generated map up and down, half each. */
+    private separateNames() {
+        const views = [...this.regions.values()].filter(
+            (v) => this.gameMap.labels[v.id]
+        );
+        views.sort((a, b) => a.name.y - b.name.y);
+        views.forEach(({ name: a }, i) => {
+            for (const { name: b } of views.slice(i + 1)) {
+                const dx = (a.width + b.width) / 2 - Math.abs(a.x - b.x);
+                // Text boxes are taller than the letters in them.
+                const dy = a.y + a.height * 0.75 - b.y;
+                if (dx <= 0 || dy <= 0) continue;
+                a.y -= dy / 2;
+                b.y += dy / 2;
+            }
+        });
     }
 
     setFocus(id: RegionId | null) {
@@ -400,7 +486,7 @@ export class MapView extends PIXI.Container {
 
     private ownerColor(id: RegionId): number {
         const owner = this.state?.territories[id].ownerId;
-        return owner ? this.colors[owner] ?? COLORS.land : COLORS.land;
+        return owner ? this.colors[owner] ?? colors().land : colors().land;
     }
 
     private drawRegion(view: RegionView) {
@@ -408,18 +494,16 @@ export class MapView extends PIXI.Container {
         let color = this.ownerColor(view.id);
         const isSelectable = this.selectable.has(view.id);
         if (isSelectable && !this.state.territories[view.id].ownerId)
-            color = COLORS.highlight;
+            color = colors().highlight;
         if (isSelectable && this.hovered === view.id)
             color = lighten(color, 0.25);
 
-        view.shape
-            .clear()
-            .poly(view.points)
+        drawOutlines(view.shape.clear(), view.outlines)
             .fill({
                 color,
                 alpha: this.selectable.size && !isSelectable ? 0.5 : 1,
             })
-            .stroke(BORDER);
+            .stroke(border());
     }
 
     private drawBadge(view: RegionView) {
@@ -433,8 +517,8 @@ export class MapView extends PIXI.Container {
                 .rect(-9, -10, 4, 4)
                 .rect(-2, -10, 4, 4)
                 .rect(5, -10, 4, 4)
-                .stroke({ width: 3, color: COLORS.border })
-                .fill(COLORS.text);
+                .stroke({ width: 3, color: colors().border })
+                .fill(colors().text);
             castle.position.set(0, -6);
             view.badge.addChild(castle);
 
@@ -442,9 +526,9 @@ export class MapView extends PIXI.Container {
             for (let i = 0; i < 3; i++) {
                 const pip = new PIXI.Graphics()
                     .circle(0, 0, 3.5)
-                    .fill(i < t.hp ? COLORS.text : COLORS.border)
-                    .stroke({ width: 1.5, color: COLORS.border })
-                    .stroke({ width: 0.75, color: COLORS.text });
+                    .fill(i < t.hp ? colors().text : colors().border)
+                    .stroke({ width: 1.5, color: colors().border })
+                    .stroke({ width: 0.75, color: colors().text });
                 pip.position.set(-9 + i * 9, 3);
                 view.badge.addChild(pip);
             }
@@ -454,8 +538,8 @@ export class MapView extends PIXI.Container {
             // a course of bricks, above the castle if there is one
             const wall = new PIXI.Graphics()
                 .roundRect(-12, 0, 24, 10, 2)
-                .stroke({ width: 3, color: COLORS.border })
-                .fill(COLORS.text)
+                .stroke({ width: 3, color: colors().border })
+                .fill(colors().text)
                 .moveTo(-12, 5)
                 .lineTo(12, 5)
                 .moveTo(-4, 0)
@@ -464,7 +548,7 @@ export class MapView extends PIXI.Container {
                 .lineTo(4, 5)
                 .moveTo(0, 5)
                 .lineTo(0, 10)
-                .stroke({ width: 1.25, color: COLORS.border });
+                .stroke({ width: 1.25, color: colors().border });
             wall.position.set(0, t.isCapital ? -30 : -6);
             view.badge.addChild(wall);
         }
@@ -476,16 +560,16 @@ export class MapView extends PIXI.Container {
         const alpha = 0.55 + 0.45 * Math.sin(this.pulse * 5);
 
         for (const id of this.selectable) {
-            g.poly(this.regions.get(id).points).stroke({
+            drawOutlines(g, this.regions.get(id).outlines).stroke({
                 width: 3,
-                color: COLORS.text,
+                color: colors().text,
                 alpha,
             });
         }
         if (this.focus) {
-            g.poly(this.regions.get(this.focus).points).stroke({
+            drawOutlines(g, this.regions.get(this.focus).outlines).stroke({
                 width: 4,
-                color: COLORS.text,
+                color: colors().text,
                 alpha: 0.6 + 0.4 * Math.sin(this.pulse * 8),
             });
         }
@@ -518,7 +602,7 @@ export class MapView extends PIXI.Container {
         };
         line(0, reach).stroke({
             width: 9,
-            color: COLORS.border,
+            color: colors().border,
             cap: "round",
         });
         line(0, reach).stroke({ width: 5, color, cap: "round" });
@@ -526,13 +610,13 @@ export class MapView extends PIXI.Container {
         for (let d = phase; d < reach - 0.08; d += 0.2)
             line(d, d + 0.08).stroke({
                 width: 2,
-                color: COLORS.border,
+                color: colors().border,
                 cap: "round",
             });
         const tip = at(reach);
         g.circle(tip.x, tip.y, 8)
             .fill(color)
-            .stroke({ width: 2.5, color: COLORS.border });
+            .stroke({ width: 2.5, color: colors().border });
     }
 
     destroy(options?: PIXI.DestroyOptions) {

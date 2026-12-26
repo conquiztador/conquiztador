@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 
+import { era, HistoricEra, MapEra, onEraChange } from "app/era";
 import { bg } from "./bg";
 import { en, Messages, Who } from "./en";
 
@@ -7,7 +8,23 @@ export type { Messages, Who };
 export type Language = "en" | "bg";
 export const LANGUAGES: Language[] = ["en", "bg"];
 
-const DICTIONARIES: Record<Language, Messages> = { en, bg };
+/** `m` with an era's wording in place of the plain one. */
+function inEra(m: Messages, of: HistoricEra): Messages {
+    const { players, status, battle, hud, gameOver } = m.eras[of];
+    return {
+        ...m,
+        players: { ...m.players, ...players },
+        status: { ...m.status, ...status },
+        battle: { ...m.battle, ...battle },
+        hud: { ...m.hud, ...hud },
+        gameOver: { ...m.gameOver, ...gameOver },
+    };
+}
+
+const DICTIONARIES: Record<MapEra, Record<Language, Messages>> = {
+    modern: { en, bg },
+    medieval: { en: inEra(en, "medieval"), bg: inEra(bg, "medieval") },
+};
 const LOCALES: Record<Language, string> = { en: "en-US", bg: "bg-BG" };
 const STORAGE_KEY = "conquiztador.language";
 /** Player id of whoever uses this browser ("you" in sentences). */
@@ -36,16 +53,16 @@ function initialLanguage(): Language {
 function applyToDocument() {
     if (typeof document === "undefined") return;
     document.documentElement.lang = current;
-    document.title = DICTIONARIES[current].menu.title;
+    document.title = DICTIONARIES.modern[current].menu.title;
 }
 
 export function language(): Language {
     return current;
 }
 
-/** Messages in the current language. Read at render time, not cached. */
+/** Messages in the current language and era. Read at render time, not cached. */
 export function t(): Messages {
-    return DICTIONARIES[current];
+    return DICTIONARIES[era()][current];
 }
 
 export function setLanguage(next: Language): void {
@@ -69,10 +86,11 @@ export function onLanguageChange(fn: (language: Language) => void): () => void {
     return () => listeners.delete(fn);
 }
 
-/** React: messages for the current language; re-renders when it changes. */
+/** React: messages for the current language and era; re-renders on changes. */
 export function useMessages(): Messages {
     const lang = useSyncExternalStore(onLanguageChange, language);
-    return DICTIONARIES[lang];
+    const now = useSyncExternalStore(onEraChange, era);
+    return DICTIONARIES[now][lang];
 }
 
 /** Locale-aware number, e.g. 384400 → "384,400" (en) / "384 400" (bg). */

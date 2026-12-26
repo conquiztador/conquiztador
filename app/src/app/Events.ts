@@ -1,4 +1,5 @@
 export enum ButtonEvent {
+    /** Payload: the era (mode) to set up. */
     newGameButtonClicked = "newGameButtonClicked",
     exitButtonClicked = "exitButtonClicked",
 }

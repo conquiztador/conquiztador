@@ -2,6 +2,7 @@ import Application from "../Application";
 import { ButtonEvent } from "../Events";
 import { Page } from "shared/Page";
 import { gameClient } from "app/multiplayer/GameClient";
+import { setEra } from "app/era";
 import { menuStore } from "./MenuView";
 
 /** The main menu; the screen itself is React (`MenuView`). */
@@ -11,9 +12,9 @@ export class MenuPage extends Page {
 
         menuStore.set({
             visible: true,
-            onNewGame: () => {
+            onNewGame: (era) => {
                 this.show(false);
-                this.app.stage.emit(ButtonEvent.newGameButtonClicked);
+                this.app.stage.emit(ButtonEvent.newGameButtonClicked, era);
             },
             onMultiplayer: () => {
                 this.show(false);
@@ -25,6 +26,7 @@ export class MenuPage extends Page {
     }
 
     private show(visible: boolean) {
+        if (visible) setEra("modern");
         menuStore.set((s) => ({ ...s, visible }));
     }
 }

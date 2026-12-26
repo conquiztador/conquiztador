@@ -1,5 +1,6 @@
 import { describe, it, expect } from "@jest/globals";
 
+import { MAP_IDS } from "./maps";
 import {
     ClientMessage,
     POINT_VALUES,
@@ -10,7 +11,7 @@ import {
 } from "./protocol";
 
 const powerUps = { mode: "oneEach", kinds: ["fiftyFifty", "fortify"] };
-const settings = { rounds: 5, placement: "draft", seats: 3, language: "en", powerUps };
+const settings = { map: "balkans", rounds: 5, placement: "draft", seats: 3, language: "en", powerUps };
 
 describe("ClientMessage", () => {
     it("accepts valid messages of each kind", () => {
@@ -33,7 +34,7 @@ describe("ClientMessage", () => {
             { type: "usePowerUp", kind: "fortify", regionId: "sofia" },
             {
                 type: "startSolo",
-                settings: { rounds: 3, placement: "random", language: "bg", powerUps, bots: ["EASY"] },
+                settings: { map: "europe", rounds: 3, placement: "random", language: "bg", powerUps, bots: ["EASY"] },
             },
         ];
         for (const m of valid) expect(ClientMessage.safeParse(m).success).toBe(true);
@@ -79,7 +80,7 @@ describe("ClientMessage", () => {
     });
 
     it("limits solo opponents to 1-4 known difficulties", () => {
-        const base = { rounds: 3, placement: "draft", language: "en", powerUps };
+        const base = { map: "bulgaria", rounds: 3, placement: "draft", language: "en", powerUps };
         expect(SoloSettings.safeParse({ ...base, bots: [] }).success).toBe(false);
         expect(SoloSettings.safeParse({ ...base, bots: Array(5).fill("EASY") }).success).toBe(false);
         expect(SoloSettings.safeParse({ ...base, bots: ["impossible"] }).success).toBe(false);
@@ -113,6 +114,14 @@ describe("custom rounds and power-up settings", () => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { powerUps: _, ...without } = settings;
         expect(RoomSettings.safeParse(without).success).toBe(false);
+    });
+});
+
+describe("map setting", () => {
+    it("accepts every map and nothing else", () => {
+        for (const map of MAP_IDS) expect(RoomSettings.safeParse({ ...settings, map }).success).toBe(true);
+        for (const map of ["atlantis", "toString", "", undefined])
+            expect(RoomSettings.safeParse({ ...settings, map }).success).toBe(false);
     });
 });
 
