@@ -26,6 +26,14 @@ class Category(TimestampedModel):
     uuid = models.UUIDField(default=uuid.uuid4, primary_key=True)
     name = models.CharField(_("Name"), max_length=254)
     language = language_field()
+    parent = models.ForeignKey(
+        "self",
+        related_name="children",
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        verbose_name=_("Parent category"),
+    )
 
     class Meta:
         verbose_name = _("Category")
@@ -65,6 +73,16 @@ class Question(TimestampedModel):
         Category,
         related_name="questions",
         verbose_name=_("Category"),
+        help_text=_("Every category it belongs to, including their parents."),
+    )
+    main_category = models.ForeignKey(
+        Category,
+        related_name="+",
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        verbose_name=_("Main category"),
+        help_text=_("What players see. It shouldn't give away the answer."),
     )
 
     class Meta:

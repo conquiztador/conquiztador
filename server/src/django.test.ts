@@ -59,7 +59,7 @@ const mcq = (uuid: string, answers: { text: string; is_correct: boolean }[]) => 
     kind: "multiple_choice",
     numeric_answer: null as number | null,
     answers,
-    categories: [{ name: "History" }],
+    main_category: { name: "History" },
 });
 const numeric = (uuid: string, value: number | null) => ({
     uuid,
@@ -67,7 +67,7 @@ const numeric = (uuid: string, value: number | null) => ({
     kind: "numeric",
     numeric_answer: value,
     answers: [] as { text: string; is_correct: boolean }[],
-    categories: [] as { name: string }[],
+    main_category: null as { name: string } | null,
 });
 
 describe("HttpDjangoClient.deck", () => {

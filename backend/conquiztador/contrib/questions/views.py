@@ -92,7 +92,9 @@ class QuestionViewSet(
             )
         count = max(1, min(count, DECK_MAX_SIZE))
 
-        queryset = models.Question.objects.prefetch_related("answers", "categories")
+        queryset = models.Question.objects.select_related(
+            "main_category"
+        ).prefetch_related("answers", "categories")
         if language:
             queryset = queryset.filter(language=language)
         if kind:

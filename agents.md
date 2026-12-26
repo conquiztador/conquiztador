@@ -76,7 +76,7 @@ Players have access to tactical power-ups. Rules and values live in `core/src/po
 - **Range Finder:** During the numeric tie-breaker (before you answer), shows an integer bracket containing the answer, about ±25% of it wide (at least 4 wide) and randomly placed, so the answer isn't always in the middle.
 - **Fortify / Wall:** A free action on your turn, before choosing a target: walls one of your regions. The next successful attack on it only breaks the wall (no HP lost). The wall lasts until it is breached. A region can hold one wall.
 - **Extra Time:** Adds 5 seconds to **your own** timer for the current question only (multiple-choice or numeric). The response time used for the tie-breaker is still the real time.
-- **Scout:** On your turn, before choosing a target: shows the category of the question your next battle will use (the question is drawn now and kept for that battle; it doesn't carry into capital-chain follow-ups). Whether the opponent has answered is always shown to everyone, so Scout doesn't cover that.
+- **Scout:** On your turn, before choosing a target: shows the main category (§3.6) of the question your next battle will use (the question is drawn now and kept for that battle; it doesn't carry into capital-chain follow-ups). Whether the opponent has answered is always shown to everyone, so Scout doesn't cover that.
 
 Power-ups visible to everyone: each player's charges and every use (but only the user sees what a power-up revealed). A failed use costs no charge.
 
@@ -196,6 +196,14 @@ Three processes (npm workspaces at the repo root: `core`, `app`, `server`; run `
 - **Game server** (rooms and matches): `cd server && npm start` → `:8090`, WebSocket path `/ws`.
 - **Web app**: `cd app && npm start` → `:8080`. Vite proxies `/api` to Django and `/ws` to the game server, so phones on the LAN only need port 8080.
 - `GAME_SERVER_SECRET` must be the same for Django and the game server. Both default to a development value; production must set it (the game server refuses to start without it).
+
+### 3.6 Questions & Categories
+
+- **Categories form a tree** (`Category.parent`): History → Ancient History → Ancient Greece → Persian Wars. The five top categories are History, Geography, Science, Culture and Literature. Each language has its own copy of the tree.
+- **A question belongs to several categories** and to all their parents, so filtering by any level finds it. Its `main_category` is the top of its first tag. That's the only one the game shows (Scout, battle card): a narrower one could give away the answer.
+- The built-in set is in `backend/conquiztador/contrib/questions/fixtures`: the tree in `categories.txt`, and one question per line with both languages in `questions/<category>.jsonl`. Older questions are in `seed_questions.json`. The first option is the correct one. Never change or reuse an `id`. `seed_questions` loads everything and can be run again after any edit.
+- Tag a question with the narrowest categories that fit (1–6, the first inside its own top category); parents are added automatically. Every top category keeps at least 500 questions per language.
+- Write questions with one undisputed answer that won't change soon, and options that are clearly wrong. Numeric answers are whole numbers the number pad can type (up to 9 digits).
 
 ---
 

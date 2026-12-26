@@ -14,7 +14,8 @@ const DeckQuestion = z.object({
     kind: z.enum(["multiple_choice", "numeric"]),
     numeric_answer: z.number().nullable(),
     answers: z.array(z.object({ text: z.string(), is_correct: z.boolean() })),
-    categories: z.array(z.object({ name: z.string() })),
+    /** What players may see: narrower categories could give away the answer. */
+    main_category: z.object({ name: z.string() }).nullable(),
 });
 type DeckQuestion = z.infer<typeof DeckQuestion>;
 
@@ -105,7 +106,7 @@ function toMcq(q: DeckQuestion): McqQuestion[] {
         {
             id: q.uuid,
             text: q.text,
-            category: q.categories[0]?.name,
+            category: q.main_category?.name,
             options: q.answers.map((a) => a.text),
             correctIndex,
         },
@@ -114,5 +115,5 @@ function toMcq(q: DeckQuestion): McqQuestion[] {
 
 function toNumeric(q: DeckQuestion): NumericQuestion[] {
     if (q.numeric_answer === null) return [];
-    return [{ id: q.uuid, text: q.text, category: q.categories[0]?.name, correctValue: q.numeric_answer }];
+    return [{ id: q.uuid, text: q.text, category: q.main_category?.name, correctValue: q.numeric_answer }];
 }

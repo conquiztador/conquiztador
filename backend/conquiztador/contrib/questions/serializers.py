@@ -59,6 +59,7 @@ class DeckQuestionSerializer(serializers.ModelSerializer):
 
     answers = AnswerWithCorrectnessSerializer(many=True, read_only=True)
     categories = CategoryInlineSerializer(many=True, read_only=True)
+    main_category = CategoryInlineSerializer(read_only=True)
 
     class Meta:
         model = Question
@@ -70,10 +71,13 @@ class DeckQuestionSerializer(serializers.ModelSerializer):
             "numeric_answer",
             "answers",
             "categories",
+            "main_category",
         )
 
 
 class CategorySerializer(serializers.ModelSerializer):
+    parent = serializers.PrimaryKeyRelatedField(read_only=True)
+
     class Meta:
         model = Category
         fields = (
@@ -81,6 +85,7 @@ class CategorySerializer(serializers.ModelSerializer):
             "uuid",
             "name",
             "language",
+            "parent",
             "created_at",
             "updated_at",
         )
