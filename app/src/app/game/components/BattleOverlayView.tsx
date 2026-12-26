@@ -1,10 +1,10 @@
-import { CSSProperties, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Side } from "@conquiztador/core";
 import { formatNumber, Messages, playerName, useMessages } from "app/i18n";
+import { Icon } from "app/ui/Icon";
 import { css } from "app/ui/store";
 
-import { COLORS } from "../ui";
 import {
     answerLimitMs,
     BattleInfo,
@@ -97,20 +97,17 @@ function Header({ info }: { info: BattleInfo }) {
     return (
         <header className="battle-header">
             <div className="battle-versus">
-                <span style={{ color: css(attacker.color) }}>
-                    {nameOf(attacker, m)}
-                </span>
-                <span>⚔</span>
-                <span style={{ color: css(defender.color) }}>
-                    {nameOf(defender, m)}
-                </span>
+                <div className="battle-side">
+                    <Chip who={attacker} />
+                    <span>{nameOf(attacker, m)}</span>
+                </div>
+                <Icon name="swords" />
+                <div className="battle-side">
+                    <Chip who={defender} />
+                    <span>{nameOf(defender, m)}</span>
+                </div>
             </div>
-            <div
-                className="battle-sub"
-                style={{
-                    color: css(isCapital ? COLORS.gold : COLORS.mutedText),
-                }}
-            >
+            <div className={`battle-sub${isCapital ? " siege" : ""}`}>
                 {sub}
             </div>
         </header>
@@ -168,29 +165,31 @@ function Mcq({
 
     return (
         <>
+            {reveal ? (
+                <div className="timer-track" />
+            ) : (
+                <TimerBar step={step} />
+            )}
             <Question
                 text={question.text}
                 category={question.category}
                 phase={m.battle.phaseMcq}
             />
-            {!reveal && <Timer info={info} step={step} />}
             <div className="mcq-grid">
                 {question.options.map((option, i) => {
-                    let color = COLORS.button;
+                    let look = "";
                     if (reveal) {
-                        if (i === reveal.correctIndex) color = COLORS.correct;
-                        else if (chosenBy(i).length) color = COLORS.wrong;
-                        else color = COLORS.buttonDisabled;
-                    } else if (picked === i) color = COLORS.buttonSelected;
-                    else if (!onAnswer || !pickable(i))
-                        color = COLORS.buttonDisabled;
+                        if (i === reveal.correctIndex) look = " correct";
+                        else if (chosenBy(i).length) look = " wrong";
+                        else look = " dim";
+                    } else if (picked === i) look = " picked";
+                    else if (!onAnswer) look = " dim";
                     return (
                         <button
                             key={i}
-                            className={`battle-button mcq-option${
+                            className={`mcq-option${look}${
                                 pickable(i) ? "" : " removed"
                             }`}
-                            style={{ "--bg": css(color) } as CSSProperties}
                             disabled={!onAnswer || !pickable(i)}
                             onClick={() => onAnswer?.(i)}
                         >
@@ -199,7 +198,7 @@ function Mcq({
                                     <Chip key={s} who={info[s]} />
                                 ))}
                             </span>
-                            {i + 1}. {option}
+                            <span className="mcq-key">{i + 1}.</span> {option}
                         </button>
                     );
                 })}
@@ -211,8 +210,9 @@ function Mcq({
                     aids={aids}
                 />
             )}
+            {!reveal && <TimerStatus info={info} step={step} />}
             {reveal && (
-                <div className="battle-status">
+                <div className="battle-status result">
                     {SIDES.map((s) => {
                         const idx = reveal.answers[s]?.optionIndex;
                         const result =
@@ -277,20 +277,27 @@ function Numeric({
 
     return (
         <>
+            <TimerBar step={step} />
             <Question
                 text={step.question.text}
                 category={step.question.category}
                 phase={m.battle.phaseNumeric}
             />
-            <Timer info={info} step={step} />
             <div className="numeric-entry">
                 <div className="numeric-side">
                     <div
-                        className={`numeric-display${value ? "" : " empty"}`}
+                        className={`numeric-display${value ? "" : " empty"}${
+                            step.submitted ? " submitted" : ""
+                        }`}
                         aria-live="polite"
                     >
                         {display || m.battle.yourAnswer}
                     </div>
+                    {step.submitted && (
+                        <div className="numeric-locked">
+                            {m.battle.lockedIn}
+                        </div>
+                    )}
                     {step.aids.range && (
                         <div className="range-hint">
                             {m.powerUps.between(
@@ -306,41 +313,14 @@ function Numeric({
                             aids={step.aids}
                         />
                     )}
-                    <button
-                        className="battle-button numeric-submit"
-                        style={
-                            {
-                                "--bg": css(
-                                    step.submitted
-                                        ? COLORS.buttonSelected
-                                        : onAnswer && value
-                                        ? COLORS.button
-                                        : COLORS.buttonDisabled
-                                ),
-                            } as CSSProperties
-                        }
-                        disabled={!onAnswer || value === ""}
-                        onClick={() => press("OK")}
-                    >
-                        {step.submitted ? m.battle.lockedIn : m.battle.submit}
-                    </button>
                 </div>
                 <div className="numeric-pad">
                     {PAD_KEYS.map((k) => (
                         <button
                             key={k}
-                            className="battle-button numeric-key"
-                            style={
-                                {
-                                    "--bg": css(
-                                        k === "OK"
-                                            ? COLORS.buttonSelected
-                                            : k === "⌫"
-                                            ? COLORS.buttonDisabled
-                                            : COLORS.button
-                                    ),
-                                } as CSSProperties
-                            }
+                            className={`numeric-key${
+                                k === "OK" ? " numeric-submit" : ""
+                            }`}
                             disabled={!onAnswer || (k === "OK" && !value)}
                             onClick={() => press(k)}
                             aria-label={
@@ -351,11 +331,12 @@ function Numeric({
                                     : k
                             }
                         >
-                            {k}
+                            {k === "⌫" ? <Icon name="backspace" /> : k}
                         </button>
                     ))}
                 </div>
             </div>
+            <TimerStatus info={info} step={step} />
         </>
     );
 }
@@ -381,18 +362,13 @@ function NumericReveal({
                 return (
                     <div
                         key={side}
-                        className="numeric-row"
-                        style={{
-                            background: css(
-                                side === winner ? 0x23402d : COLORS.panel
-                            ),
-                        }}
+                        className={`numeric-row${
+                            side === winner ? " winner" : ""
+                        }`}
                     >
                         <Chip who={who} />
                         <div className="numeric-row-text">
-                            <div style={{ color: css(who.color) }}>
-                                {nameOf(who, m)}
-                            </div>
+                            <div>{nameOf(who, m)}</div>
                             <div className="muted">
                                 {has
                                     ? m.battle.answerDetail(
@@ -416,44 +392,38 @@ function NumericReveal({
     );
 }
 
-/** Countdown bar plus opponent status, re-rendered every frame while running. */
-function Timer({
-    info,
-    step,
-}: {
-    info: BattleInfo;
-    step: Of<"mcq"> | Of<"numeric">;
-}) {
+type Running = Of<"mcq"> | Of<"numeric">;
+
+/** Countdown bar, re-rendered every frame. */
+function TimerBar({ step }: { step: Running }) {
+    const limit = answerLimitMs(step);
+    const left = Math.max(0, 1 - useElapsed(step.startedAt) / limit);
+    return (
+        <div className="timer-track">
+            <div
+                className={`timer-bar${left > 0.33 ? "" : " urgent"}`}
+                style={{ width: `${left * 100}%` }}
+            />
+        </div>
+    );
+}
+
+/** Seconds left and what the opponent is doing. */
+function TimerStatus({ info, step }: { info: BattleInfo; step: Running }) {
     const m = useMessages();
     const elapsed = useElapsed(step.startedAt);
-    const limit = answerLimitMs(step);
-    const left = Math.max(0, 1 - elapsed / limit);
-    const secs = Math.ceil((limit - elapsed) / 1000);
+    const secs = Math.ceil((answerLimitMs(step) - elapsed) / 1000);
     const opponentDone =
         step.opponentResponseMs !== null && elapsed >= step.opponentResponseMs;
-
     return (
-        <>
-            <div className="timer-track">
-                <div
-                    className="timer-bar"
-                    style={{
-                        width: `${left * 100}%`,
-                        background: css(
-                            left > 0.33 ? COLORS.correct : COLORS.wrong
-                        ),
-                    }}
-                />
-            </div>
-            <div className="battle-status muted">
-                {step.spectating
-                    ? m.battle.bothAnswering(
-                          nameOf(info.attacker, m),
-                          nameOf(info.defender, m)
-                      )
-                    : m.battle.timeLeft(Math.max(0, secs), opponentDone)}
-            </div>
-        </>
+        <div className="battle-status">
+            {step.spectating
+                ? m.battle.bothAnswering(
+                      nameOf(info.attacker, m),
+                      nameOf(info.defender, m)
+                  )
+                : m.battle.timeLeft(Math.max(0, secs), opponentDone)}
+        </div>
     );
 }
 

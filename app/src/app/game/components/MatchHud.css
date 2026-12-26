@@ -1,30 +1,22 @@
-/* Real CSS pixels: this lives in #screen-root, not the scaled design area. */
 .hud {
     position: fixed;
     z-index: 1;
-    box-sizing: border-box;
-    color: #fff;
-    font-family: Arial, sans-serif;
     font-size: 14px;
-    pointer-events: auto;
 }
-
 .hud-side {
     top: 8px;
     right: 8px;
     bottom: 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    /* 8px top + 1px border + 3px = header row starts 12px from the window
-       top, same as the corner controls */
-    padding: 3px 8px 8px;
-    background: rgba(29, 36, 51, 0.92);
-    border: 1px solid #3a4660;
-    border-radius: 12px;
+    gap: 12px;
+    /* 4px + 8px from the window's top: level with the corner controls */
+    padding: 4px 12px 12px;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
     overflow: hidden;
 }
-
 .hud-top {
     top: 0;
     left: 0;
@@ -32,10 +24,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    /* header row starts 12px from the top, same as the corner controls */
-    padding: 12px 10px 6px;
-    background: rgba(29, 36, 51, 0.92);
-    border-bottom: 1px solid #3a4660;
+    padding: 12px 12px 0;
 }
 .hud-bottom {
     left: 8px;
@@ -43,44 +32,73 @@
 }
 
 .hud-header {
+    flex: none;
     display: flex;
     align-items: center;
-    /* same height as the corner buttons so Quit centres on the same line */
-    min-height: 36px;
     gap: 8px;
-    /* leave room for the corner controls (language, fullscreen, mute) */
-    padding-right: 132px;
+    /* same height as the corner controls, and room for them */
+    min-height: 40px;
+    padding-right: 128px;
+}
+.hud-side .hud-header {
+    padding-right: 116px;
 }
 .hud-round {
     flex: 1;
     white-space: nowrap;
-    font-weight: bold;
     font-size: 16px;
+    font-weight: 700;
 }
 .hud-quit {
-    font: inherit;
-    font-weight: bold;
-    color: #fff;
-    background: #2f6fd6;
+    padding: 8px 12px;
     border: none;
-    border-radius: 8px;
-    padding: 6px 12px;
-    cursor: pointer;
+    border-radius: 10px;
+    background: none;
+    color: var(--muted);
+    font-weight: 600;
 }
 .hud-quit:hover {
-    background: #3d80ea;
+    background: var(--wrong-soft);
+    color: var(--wrong);
 }
 
 .hud-message {
-    min-height: 1.3em;
-    font-weight: bold;
-    color: #ffe066;
-    line-height: 1.3;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--sunken);
+    font-weight: 600;
+    line-height: 1.25;
 }
 .hud-top .hud-message {
-    white-space: nowrap;
+    background: var(--surface);
+}
+.hud .hud-message.yours {
+    background: var(--gold);
+}
+.hud-message-text {
+    flex: 1;
+    min-width: 0;
+}
+.hud-top .hud-message-text {
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.hud-timer {
+    flex: none;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.hud-timer.urgent {
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--wrong);
+    color: #fff;
 }
 
 .hud-players {
@@ -94,76 +112,91 @@
 }
 .hud-bottom .hud-players {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
-
 .hud-player {
-    display: flex;
+    flex: none;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    background: #232b3c;
-    border: 1px solid #3a4660;
-    border-radius: 8px;
+    gap: 2px 8px;
     min-width: 0;
+    min-height: 54px;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+}
+.hud-bottom .hud-player {
+    background: var(--surface);
 }
 .hud-player.active {
-    background: #2c3a55;
-    border-color: #ffe066;
-    box-shadow: 0 0 0 1px #ffe066;
+    border-color: var(--gold);
 }
 .hud-player.eliminated {
     opacity: 0.55;
 }
-.hud-dot {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-}
 .hud-name {
-    flex: 1;
-    min-width: 0;
-    font-weight: bold;
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
 }
-.hud-bot {
-    font-size: 12px;
+.hud-name .icon {
+    vertical-align: -0.25em;
+    margin-left: 4px;
+    color: var(--muted);
 }
 .hud-stats {
+    grid-column: 2;
     display: flex;
-    gap: 6px;
-    flex: none;
-    color: #a8b3c7;
+    gap: 8px;
+    color: var(--muted);
     font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
-.hud-hp {
-    color: #d64545;
-    letter-spacing: -1px;
+.hud-stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+.hud-stats .icon {
+    width: 13px;
+    height: 13px;
+}
+.hud-stats .hud-hp {
+    gap: 1px;
+    color: var(--ink);
+}
+.hud-hp .lost {
+    opacity: 0.25;
 }
 
-/* Side column: Quit sits at the bottom, full width. */
 .hud-footer {
     margin-top: auto;
-    display: flex;
 }
 .hud-footer .hud-quit {
-    flex: 1;
-    padding: 8px 12px;
+    width: 100%;
 }
 
-.hud-timer {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 0 6px;
-    border-radius: 6px;
-    background: #3a4660;
-    color: #fff;
-    font-size: 0.9em;
-}
-.hud-timer.urgent {
-    background: #c0392b;
+/* Phones on their side: everything on fewer lines. */
+@media (max-height: 480px) {
+    .hud-side {
+        gap: 6px;
+        padding-bottom: 4px;
+    }
+    .hud-side .hud-player {
+        display: flex;
+        min-height: 34px;
+        padding: 2px 8px;
+    }
+    .hud-side .hud-name {
+        flex: 1;
+        min-width: 0;
+    }
+    .hud-side .hud-name .icon {
+        display: none;
+    }
+    .hud-side .hud-stats {
+        gap: 6px;
+    }
 }

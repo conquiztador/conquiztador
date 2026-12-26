@@ -1,7 +1,6 @@
 import Application from "../Application";
 import { GameEvent } from "../Events";
 import { Page } from "shared/Page";
-import LayerManager from "app/managers/LayerManager";
 import {
     enabledKinds,
     ErrorCode,
@@ -92,8 +91,8 @@ export class ConquestPage extends Page {
     private scoutedThisTurn = false;
     private pendingTimer: ReturnType<typeof setTimeout> | null = null;
 
-    constructor(app: Application, layerManager: LayerManager) {
-        super(app, layerManager);
+    constructor(app: Application) {
+        super(app);
         this.visible = false;
 
         matchHud.set((s) => ({ ...s, onQuit: () => this.quit() }));
@@ -122,8 +121,7 @@ export class ConquestPage extends Page {
     }
 
     /**
-     * Sizes the map to fill the window space the HUD leaves free (in real
-     * pixels, ignoring the design-area letterbox).
+     * Sizes the map to fill the window space the HUD leaves free.
      * - Wide windows: HUD is a column on the right; the map gets full height.
      * - Tall windows: HUD bar on top, map below it, player grid under the map.
      */
@@ -172,15 +170,13 @@ export class ConquestPage extends Page {
             }));
         }
 
-        // On-screen scale of the map, centered within its area.
+        // Centered within its area.
         const k = Math.min(area.w / mapW, area.h / mapH);
-        const stageScale = this.app.stage.scale.x;
-        const topLeft = this.app.screenToStage(
+        this.map.scale.set(k);
+        this.map.position.set(
             area.x + (area.w - mapW * k) / 2,
             area.y + (area.h - mapH * k) / 2
         );
-        this.map.scale.set(k / stageScale);
-        this.map.position.copyFrom(topLeft);
         this.map.setLabelScale(
             Math.max(1, MIN_LABEL_PX / (MAP_LABEL_FONT * k))
         );
@@ -281,7 +277,7 @@ export class ConquestPage extends Page {
                 if (this.battleInfo && !late)
                     await this.overlay.announce(
                         (m) => m.status.tieBreaker,
-                        COLORS.highlight,
+                        COLORS.gold,
                         MATCH_TIMING.tieBreakerMs - 300 - SLACK_MS
                     );
                 return;

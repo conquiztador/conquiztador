@@ -1,0 +1,59 @@
+/** @jest-environment jsdom */
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    jest,
+} from "@jest/globals";
+import {
+    act,
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+} from "@testing-library/react";
+
+import { setLanguage } from "app/i18n";
+import { menuStore, MenuView } from "./MenuView";
+
+const INITIAL = menuStore.get();
+
+beforeEach(() => setLanguage("en"));
+
+afterEach(() => {
+    cleanup();
+    menuStore.set(INITIAL);
+});
+
+describe("MenuView", () => {
+    it("renders nothing until shown", () => {
+        const { container } = render(<MenuView />);
+
+        expect(container.innerHTML).toBe("");
+    });
+
+    it("starts a new game or opens multiplayer", () => {
+        const onNewGame = jest.fn();
+        const onMultiplayer = jest.fn();
+        menuStore.set({ visible: true, onNewGame, onMultiplayer });
+        render(<MenuView />);
+
+        fireEvent.click(screen.getByRole("button", { name: "New game" }));
+        expect(onNewGame).toHaveBeenCalledTimes(1);
+        expect(onMultiplayer).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByRole("button", { name: "Multiplayer" }));
+        expect(onMultiplayer).toHaveBeenCalledTimes(1);
+    });
+
+    it("follows the language", () => {
+        menuStore.set({ ...INITIAL, visible: true });
+        render(<MenuView />);
+
+        act(() => setLanguage("bg"));
+
+        expect(screen.getByRole("button", { name: "Нова игра" })).toBeTruthy();
+    });
+});

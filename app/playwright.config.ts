@@ -15,8 +15,6 @@ export default defineConfig({
     use: {
         baseURL: "http://127.0.0.1:5181",
         trace: "off",
-        // At 1280×768 the landscape stage isn't scaled, so canvas buttons
-        // sit at their design coordinates.
         ...devices["Desktop Chrome"],
         viewport: { width: 1280, height: 768 },
     },

@@ -4,8 +4,12 @@ import { Difficulty } from "@conquiztador/core";
 import { useMessages } from "app/i18n";
 import { createStore } from "app/ui/store";
 import { LobbySettings, powerUpProblem, sanitizeLobby } from "./matchSettings";
-import { Choice, PowerUpFields, RoundsField } from "./MatchSettingsFields";
-import "app/multiplayer/Multiplayer.css";
+import {
+    Choice,
+    PowerUpFields,
+    RoundsField,
+    Setting,
+} from "./MatchSettingsFields";
 
 const STORAGE_KEY = "conquiztador.lobby";
 
@@ -65,60 +69,67 @@ function LobbyForm() {
     };
 
     return (
-        <div className="mp">
-            <form className="mp-panel mp-form" onSubmit={submit}>
+        <div className="screen">
+            <form className="card" onSubmit={submit}>
                 <h2>{m.lobby.title}</h2>
-                <div className="mp-settings">
-                    <span>{m.lobby.opponents}</span>
-                    <Choice<number>
-                        options={[1, 2, 3, 4].map((n) => ({
-                            value: n,
-                            label: `${n}`,
-                        }))}
-                        value={settings.opponents}
-                        onChange={(opponents) => update({ opponents })}
-                    />
-                    <span>{m.lobby.difficulty}</span>
-                    <Choice<Difficulty>
-                        options={[
-                            { value: Difficulty.Easy, label: m.lobby.easy },
-                            { value: Difficulty.Medium, label: m.lobby.medium },
-                            { value: Difficulty.Hard, label: m.lobby.hard },
-                        ]}
-                        value={settings.difficulty}
-                        onChange={(difficulty) => update({ difficulty })}
-                    />
-                    <span>{m.lobby.rounds}</span>
-                    <RoundsField
-                        rounds={settings.rounds}
-                        onChange={(rounds) => update({ rounds })}
-                        onValidChange={setRoundsValid}
-                    />
-                    <span>{m.lobby.startingCapital}</span>
-                    <Choice<LobbySettings["placement"]>
-                        options={[
-                            { value: "draft", label: m.lobby.choose },
-                            { value: "random", label: m.lobby.random },
-                        ]}
-                        value={settings.placement}
-                        onChange={(placement) => update({ placement })}
-                    />
+                <div className="settings">
+                    <Setting label={m.lobby.opponents}>
+                        <Choice<number>
+                            options={[1, 2, 3, 4].map((n) => ({
+                                value: n,
+                                label: `${n}`,
+                            }))}
+                            value={settings.opponents}
+                            onChange={(opponents) => update({ opponents })}
+                        />
+                    </Setting>
+                    <Setting label={m.lobby.difficulty}>
+                        <Choice<Difficulty>
+                            options={[
+                                { value: Difficulty.Easy, label: m.lobby.easy },
+                                {
+                                    value: Difficulty.Medium,
+                                    label: m.lobby.medium,
+                                },
+                                { value: Difficulty.Hard, label: m.lobby.hard },
+                            ]}
+                            value={settings.difficulty}
+                            onChange={(difficulty) => update({ difficulty })}
+                        />
+                    </Setting>
+                    <Setting label={m.lobby.rounds}>
+                        <RoundsField
+                            rounds={settings.rounds}
+                            onChange={(rounds) => update({ rounds })}
+                            onValidChange={setRoundsValid}
+                        />
+                    </Setting>
+                    <Setting label={m.lobby.startingCapital}>
+                        <Choice<LobbySettings["placement"]>
+                            options={[
+                                { value: "draft", label: m.lobby.choose },
+                                { value: "random", label: m.lobby.random },
+                            ]}
+                            value={settings.placement}
+                            onChange={(placement) => update({ placement })}
+                        />
+                    </Setting>
                     <PowerUpFields
                         settings={settings.powerUps}
                         onChange={(powerUps) => update({ powerUps })}
                     />
                 </div>
-                <div className="mp-actions">
+                <div className="actions">
                     <button
                         type="button"
-                        className="mp-button"
+                        className="button"
                         onClick={() => lobbyStore.get().onBack()}
                     >
                         {m.lobby.back}
                     </button>
                     <button
                         type="submit"
-                        className="mp-button primary"
+                        className="button primary"
                         disabled={!canStart}
                     >
                         {m.lobby.start}

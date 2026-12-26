@@ -123,12 +123,3 @@ export function totalCharges(inventory: PowerUpInventory | undefined): number {
     if (!inventory) return 0;
     return Object.values(inventory).reduce((sum, n) => sum + n, 0);
 }
-
-/** Icons for the HUD and battle buttons. */
-export const POWER_UP_ICONS: Record<PowerUpKind, string> = {
-    fiftyFifty: "½",
-    rangeFinder: "🎯",
-    fortify: "🧱",
-    extraTime: "⏱",
-    scout: "🔭",
-};

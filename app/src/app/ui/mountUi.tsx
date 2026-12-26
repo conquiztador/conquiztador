@@ -5,27 +5,21 @@ import { BattleOverlayView } from "app/game/components/BattleOverlayView";
 import { MatchHudView } from "app/game/components/MatchHudView";
 import { PowerUpToast } from "app/game/components/PowerUpBar";
 import { MultiplayerView } from "app/multiplayer/MultiplayerView";
+import { GameOverView } from "app/pages/GameOverView";
+import { MenuView } from "app/pages/MenuView";
 import { LobbyView } from "app/settings/LobbyView";
 import { CornerControls } from "./CornerControls";
 
-/**
- * Renders the React UI: design-space UI (scaled with the stage) into
- * `designRoot`, and readable real-pixel UI into `screenRoot`.
- */
-export function mountUi(
-    designRoot: HTMLElement,
-    screenRoot: HTMLElement
-): void {
-    createRoot(designRoot).render(
-        <StrictMode>
-            <BattleOverlayView />
-        </StrictMode>
-    );
-    createRoot(screenRoot).render(
+/** Renders the React UI into the layer above the canvas. */
+export function mountUi(root: HTMLElement): void {
+    createRoot(root).render(
         <StrictMode>
             <MatchHudView />
+            <BattleOverlayView />
             <PowerUpToast />
+            <MenuView />
             <LobbyView />
+            <GameOverView />
             <MultiplayerView />
             <CornerControls />
         </StrictMode>

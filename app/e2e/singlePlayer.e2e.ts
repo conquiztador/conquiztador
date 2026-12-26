@@ -1,9 +1,5 @@
 import { expect, Page, test } from "@playwright/test";
 
-/** Canvas positions of the Pixi buttons at the 1280×768 viewport. */
-const MENU_NEW_GAME = { x: 640, y: 384 };
-const GAME_OVER_MAIN_MENU = { x: 490, y: 660 };
-
 /**
  * Answers every question put to the player until the match ends; returns
  * how many answers were given. Clicks with the mouse: Pixi renders every
@@ -52,11 +48,7 @@ test("plays a single-player match from the menu to the game over screen", async 
     );
 
     await page.goto("/");
-    await page.locator("canvas").waitFor();
-    await page.waitForTimeout(500); // Pixi's first frames
-
-    // The menu is drawn on the canvas.
-    await page.mouse.click(MENU_NEW_GAME.x, MENU_NEW_GAME.y);
+    await page.getByRole("button", { name: "New game" }).click();
     await expect(
         page.getByRole("heading", { name: "New conquest" })
     ).toBeVisible();
@@ -78,14 +70,13 @@ test("plays a single-player match from the menu to the game over screen", async 
 
     expect(await playUntilGameOver(page)).toBeGreaterThan(0);
 
-    // The game over page (canvas) replaces the match.
+    // The game over page replaces the match.
     await expect(page.locator(".hud")).toBeHidden({ timeout: 10_000 });
-    await page.waitForTimeout(500);
-    await page.mouse.click(GAME_OVER_MAIN_MENU.x, GAME_OVER_MAIN_MENU.y);
+    await expect(page.locator(".game-over-list li")).toHaveCount(2);
+    await page.getByRole("button", { name: "Main menu" }).click();
 
     // Back on the menu: New game opens the lobby again.
-    await page.waitForTimeout(500);
-    await page.mouse.click(MENU_NEW_GAME.x, MENU_NEW_GAME.y);
+    await page.getByRole("button", { name: "New game" }).click();
     await expect(
         page.getByRole("heading", { name: "New conquest" })
     ).toBeVisible();

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import {
     POWER_UP_KINDS,
     POWER_UP_MODES,
@@ -10,7 +10,7 @@ import {
 } from "@conquiztador/core";
 
 import { useMessages } from "app/i18n";
-import { POWER_UP_ICONS } from "app/game/powerUpRules";
+import { Icon } from "app/ui/Icon";
 import {
     isPresetRounds,
     parseRounds,
@@ -22,9 +22,27 @@ import "./MatchSettings.css";
 
 /**
  * Settings rows shared by the single-player lobby and room settings. Each
- * goes inside a `.mp-settings` grid (label, then control). Without
+ * goes inside a `.settings` stack. Without
  * `onChange` they're read-only (room members who aren't the host).
  */
+
+/** A labelled settings row. */
+export function Setting({
+    label,
+    children,
+}: {
+    label: string;
+    children: ReactNode;
+}) {
+    return (
+        <div className="setting" role="group" aria-label={label}>
+            <span className="setting-label" aria-hidden="true">
+                {label}
+            </span>
+            {children}
+        </div>
+    );
+}
 
 export function Choice<T extends string | number>({
     options,
@@ -37,12 +55,13 @@ export function Choice<T extends string | number>({
     onChange?: (value: T) => void;
 }) {
     return (
-        <div className="mp-choice">
+        <div className="choice">
             {options.map((o) => (
                 <button
                     type="button"
                     key={String(o.value)}
                     className={o.value === value ? "selected" : ""}
+                    aria-pressed={o.value === value}
                     disabled={!onChange}
                     onClick={() => onChange?.(o.value)}
                 >
@@ -80,7 +99,7 @@ export function RoundsField({
         onChange?.(n);
     };
     return (
-        <div className="ms-rounds">
+        <div className="rounds">
             <Choice<number>
                 options={ROOM_ROUNDS.map((n, i) => ({
                     value: n,
@@ -90,7 +109,7 @@ export function RoundsField({
                 onChange={onChange && choose}
             />
             <label
-                className={`ms-custom${
+                className={`rounds-custom${
                     valid && !isPresetRounds(rounds) ? " selected" : ""
                 }`}
             >
@@ -113,7 +132,7 @@ export function RoundsField({
                 />
             </label>
             {!valid && (
-                <span className="ms-error">
+                <span className="field-error">
                     {m.settings.roundsRange(ROUNDS_MIN, ROUNDS_MAX)}
                 </span>
             )}
@@ -121,7 +140,10 @@ export function RoundsField({
     );
 }
 
-/** Power-up supply mode (with a hint) and the kinds in play. */
+/**
+ * Power-up supply mode (with a hint) and the kinds in play, folded away
+ * behind a one-line summary.
+ */
 export function PowerUpFields({
     settings,
     onChange,
@@ -133,10 +155,15 @@ export function PowerUpFields({
     const off = settings.mode === "none";
     const problem = powerUpProblem(settings);
     return (
-        <>
-            <span>{m.settings.powerUps}</span>
-            <div className="ms-powerups">
+        <details className="fold">
+            <summary>
+                <span>{m.settings.powerUps}</span>
+                <span className="muted">{m.powerUps.modes[settings.mode]}</span>
+                <Icon name="chevron" />
+            </summary>
+            <div className="fold-body">
                 <select
+                    aria-label={m.settings.powerUps}
                     value={settings.mode}
                     disabled={!onChange}
                     onChange={(e) =>
@@ -151,20 +178,24 @@ export function PowerUpFields({
                         </option>
                     ))}
                 </select>
-                <span className="ms-hint">
+                <span className="hint">
                     {m.powerUps.modeHints[settings.mode]}
                 </span>
-            </div>
-            {!off && (
-                <>
-                    <span>{m.settings.powerUpKinds}</span>
-                    <div className="ms-kinds">
+                {!off && (
+                    <div
+                        className="kinds"
+                        role="group"
+                        aria-label={m.settings.powerUpKinds}
+                    >
                         {POWER_UP_KINDS.map((kind) => (
-                            <label
-                                key={kind}
-                                className="ms-kind"
-                                title={m.powerUps.descriptions[kind]}
-                            >
+                            <label key={kind} className="kind">
+                                <Icon name={kind} />
+                                <span className="kind-text">
+                                    <b>{m.powerUps.names[kind]}</b>
+                                    <span className="hint">
+                                        {m.powerUps.descriptions[kind]}
+                                    </span>
+                                </span>
                                 <input
                                     type="checkbox"
                                     checked={settings.kinds.includes(kind)}
@@ -178,25 +209,16 @@ export function PowerUpFields({
                                         onChange?.(toggleKind(settings, kind))
                                     }
                                 />
-                                <span className="ms-kind-icon">
-                                    {POWER_UP_ICONS[kind]}
-                                </span>
-                                <span className="ms-kind-text">
-                                    <b>{m.powerUps.names[kind]}</b>
-                                    <span className="ms-hint">
-                                        {m.powerUps.descriptions[kind]}
-                                    </span>
-                                </span>
                             </label>
                         ))}
                         {problem && (
-                            <span className="ms-error">
+                            <span className="field-error">
                                 {m.settings.needKind}
                             </span>
                         )}
                     </div>
-                </>
-            )}
-        </>
+                )}
+            </div>
+        </details>
     );
 }

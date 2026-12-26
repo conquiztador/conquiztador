@@ -192,7 +192,7 @@ describe("account forms", () => {
     it("goes back to the menu", () => {
         show({ screen: "login" });
 
-        fireEvent.click(button("← Back"));
+        fireEvent.click(button("Back"));
 
         expect(calls.exit).toHaveBeenCalled();
     });
@@ -408,7 +408,10 @@ describe("room", () => {
             }),
         });
 
-        expect(screen.getByText("🔒 Alice's room")).toBeTruthy();
+        expect(screen.getByRole("heading").textContent).toContain(
+            "Alice's room"
+        );
+        expect(screen.getByTitle("Password protected")).toBeTruthy();
         expect(screen.getByText("Waiting for the host to start…")).toBeTruthy();
         expect(
             screen.queryByRole("button", { name: "Lock & start" })

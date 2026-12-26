@@ -1,269 +1,432 @@
-/* Coordinates are in the 1280×768 design space (see #ui-root). */
 .battle-dim {
-    position: absolute;
-    inset: -2000px;
-    background: rgba(0, 0, 0, 0.55);
-    pointer-events: auto; /* block clicks to the map */
+    position: fixed;
+    inset: 0;
+    z-index: 3; /* over the HUD, under toasts and corner controls */
+    display: flex;
+    padding: 60px 12px 12px;
+    overflow-y: auto;
+    background: rgba(26, 33, 48, 0.45);
 }
-
 .battle-box {
-    position: absolute;
-    left: calc(2000px + 640px - 480px);
-    top: calc(2000px + 384px + 20px - 300px);
-    width: 960px;
-    height: 600px;
-    box-sizing: border-box;
-    background: #1d2433;
-    border: 2px solid #3a4660;
-    border-radius: 16px;
-    animation: battle-pop 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex;
     flex-direction: column;
+    width: 100%;
+    max-width: 680px;
+    /* one height for every step, so nothing jumps between them */
+    min-height: 540px;
+    margin: auto;
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 16px 48px rgba(26, 33, 48, 0.25);
     text-align: center;
+    animation: battle-in 200ms ease-out;
+}
+@keyframes battle-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
 }
 
-.battle-header {
-    padding-top: 22px;
-}
 .battle-versus {
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 20px;
-    font-size: 26px;
-    text-shadow: 0 0 3px #000, 0 0 3px #000;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+.battle-versus > .icon {
+    color: var(--muted);
+}
+.battle-side {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.battle-side:first-child {
+    flex-direction: row-reverse;
+    text-align: right;
 }
 .battle-sub {
-    margin-top: 8px;
-    font-size: 18px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+}
+.battle-sub.siege {
+    color: var(--gold-text);
+    font-weight: 600;
 }
 
 .battle-body {
-    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 0 40px;
+    gap: 16px;
+    margin-top: 16px;
 }
-
-.battle-meta {
-    margin-top: 12px;
-    font-size: 16px;
-    color: #a8b3c7;
-}
-.battle-question {
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    font-size: 26px;
-    max-width: 860px;
-}
-
 .timer-track {
-    width: 100%;
-    height: 10px;
-    border-radius: 5px;
-    background: #0f1420;
-    margin: 6px 0 20px;
+    flex: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--sunken);
+    overflow: hidden;
 }
 .timer-bar {
     height: 100%;
-    border-radius: 5px;
+    border-radius: 3px;
+    background: var(--ink);
 }
-
+.timer-bar.urgent {
+    background: var(--wrong);
+}
+.battle-meta {
+    color: var(--muted);
+    font-size: 13px;
+}
+.battle-question {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.9em;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
 .battle-status {
-    position: absolute;
-    bottom: 16px;
-    left: 0;
-    right: 0;
-    font-size: 18px;
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
 }
-.muted {
-    color: #a8b3c7;
-}
-
-.battle-button {
-    position: relative;
-    font: inherit;
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    background: var(--bg);
-    cursor: pointer;
-    transition: filter 120ms, transform 120ms;
-}
-.battle-button:hover:not(:disabled) {
-    filter: brightness(1.15);
-}
-.battle-button:active:not(:disabled) {
-    transform: scale(0.97);
-}
-.battle-button:disabled {
-    cursor: default;
+.battle-status.result {
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .mcq-grid {
     display: grid;
-    grid-template-columns: 430px 430px;
-    gap: 18px 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 .mcq-option {
-    min-height: 72px;
-    padding: 8px 16px;
-    font-size: 22px;
+    position: relative;
+    min-height: 60px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: background 120ms, border-color 120ms;
+}
+.mcq-option:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--sunken);
+}
+.mcq-key {
+    color: var(--muted);
+    font-weight: 500;
+}
+.mcq-option.dim {
+    color: var(--muted);
+}
+.mcq-option.picked {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+}
+.mcq-option.correct {
+    border-color: var(--correct);
+    background: var(--correct);
+    color: #fff;
+}
+.mcq-option.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong);
+    color: #fff;
+}
+:is(.picked, .correct, .wrong) .mcq-key {
+    color: inherit;
+}
+.mcq-option.removed {
+    opacity: 0.4;
+    text-decoration: line-through;
 }
 .chips {
     position: absolute;
-    top: -10px;
-    left: 6px;
+    top: -9px;
+    left: 10px;
     display: flex;
     gap: 2px;
 }
-
 .chip {
+    flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: none;
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    border: 2px solid #fff;
-    font-size: 13px;
+    border: 2px solid var(--surface);
     color: #fff;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .numeric-entry {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    margin-top: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
 }
 .numeric-side {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    width: 300px;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
 }
 .numeric-display {
-    height: 72px;
-    line-height: 72px;
-    box-sizing: border-box;
-    font-size: 36px;
-    color: #fff;
-    background: #0f1420;
-    border: 2px solid #2f6fd6;
-    border-radius: 10px;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 .numeric-display.empty {
-    font-size: 22px;
-    color: #a8b3c7;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 500;
 }
-.numeric-submit {
-    height: 72px;
-    font-size: 26px;
+.numeric-display.submitted {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+}
+.numeric-locked {
+    font-weight: 600;
+}
+.range-hint {
+    color: var(--gold-text);
+    font-weight: 600;
 }
 .numeric-pad {
     display: grid;
-    grid-template-columns: repeat(3, 96px);
-    grid-auto-rows: 64px;
-    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 54px;
+    gap: 8px;
 }
 .numeric-key {
-    font-size: 28px;
-    touch-action: manipulation; /* no double-tap zoom on fast entry */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--sunken);
+    font-size: 21px;
+    font-weight: 600;
+}
+.numeric-key:hover:not(:disabled) {
+    background: var(--line);
+}
+.numeric-key:disabled {
+    color: var(--muted);
+}
+.numeric-submit:not(:disabled) {
+    background: var(--ink);
+    color: #fff;
+}
+.numeric-submit:hover:not(:disabled) {
+    background: var(--ink-hover);
 }
 
 .numeric-correct {
-    margin: 24px 0;
-    font-size: 34px;
-    color: #f2c94c;
+    margin: 12px 0;
+    font-size: 26px;
+    font-weight: 700;
 }
 .numeric-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-    width: 760px;
-    height: 90px;
-    box-sizing: border-box;
-    padding: 0 20px;
-    margin-bottom: 20px;
-    border: 2px solid #3a4660;
-    border-radius: 12px;
+    gap: 12px;
+    padding: 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
     text-align: left;
+}
+.numeric-row.winner {
+    border-color: var(--correct);
+    background: var(--correct-soft);
 }
 .numeric-row-text {
     flex: 1;
-    font-size: 24px;
+    min-width: 0;
+    font-weight: 600;
 }
 .numeric-row-text .muted {
-    font-size: 20px;
-    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 400;
 }
 .numeric-win {
-    font-size: 26px;
-    color: #32a852;
+    color: var(--correct);
+    font-weight: 700;
 }
 
 .battle-announce {
     margin: auto;
-    padding-bottom: 60px;
-    font-size: 40px;
+    padding-bottom: 32px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     white-space: pre-line;
-    text-shadow: 0 0 5px #000, 0 0 5px #000;
-    animation: battle-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: battle-in 200ms ease-out;
 }
 
-@keyframes battle-pop {
-    from {
-        transform: scale(0.6);
+@media (max-width: 560px) {
+    .battle-box {
+        min-height: min(680px, 100vh - 72px);
+        padding: 16px;
+    }
+    .mcq-grid,
+    .numeric-entry {
+        grid-template-columns: 1fr;
+    }
+    .mcq-option {
+        min-height: 56px;
+    }
+    .battle-body:has(.numeric-entry) {
+        gap: 10px;
+    }
+    .battle-body:has(.numeric-entry) .battle-question {
+        min-height: 2.6em;
     }
 }
-
-/* ---------------------------------------------------- portrait (720×1280) */
-#ui-root[data-orientation="portrait"] .battle-box {
-    left: calc(2000px + 360px - 340px);
-    top: calc(2000px + 640px - 480px);
-    width: 680px;
-    height: 960px;
+/* Short phones: the whole question fits without scrolling. */
+@media (max-width: 560px) and (max-height: 720px) {
+    .battle-dim {
+        padding: 52px 8px 8px;
+    }
+    .battle-box {
+        min-height: calc(100vh - 60px);
+        padding: 10px 12px;
+    }
+    .battle-versus {
+        font-size: 16px;
+    }
+    .battle-sub {
+        margin-top: 2px;
+        font-size: 13px;
+    }
+    .battle-body,
+    .battle-body:has(.numeric-entry) {
+        gap: 8px;
+        margin-top: 8px;
+    }
+    .battle-meta {
+        display: none;
+    }
+    .battle-question,
+    .battle-body:has(.numeric-entry) .battle-question {
+        min-height: 0;
+        font-size: 17px;
+    }
+    .mcq-grid {
+        gap: 8px;
+    }
+    .mcq-option {
+        min-height: 44px;
+        padding: 6px 12px;
+        font-size: 16px;
+    }
+    .numeric-entry,
+    .numeric-side {
+        gap: 8px;
+    }
+    .numeric-display {
+        height: 46px;
+        font-size: 24px;
+    }
+    .numeric-pad {
+        grid-auto-rows: 40px;
+        gap: 6px;
+    }
+    .pu-battle {
+        flex-wrap: nowrap;
+    }
+    .pu-battle .pu-button {
+        min-height: 40px;
+        padding: 0 10px;
+    }
 }
-#ui-root[data-orientation="portrait"] .battle-body {
-    padding: 0 30px;
-}
-#ui-root[data-orientation="portrait"] .battle-versus {
-    flex-wrap: wrap;
-    padding: 0 20px;
-}
-#ui-root[data-orientation="portrait"] .battle-sub {
-    padding: 0 20px;
-}
-#ui-root[data-orientation="portrait"] .battle-question {
-    min-height: 160px;
-    max-width: 600px;
-}
-#ui-root[data-orientation="portrait"] .mcq-grid {
-    grid-template-columns: 560px;
-    gap: 18px;
-    margin-top: 10px;
-}
-#ui-root[data-orientation="portrait"] .mcq-option {
-    min-height: 88px;
-}
-#ui-root[data-orientation="portrait"] .numeric-entry {
-    flex-direction: column;
-    gap: 20px;
-}
-#ui-root[data-orientation="portrait"] .numeric-side {
-    width: 400px;
-}
-#ui-root[data-orientation="portrait"] .numeric-pad {
-    grid-template-columns: repeat(3, 130px);
-    grid-auto-rows: 76px;
-}
-#ui-root[data-orientation="portrait"] .numeric-row {
-    width: 100%;
-}
-#ui-root[data-orientation="portrait"] .battle-status {
-    padding: 0 20px;
+/* Phones on their side. */
+@media (max-height: 480px) {
+    .battle-dim {
+        padding: 8px 144px 8px 8px; /* beside the corner controls */
+    }
+    .battle-box {
+        min-height: calc(100vh - 16px);
+        padding: 10px 16px;
+    }
+    .battle-box .battle-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 16px;
+    }
+    .battle-side {
+        flex: none;
+    }
+    .battle-versus {
+        font-size: 15px;
+    }
+    .battle-sub {
+        margin-top: 3px;
+    }
+    .battle-body {
+        gap: 8px;
+        margin-top: 8px;
+    }
+    .battle-question {
+        min-height: 2.6em;
+        font-size: 17px;
+    }
+    .mcq-option {
+        min-height: 46px;
+        padding: 6px 12px;
+        font-size: 15px;
+    }
+    .numeric-pad {
+        grid-auto-rows: 40px;
+        gap: 6px;
+    }
+    .numeric-display {
+        height: 46px;
+        font-size: 22px;
+    }
+    .numeric-side {
+        gap: 6px;
+    }
+    .pu-battle .pu-button {
+        min-height: 38px;
+    }
+    .numeric-correct {
+        margin: 0;
+        font-size: 20px;
+    }
+    .numeric-row {
+        padding: 8px 16px;
+    }
 }

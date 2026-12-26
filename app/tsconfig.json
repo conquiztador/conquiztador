@@ -4,9 +4,7 @@
       "src/*": ["./src/*"],
       "assets/*": ["./public/assets/*"],
       "app/*": ["./src/app/*"],
-      "managers/*": ["./src/app/managers/*"],
       "services/*": ["./src/app/services/*"],
-      "utils/*": ["./src/app/utils/*"],
       "shared/*": ["./src/app/shared/*"]
     },
     "outDir": "./dist/",

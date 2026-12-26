@@ -13,6 +13,7 @@ import {
     fireEvent,
     render,
     screen,
+    within,
 } from "@testing-library/react";
 import type { PowerUpInventory } from "@conquiztador/core";
 
@@ -120,8 +121,14 @@ describe("MatchHudView", () => {
             "hud-player",
             "hud-player active eliminated",
         ]);
-        expect(rows[0].textContent).toBe("You⬢ 4♥♥♥");
-        expect(rows[1].textContent).toBe("Krum 🤖⬢ 2♥");
+        expect(rows[0].textContent).toBe("You4");
+        expect(
+            within(rows[0]).getByLabelText("Capital shields: 3")
+        ).toBeTruthy();
+        expect(rows[1].textContent).toBe("Krum2");
+        expect(
+            within(rows[1]).getByLabelText("Capital shields: 1")
+        ).toBeTruthy();
         expect(rows[2].textContent).toBe("mariaout");
     });
 
@@ -129,7 +136,7 @@ describe("MatchHudView", () => {
         showHud({ players: [player({ charges: ONE_EACH })] });
 
         const charges = screen.getByTitle(/^Power-ups:/);
-        expect(charges.textContent).toBe("⚡5");
+        expect(charges.textContent).toBe("5");
         expect(charges.title).toContain("Scout: 1");
     });
 

@@ -1,10 +1,10 @@
 import type { PowerUpKind } from "@conquiztador/core";
 
 import { useMessages } from "app/i18n";
+import { Icon } from "app/ui/Icon";
 
 import {
     canUsePowerUp,
-    POWER_UP_ICONS,
     PowerUpMoment,
     QUESTION_POWER_UPS,
     QuestionAids,
@@ -53,7 +53,6 @@ export function HudPowerUps() {
             </div>
             {pu.scouted && (
                 <div className="pu-scouted">
-                    {POWER_UP_ICONS.scout}{" "}
                     {m.powerUps.scouted(
                         pu.scouted.category ?? m.powerUps.noCategory
                     )}
@@ -92,7 +91,6 @@ export function BattlePowerUps({
                     count={pu.charges[kind]}
                     enabled={canUsePowerUp(kind, check)}
                     onClick={() => pu.onUse(kind)}
-                    showName
                 />
             ))}
         </div>
@@ -105,7 +103,6 @@ function PowerUpButton({
     enabled,
     active = false,
     label,
-    showName = false,
     onClick,
 }: {
     kind: PowerUpKind;
@@ -114,8 +111,6 @@ function PowerUpButton({
     active?: boolean;
     /** Replaces the name (e.g. "Cancel"). */
     label?: string;
-    /** Always show the name (otherwise CSS decides by layout). */
-    showName?: boolean;
     onClick: () => void;
 }) {
     const m = useMessages();
@@ -131,12 +126,8 @@ function PowerUpButton({
             title={`${name} — ${m.powerUps.descriptions[kind]}`}
             aria-label={`${label ?? name} (${count})`}
         >
-            <span className="pu-icon">
-                {active ? "✕" : POWER_UP_ICONS[kind]}
-            </span>
-            <span className={`pu-name${showName ? " shown" : ""}`}>
-                {label ?? name}
-            </span>
+            <Icon name={active ? "close" : kind} />
+            <span className="pu-name">{label ?? name}</span>
             {!active && <span className="pu-count">{count}</span>}
         </button>
     );

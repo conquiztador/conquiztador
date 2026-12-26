@@ -1,52 +1,199 @@
+:root {
+    --background: #eef1f6;
+    --surface: #ffffff;
+    --sunken: #eef1f6;
+    --line: #dce2eb;
+    --land: #d3dae5;
+    --ink: #1a2130;
+    --ink-hover: #323c50;
+    --muted: #586276;
+    --gold: #ffc53d;
+    --gold-soft: #fff1cc;
+    --gold-text: #8a5a00;
+    --correct: #1a7f4b;
+    --correct-soft: #dff3e7;
+    --wrong: #c9353d;
+    --wrong-soft: #fde8e9;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(26, 33, 48, 0.06),
+        0 8px 24px rgba(26, 33, 48, 0.08);
+    --font: "Onest Variable", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 body {
     margin: 0;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation; /* no double-tap zoom on fast taps */
+}
+button:disabled {
+    cursor: default;
+}
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
 }
 
-#ui-root {
-    position: fixed;
-    z-index: 2; /* battle overlay dims the HUD below it */
-    top: 0;
-    left: 0;
-    transform-origin: 0 0;
-    pointer-events: none;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
+.muted {
+    color: var(--muted);
+}
+.icon {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+}
+.dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 600;
+    transition: background 120ms, border-color 120ms;
+}
+.button:hover:not(:disabled) {
+    border-color: var(--muted);
+}
+.button.primary {
+    border-color: var(--ink);
+    background: var(--ink);
     color: #fff;
 }
+.button.primary:hover:not(:disabled) {
+    border-color: var(--ink-hover);
+    background: var(--ink-hover);
+}
+.button:disabled {
+    opacity: 0.45;
+}
+.link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+}
+.link:hover {
+    color: var(--ink);
+}
 
-/* Real CSS pixels, pinned to the window's top-right corner. */
+/* A full screen with one card: accounts, lobby, rooms, results. */
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2; /* corner controls stay on top */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    /* clear the corner controls on narrow screens */
+    padding: 64px 12px 24px;
+    background: var(--background);
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 560px;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+@media (max-width: 480px) {
+    .card {
+        padding: 20px 16px;
+    }
+    .actions .button {
+        flex: 1;
+    }
+}
+
+/* Pinned to the window's top-right corner. */
 .corner-controls {
     position: fixed;
-    z-index: 3;
+    z-index: 5;
     top: 12px;
     right: 12px;
     display: flex;
-    gap: 8px;
+    gap: 2px;
 }
 .corner-button {
-    width: 36px;
-    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border: none;
-    border-radius: 8px;
-    background: rgba(29, 36, 51, 0.85);
-    cursor: pointer;
-    pointer-events: auto;
+    border-radius: 10px;
+    background: none;
+    color: var(--muted);
 }
 .corner-button svg {
     width: 20px;
     height: 20px;
 }
 .corner-button:hover {
-    background: rgba(47, 111, 214, 0.9);
+    background: rgba(26, 33, 48, 0.07);
+    color: var(--ink);
+}
+.language-button {
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.language-button {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
 }

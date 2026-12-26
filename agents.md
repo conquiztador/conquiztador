@@ -182,6 +182,9 @@ Bots are required for both Single-Player mode and defending Unoccupied territori
 
 - **Interactive Map:** Regions should clearly display ownership color, Capital icon + HP indicator (3 shields/hearts), Wall status, and highlight valid attackable neighbors on the active player's turn.
 - **Clear Feedback:** Clearly animate Capital siege chains so players understand why they are immediately entering a second or third consecutive question.
+- **Look:** light and flat. Colours, radii and shadows are CSS variables in `app/src/app/styles/main.css` (the canvas uses `COLORS` in `game/ui.ts`; keep the two in step). Gold means "your move / you can choose this"; green and red only mean right and wrong. Icons are line drawings from `ui/Icon.tsx`, not emoji. The font (Onest) is bundled and covers Cyrillic.
+- **Layout:** only the map is drawn on the canvas; every other screen is React in real CSS pixels, never scaled. A timed question must fit without scrolling, down to 320×568 and on phones held sideways.
+- **Simple first:** settings most players leave alone (power-ups, a room's settings) are folded behind a one-line summary.
 
 ### 3.5 Running Locally
 

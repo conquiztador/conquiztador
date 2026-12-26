@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 
 import { Messages, playerName, useMessages } from "app/i18n";
+import { Icon } from "app/ui/Icon";
 import { css } from "app/ui/store";
 
-import { POWER_UP_KINDS } from "@conquiztador/core";
+import { CAPITAL_HP, POWER_UP_KINDS } from "@conquiztador/core";
 
-import { COLORS } from "../ui";
 import { totalCharges } from "../powerUpRules";
 import { HudPlayer, matchHud } from "./MatchHud";
 import { HudPowerUps } from "./PowerUpBar";
@@ -99,8 +99,8 @@ function Message({
             ? null
             : Math.max(0, Math.ceil((deadline - now) / 1000));
     return (
-        <div className="hud-message">
-            {text(m)}
+        <div className={`hud-message${left !== null ? " yours" : ""}`}>
+            <span className="hud-message-text">{text(m)}</span>
             {left !== null && (
                 <span className={`hud-timer${left <= 5 ? " urgent" : ""}`}>
                     {m.status.secondsLeft(left)}
@@ -118,19 +118,20 @@ function Player({ player: p }: { player: HudPlayer }) {
                 p.eliminated ? " eliminated" : ""
             }`}
         >
-            <span className="hud-dot" style={{ background: css(p.color) }} />
+            <span className="dot" style={{ background: css(p.color) }} />
             <span className="hud-name">
                 {playerName(p)}
-                {p.isBot && <span className="hud-bot"> 🤖</span>}
+                {p.isBot && <Icon name="bot" />}
             </span>
             <span className="hud-stats">
                 {p.eliminated ? (
-                    <span style={{ color: css(COLORS.wrong) }}>
-                        {m.hud.out}
-                    </span>
+                    <span>{m.hud.out}</span>
                 ) : (
                     <>
-                        <span title={m.hud.regions}>⬢ {p.regions}</span>
+                        <span title={m.hud.regions}>
+                            <Icon name="region" />
+                            {p.regions}
+                        </span>
                         {p.charges && (
                             <span
                                 className="hud-charges"
@@ -143,11 +144,27 @@ function Player({ player: p }: { player: HudPlayer }) {
                                     )
                                 ).join(", ")}`}
                             >
-                                ⚡{totalCharges(p.charges)}
+                                <Icon name="bolt" />
+                                {totalCharges(p.charges)}
                             </span>
                         )}
-                        <span className="hud-hp" title={m.hud.shields}>
-                            {"♥".repeat(p.capitalHp)}
+                        <span
+                            className="hud-hp"
+                            role="img"
+                            title={`${m.hud.shields}: ${p.capitalHp}`}
+                            aria-label={`${m.hud.shields}: ${p.capitalHp}`}
+                        >
+                            {Array.from({ length: CAPITAL_HP }, (_, i) => (
+                                <span
+                                    key={i}
+                                    className={i < p.capitalHp ? "" : "lost"}
+                                >
+                                    <Icon
+                                        name="shield"
+                                        filled={i < p.capitalHp}
+                                    />
+                                </span>
+                            ))}
                         </span>
                     </>
                 )}

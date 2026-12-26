@@ -54,9 +54,9 @@ export const HUD = {
     margin: 8,
     sideMin: 240,
     sideMax: 300,
-    barHeight: 80,
+    barHeight: 96,
     /** Height of one row in the portrait player grid. */
-    playerRow: 46,
+    playerRow: 58,
     /** Height of the portrait power-up bar (above the player grid). */
-    powerUpBar: 40,
+    powerUpBar: 64,
 };

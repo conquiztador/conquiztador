@@ -48,10 +48,15 @@ function lighten(color: number, amount: number): number {
     return (f(r) << 16) | (f(g) << 8) | f(b);
 }
 
-/** Small nudges so labels don't overlap in the crowded south-west. */
+const BORDER = { width: 1.5, color: COLORS.border };
+
+/** Small nudges so labels don't overlap in the crowded areas. */
 const LABEL_OFFSETS: Record<RegionId, [number, number]> = {
     "sofia-city": [0, 0],
-    "sofia-province": [10, 22],
+    "sofia-province": [-5, -55],
+    "veliko-tarnovo": [-16, -10],
+    targovishte: [2, 18],
+    haskovo: [14, -8],
     pernik: [-4, 4],
 };
 
@@ -101,7 +106,7 @@ export class MapView extends PIXI.Container {
             c.set(c.x + ox, c.y + oy);
 
             const name = label("", 11, COLORS.text, {
-                stroke: { color: 0x000000, width: 3 },
+                stroke: { color: 0xffffff, width: 3, join: "round" },
             });
             name.anchor.set(0.5, 0);
             name.position.set(c.x, c.y + 8);
@@ -178,7 +183,7 @@ export class MapView extends PIXI.Container {
         const fill = new PIXI.Graphics()
             .poly(view.points)
             .fill({ color })
-            .stroke({ width: 1.5, color: 0x1a1a1a, alpha: 0.9 });
+            .stroke(BORDER);
         const mask = new PIXI.Graphics();
         fill.mask = mask;
         const ring = new PIXI.Graphics();
@@ -240,24 +245,26 @@ export class MapView extends PIXI.Container {
 
     private ownerColor(id: RegionId): number {
         const owner = this.state?.territories[id].ownerId;
-        return owner ? this.colors[owner] ?? COLORS.neutral : COLORS.neutral;
+        return owner ? this.colors[owner] ?? COLORS.land : COLORS.land;
     }
 
     private drawRegion(view: RegionView) {
         if (!this.state) return;
         let color = this.ownerColor(view.id);
         const isSelectable = this.selectable.has(view.id);
+        if (isSelectable && !this.state.territories[view.id].ownerId)
+            color = COLORS.highlight;
         if (isSelectable && this.hovered === view.id)
-            color = lighten(color, 0.35);
+            color = lighten(color, 0.25);
 
         view.shape
             .clear()
             .poly(view.points)
             .fill({
                 color,
-                alpha: this.selectable.size && !isSelectable ? 0.55 : 1,
+                alpha: this.selectable.size && !isSelectable ? 0.5 : 1,
             })
-            .stroke({ width: 1.5, color: 0x1a1a1a, alpha: 0.9 });
+            .stroke(BORDER);
     }
 
     private drawBadge(view: RegionView) {
@@ -271,8 +278,8 @@ export class MapView extends PIXI.Container {
                 .rect(-9, -10, 4, 4)
                 .rect(-2, -10, 4, 4)
                 .rect(5, -10, 4, 4)
-                .fill(COLORS.gold)
-                .stroke({ width: 1.5, color: 0x000000 });
+                .stroke({ width: 3, color: COLORS.border })
+                .fill(COLORS.text);
             castle.position.set(0, -6);
             view.badge.addChild(castle);
 
@@ -280,18 +287,30 @@ export class MapView extends PIXI.Container {
             for (let i = 0; i < 3; i++) {
                 const pip = new PIXI.Graphics()
                     .circle(0, 0, 3.5)
-                    .fill(i < t.hp ? COLORS.wrong : 0x333333)
-                    .stroke({ width: 1, color: 0xffffff });
+                    .fill(i < t.hp ? COLORS.text : COLORS.border)
+                    .stroke({ width: 1.5, color: COLORS.border })
+                    .stroke({ width: 0.75, color: COLORS.text });
                 pip.position.set(-9 + i * 9, 3);
                 view.badge.addChild(pip);
             }
         }
 
         if (t.walled) {
+            // a course of bricks, above the castle if there is one
             const wall = new PIXI.Graphics()
-                .roundRect(-12, -22, 24, 7, 2)
-                .fill(0xb5651d)
-                .stroke({ width: 1, color: 0x000000 });
+                .roundRect(-12, 0, 24, 10, 2)
+                .stroke({ width: 3, color: COLORS.border })
+                .fill(COLORS.text)
+                .moveTo(-12, 5)
+                .lineTo(12, 5)
+                .moveTo(-4, 0)
+                .lineTo(-4, 5)
+                .moveTo(4, 0)
+                .lineTo(4, 5)
+                .moveTo(0, 5)
+                .lineTo(0, 10)
+                .stroke({ width: 1.25, color: COLORS.border });
+            wall.position.set(0, t.isCapital ? -30 : -6);
             view.badge.addChild(wall);
         }
     }
@@ -304,14 +323,14 @@ export class MapView extends PIXI.Container {
         for (const id of this.selectable) {
             g.poly(this.regions.get(id).points).stroke({
                 width: 3,
-                color: COLORS.highlight,
+                color: COLORS.text,
                 alpha,
             });
         }
         if (this.focus) {
             g.poly(this.regions.get(this.focus).points).stroke({
                 width: 4,
-                color: 0xffffff,
+                color: COLORS.text,
                 alpha: 0.6 + 0.4 * Math.sin(this.pulse * 8),
             });
         }

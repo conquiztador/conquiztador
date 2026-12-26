@@ -17,7 +17,9 @@ import {
     Choice,
     PowerUpFields,
     RoundsField,
+    Setting,
 } from "app/settings/MatchSettingsFields";
+import { Icon } from "app/ui/Icon";
 import { gameClient, multiplayerStore } from "./GameClient";
 import "./Multiplayer.css";
 
@@ -40,7 +42,7 @@ export function MultiplayerView() {
             <div className="mp-center">
                 <p>{state.lost(m)}</p>
                 <button
-                    className="mp-button primary"
+                    className="button primary"
                     onClick={() => gameClient.reconnect()}
                 >
                     {m.rooms.reconnect}
@@ -65,14 +67,14 @@ export function MultiplayerView() {
     else body = <RoomList rooms={state.rooms} />;
 
     return (
-        <div className="mp">
-            <div className="mp-panel">
+        <div className="screen">
+            <div className="card">
                 <header className="mp-top">
                     <button
-                        className="mp-link"
+                        className="link mp-back"
                         onClick={() => gameClient.exit()}
                     >
-                        ← {m.account.back}
+                        <Icon name="back" /> {m.account.back}
                     </button>
                     {state.user && (
                         <span className="mp-user">
@@ -80,7 +82,7 @@ export function MultiplayerView() {
                             {m.account.points(formatNumber(state.user.points))}{" "}
                             ·{" "}
                             <button
-                                className="mp-link"
+                                className="link"
                                 onClick={() => gameClient.logout()}
                             >
                                 {m.account.logout}
@@ -89,12 +91,13 @@ export function MultiplayerView() {
                     )}
                 </header>
                 {state.notice && (
-                    <div
+                    <button
                         className="mp-notice"
                         onClick={() => gameClient.dismissNotice()}
                     >
-                        {state.notice(m)}
-                    </div>
+                        <span>{state.notice(m)}</span>
+                        <Icon name="close" />
+                    </button>
                 )}
                 {body}
             </div>
@@ -124,7 +127,7 @@ function AccountForm({
     };
 
     return (
-        <form className="mp-form" onSubmit={submit}>
+        <form className="form" onSubmit={submit}>
             <h2>{registering ? m.account.register : m.account.login}</h2>
             <label>
                 {m.account.email}
@@ -159,12 +162,12 @@ function AccountForm({
                     onChange={(e) => setPassword(e.target.value)}
                 />
             </label>
-            <button className="mp-button primary" type="submit" disabled={busy}>
+            <button className="button primary" type="submit" disabled={busy}>
                 {registering ? m.account.register : m.account.login}
             </button>
             <button
                 type="button"
-                className="mp-link"
+                className="link"
                 onClick={() =>
                     registering
                         ? gameClient.showLogin()
@@ -203,14 +206,14 @@ function RoomList({ rooms }: { rooms: RoomSummary[] }) {
             <div className="mp-row">
                 <h2>{m.rooms.title}</h2>
                 <button
-                    className="mp-button primary"
+                    className="button primary"
                     onClick={() => setCreating(true)}
                 >
                     {m.rooms.create}
                 </button>
             </div>
             {rooms.length === 0 ? (
-                <p className="mp-muted">{m.rooms.none}</p>
+                <p className="muted">{m.rooms.none}</p>
             ) : (
                 <ul className="mp-rooms">
                     {rooms.map((r) => {
@@ -229,12 +232,12 @@ function RoomList({ rooms }: { rooms: RoomSummary[] }) {
                                     <span className="mp-room-name">
                                         {r.hasPassword && (
                                             <span title={m.rooms.protected}>
-                                                🔒{" "}
+                                                <Icon name="lock" />
                                             </span>
                                         )}
                                         {r.name}
                                     </span>
-                                    <span className="mp-muted">
+                                    <span className="muted">
                                         {m.rooms.byAuthor(r.author)} ·{" "}
                                         {m.rooms.rounds(r.settings.rounds)} ·{" "}
                                         {r.settings.language.toUpperCase()} ·{" "}
@@ -249,7 +252,7 @@ function RoomList({ rooms }: { rooms: RoomSummary[] }) {
                                     {m.rooms.seats(r.filled, r.settings.seats)}
                                 </span>
                                 <button
-                                    className="mp-button"
+                                    className="button"
                                     disabled={blocked !== null}
                                     onClick={() =>
                                         r.hasPassword
@@ -285,7 +288,7 @@ function CreateRoomForm({ onCancel }: { onCancel: () => void }) {
         gameClient.createRoom(name, password, settings);
     };
     return (
-        <form className="mp-form" onSubmit={submit}>
+        <form className="form" onSubmit={submit}>
             <h2>{m.rooms.create}</h2>
             <label>
                 {m.rooms.name}
@@ -310,11 +313,11 @@ function CreateRoomForm({ onCancel }: { onCancel: () => void }) {
                 settings={settings}
                 onChange={(p) => setSettings({ ...settings, ...p })}
             />
-            <div className="mp-actions">
-                <button type="button" className="mp-button" onClick={onCancel}>
+            <div className="actions">
+                <button type="button" className="button" onClick={onCancel}>
                     {m.rooms.cancel}
                 </button>
-                <button type="submit" className="mp-button primary">
+                <button type="submit" className="button primary">
                     {m.rooms.create}
                 </button>
             </div>
@@ -333,13 +336,15 @@ function PasswordForm({
     const [password, setPassword] = useState("");
     return (
         <form
-            className="mp-form"
+            className="form"
             onSubmit={(e) => {
                 e.preventDefault();
                 gameClient.joinRoom(room.id, password);
             }}
         >
-            <h2>🔒 {room.name}</h2>
+            <h2>
+                <Icon name="lock" /> {room.name}
+            </h2>
             <label>
                 {m.rooms.enterPassword}
                 <input
@@ -350,11 +355,11 @@ function PasswordForm({
                     onChange={(e) => setPassword(e.target.value)}
                 />
             </label>
-            <div className="mp-actions">
-                <button type="button" className="mp-button" onClick={onCancel}>
+            <div className="actions">
+                <button type="button" className="button" onClick={onCancel}>
                     {m.rooms.cancel}
                 </button>
-                <button type="submit" className="mp-button primary">
+                <button type="submit" className="button primary">
                     {m.rooms.join}
                 </button>
             </div>
@@ -375,36 +380,47 @@ function SettingsEditor({
     const seatCounts: number[] = [];
     for (let n = ROOM_SEATS_MIN; n <= ROOM_SEATS_MAX; n++) seatCounts.push(n);
     return (
-        <div className="mp-settings">
-            <span>{m.rooms.seatCount}</span>
-            <Choice<number>
-                options={seatCounts.map((n) => ({ value: n, label: `${n}` }))}
-                value={settings.seats}
-                onChange={onChange && ((seats) => onChange({ seats }))}
-            />
-            <span>{m.rooms.roundsLabel}</span>
-            <RoundsField
-                rounds={settings.rounds}
-                onChange={onChange && ((rounds) => onChange({ rounds }))}
-            />
-            <span>{m.rooms.placement}</span>
-            <Choice<RoomSettings["placement"]>
-                options={[
-                    { value: "draft", label: m.lobby.choose },
-                    { value: "random", label: m.lobby.random },
-                ]}
-                value={settings.placement}
-                onChange={onChange && ((placement) => onChange({ placement }))}
-            />
-            <span>{m.rooms.language}</span>
-            <Choice<RoomSettings["language"]>
-                options={[
-                    { value: "en", label: m.rooms.languages.en },
-                    { value: "bg", label: m.rooms.languages.bg },
-                ]}
-                value={settings.language}
-                onChange={onChange && ((language) => onChange({ language }))}
-            />
+        <div className="settings">
+            <Setting label={m.rooms.seatCount}>
+                <Choice<number>
+                    options={seatCounts.map((n) => ({
+                        value: n,
+                        label: `${n}`,
+                    }))}
+                    value={settings.seats}
+                    onChange={onChange && ((seats) => onChange({ seats }))}
+                />
+            </Setting>
+            <Setting label={m.rooms.roundsLabel}>
+                <RoundsField
+                    rounds={settings.rounds}
+                    onChange={onChange && ((rounds) => onChange({ rounds }))}
+                />
+            </Setting>
+            <Setting label={m.rooms.placement}>
+                <Choice<RoomSettings["placement"]>
+                    options={[
+                        { value: "draft", label: m.lobby.choose },
+                        { value: "random", label: m.lobby.random },
+                    ]}
+                    value={settings.placement}
+                    onChange={
+                        onChange && ((placement) => onChange({ placement }))
+                    }
+                />
+            </Setting>
+            <Setting label={m.rooms.language}>
+                <Choice<RoomSettings["language"]>
+                    options={[
+                        { value: "en", label: m.rooms.languages.en },
+                        { value: "bg", label: m.rooms.languages.bg },
+                    ]}
+                    value={settings.language}
+                    onChange={
+                        onChange && ((language) => onChange({ language }))
+                    }
+                />
+            </Setting>
             <PowerUpFields
                 settings={settings.powerUps}
                 onChange={onChange && ((powerUps) => onChange({ powerUps }))}
@@ -455,7 +471,11 @@ function RoomScreen({
         <>
             <div className="mp-row">
                 <h2>
-                    {room.hasPassword && "🔒 "}
+                    {room.hasPassword && (
+                        <span title={m.rooms.protected}>
+                            <Icon name="lock" />{" "}
+                        </span>
+                    )}
                     {room.name}
                 </h2>
             </div>
@@ -471,13 +491,6 @@ function RoomScreen({
                     />
                 ))}
             </ul>
-            <h3>{m.rooms.settings}</h3>
-            <SettingsEditor
-                settings={room.settings}
-                onChange={
-                    editable ? (p) => gameClient.updateSettings(p) : undefined
-                }
-            />
             <p
                 className={`mp-status${
                     room.status === "countdown" ? " counting" : ""
@@ -485,9 +498,9 @@ function RoomScreen({
             >
                 {status}
             </p>
-            <div className="mp-actions">
+            <div className="actions">
                 <button
-                    className="mp-button"
+                    className="button"
                     onClick={() => gameClient.leaveRoom()}
                     disabled={room.status === "playing"}
                 >
@@ -495,7 +508,7 @@ function RoomScreen({
                 </button>
                 {isAuthor && room.status === "waiting" && (
                     <button
-                        className="mp-button primary"
+                        className="button primary"
                         disabled={!allFilled}
                         onClick={() => gameClient.lock()}
                     >
@@ -504,13 +517,34 @@ function RoomScreen({
                 )}
                 {isAuthor && room.status === "countdown" && (
                     <button
-                        className="mp-button"
+                        className="button"
                         onClick={() => gameClient.unlock()}
                     >
                         {m.rooms.unlock}
                     </button>
                 )}
             </div>
+            <details className="fold">
+                <summary>
+                    <span>{m.rooms.settings}</span>
+                    <span className="muted">
+                        {m.rooms.rounds(room.settings.rounds)} ·{" "}
+                        {room.settings.language.toUpperCase()} ·{" "}
+                        {m.powerUps.modes[room.settings.powerUps.mode]}
+                    </span>
+                    <Icon name="chevron" />
+                </summary>
+                <div className="fold-body">
+                    <SettingsEditor
+                        settings={room.settings}
+                        onChange={
+                            editable
+                                ? (p) => gameClient.updateSettings(p)
+                                : undefined
+                        }
+                    />
+                </div>
+            </details>
         </>
     );
 }
@@ -551,8 +585,9 @@ function Seat({
     if (seat.kind === "bot")
         who = (
             <>
-                🤖 {playerName({ id: `bot-${index}`, name: seat.name })}{" "}
-                <span className="mp-muted">
+                <Icon name="bot" />{" "}
+                {playerName({ id: `bot-${index}`, name: seat.name })}{" "}
+                <span className="muted">
                     · {difficultyName(seat.difficulty)}
                 </span>
             </>
@@ -562,14 +597,14 @@ function Seat({
             <>
                 {seat.player.displayName}
                 {seat.player.uuid === me && (
-                    <span className="mp-muted"> ({m.rooms.you})</span>
+                    <span className="muted"> ({m.rooms.you})</span>
                 )}
                 {seat.player.uuid === room.authorUuid && (
                     <span className="mp-badge">{m.rooms.author}</span>
                 )}
             </>
         );
-    else who = <span className="mp-muted">{m.rooms.waitingForPlayer}</span>;
+    else who = <span className="muted">{m.rooms.waitingForPlayer}</span>;
 
     const isAuthorSeat =
         seat.kind === "open" && seat.player?.uuid === room.authorUuid;

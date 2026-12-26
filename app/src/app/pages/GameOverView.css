@@ -1,0 +1,52 @@
+.game-over {
+    max-width: 440px;
+    margin: auto;
+    text-align: center;
+}
+.game-over h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+.game-over-points {
+    align-self: center;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--gold-soft);
+    color: var(--gold-text);
+    font-size: 18px;
+    font-weight: 700;
+}
+.game-over-list {
+    list-style: none;
+    margin: 8px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.game-over-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 4px;
+}
+.game-over-list li + li {
+    border-top: 1px solid var(--line);
+}
+.game-over-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+}
+.winner .game-over-name {
+    font-weight: 700;
+}
+.game-over-list .icon {
+    color: var(--gold-text);
+}
+.game-over .button {
+    flex: 1;
+}
