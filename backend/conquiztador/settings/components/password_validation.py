@@ -1,3 +1,5 @@
+import sys
+
 AUTHENTICATION_BACKENDS = ["conquiztador.contrib.users.backends.LimitedLoginBackend"]
 
 # Password validation
@@ -17,3 +19,7 @@ AUTH_PASSWORD_VALIDATORS = [
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
+
+# The default hasher is slow on purpose, which made the tests take minutes.
+if "test" in sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
