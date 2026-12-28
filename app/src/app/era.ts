@@ -4,7 +4,11 @@ import type { MapEra } from "@conquiztador/core";
 export type { MapEra };
 /** The eras with their own look, wording and maps. */
 export type HistoricEra = Exclude<MapEra, "modern">;
-export const HISTORIC_ERAS: HistoricEra[] = ["ancient", "medieval"];
+export const HISTORIC_ERAS: HistoricEra[] = [
+    "ancient",
+    "medieval",
+    "worldWar1",
+];
 
 /**
  * The style the game is shown in, set by the map being played: wording
@@ -20,6 +24,7 @@ const CANVAS_FONTS: Record<MapEra, string> = {
     modern: '600 12px "Onest Variable"',
     medieval: '700 12px "Alegreya"',
     ancient: '700 12px "Philosopher"',
+    worldWar1: '700 12px "Old Standard TT"',
 };
 
 export function era(): MapEra {

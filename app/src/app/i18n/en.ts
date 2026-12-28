@@ -34,12 +34,18 @@ export const en = {
     modes: {
         mode: "Mode",
         map: "Map",
-        names: { modern: "Classic", medieval: "Medieval", ancient: "Ancient" },
+        names: {
+            modern: "Classic",
+            medieval: "Medieval",
+            ancient: "Ancient",
+            worldWar1: "World War I",
+        },
         /** Buttons in the main menu. */
         titles: {
             modern: "New game",
             medieval: "Medieval mode",
             ancient: "Ancient mode",
+            worldWar1: "World War I mode",
         },
         short: {
             modern: "Conquer today's Bulgaria, province by province",
@@ -47,6 +53,8 @@ export const en = {
                 "Fight for historic realms: the Balkans, Europe, the British Isles, Iberia",
             ancient:
                 "Lead the ancient world: the Mediterranean, Greece, the Near East, the Punic Wars",
+            worldWar1:
+                "Command a front of 1914–1918: Europe, the Western Front, the Balkans, the Middle East",
         },
         details: {
             modern: "Today's Bulgaria and its 28 provinces.",
@@ -54,6 +62,8 @@ export const en = {
                 "Historic realms, thrones and sieges. The rules are the same: answer to conquer, and hold the most realms at the end. Dashed lines are sea routes you can attack across.",
             ancient:
                 "City-states, legions and empires of antiquity. The rules are the same: answer to conquer, and hold the most lands at the end. Dashed lines are sea routes you can attack across.",
+            worldWar1:
+                "Trenches, field guns and the first tanks and aircraft. The rules are the same: answer to conquer, and hold the most sectors at the end. Dashed lines are sea routes you can attack across.",
         },
         maps: {
             bulgaria: "Bulgaria",
@@ -65,6 +75,10 @@ export const en = {
             greece: "Greek world",
             nearEast: "Balkans & Near East",
             punicWars: "Punic Wars",
+            europe1914: "Europe 1914",
+            westernFront: "Western Front",
+            balkanFront: "Balkan Front",
+            ottomanFronts: "Middle East",
         } as Record<MapId, string>,
         mapDetails: {
             bulgaria: (n: number) => `${n} provinces.`,
@@ -84,6 +98,14 @@ export const en = {
                 `${n} lands of Thracians, Greeks, Egyptians and Persians, from Illyria to Parthia.`,
             punicWars: (n: number) =>
                 `${n} cities and peoples caught between Rome and Carthage, from Gades to Syracuse.`,
+            europe1914: (n: number) =>
+                `${n} lands of the empires and their neighbours, from Ireland to Anatolia.`,
+            westernFront: (n: number) =>
+                `${n} sectors around the trench line, from Flanders through the Somme and Verdun to the Vosges.`,
+            balkanFront: (n: number) =>
+                `${n} sectors from Belgrade and Bucharest to Doiran, Thessalonica and Gallipoli.`,
+            ottomanFronts: (n: number) =>
+                `${n} sectors from Gallipoli and the Caucasus to Sinai, Baghdad and the Hejaz.`,
         } as Record<MapId, (n: number) => string>,
     },
 
@@ -395,6 +417,84 @@ export const en = {
 
     /** Replaces the messages above while playing in a historic mode. */
     eras: {
+        worldWar1: {
+            players: { neutral: "Local garrison" },
+            status: {
+                selectingYourCapital: "Finding a place for your headquarters…",
+                selectingCapital: (name: string) =>
+                    `${name} is setting up headquarters…`,
+                yourCapital: (region: string) => `Your headquarters: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} sets up headquarters in ${region}`,
+                chooseCapital: "Choose where to set up headquarters",
+                yourTurn: "Your turn — choose a sector to attack",
+                choosingTarget: (name: string) =>
+                    `${name} studies the staff map…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `You go over the top at ${region}!`
+                        : `${who.name} goes over the top at ${region}!`,
+                roundComplete: (round: number) => `Offensive ${round} is over`,
+                finalRoundComplete: "The last offensive is over!",
+                gameOver: "The guns fall silent",
+                botTakesOver: (name: string) =>
+                    `${name} left — an officer (bot) takes command`,
+                siegeContinues: (battle: number) =>
+                    `The attack goes on!\nAssault ${battle} on headquarters`,
+                tieBreaker:
+                    "Stalemate in the trenches!\nOne more question decides…",
+                holds: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You hold" : `${who.name} holds`
+                    } ${region}!\nThe line did not break`,
+                conquers: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You take" : `${who.name} takes`
+                    } ${region}!\nThe front has moved`,
+                capitalCaptured: (eliminated: Who) =>
+                    `Headquarters has fallen!\n${
+                        eliminated.you
+                            ? "Your army lays down its arms"
+                            : `The army of ${eliminated.name} lays down its arms`
+                    }`,
+                wallBreached: "The trench line is broken!",
+                capitalHit: (shields: number) =>
+                    `Direct hit on headquarters!\n${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+            },
+            battle: {
+                battleFor: (region: string) => `The battle for ${region}`,
+                capitalSiege: (battle: number, shields: number) =>
+                    `Attack on headquarters — assault ${battle}, ${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+                walled: "Trenches",
+                phaseMcq: "Over the top · Choose your answer",
+                phaseNumeric:
+                    "Artillery duel · The closest answer wins, then the fastest",
+                wins: "BREAKTHROUGH",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Offensive ${round}/${rounds}`,
+                regions: "Sectors",
+                shields: "Shields of headquarters",
+                out: "surrendered",
+            },
+            gameOver: {
+                draw: "Stalemate!",
+                victory: "Victory!",
+                wins: (name: string) => `${name} wins the war`,
+                eliminated: "surrendered",
+                regions: (n: number) => plural(n, "sector", "sectors"),
+                playAgain: "New campaign",
+            },
+        },
         ancient: {
             players: { neutral: "Local tribes" },
             status: {

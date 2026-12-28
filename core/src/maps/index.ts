@@ -9,6 +9,10 @@ import { BALKANS } from "./medieval/balkans";
 import { BRITISH_ISLES } from "./medieval/britishIsles";
 import { EUROPE } from "./medieval/europe";
 import { IBERIA } from "./medieval/iberia";
+import { BALKAN_FRONT } from "./worldWar1/balkanFront";
+import { EUROPE1914 } from "./worldWar1/europe1914";
+import { OTTOMAN_FRONTS } from "./worldWar1/ottomanFronts";
+import { WESTERN_FRONT } from "./worldWar1/westernFront";
 import type { GameMap, MapEra, MapSource } from "./types";
 
 export type { GameMap, MapEra, MapSource } from "./types";
@@ -24,6 +28,10 @@ export const MAP_IDS = [
     "greece",
     "nearEast",
     "punicWars",
+    "europe1914",
+    "westernFront",
+    "balkanFront",
+    "ottomanFronts",
 ] as const;
 export type MapId = (typeof MAP_IDS)[number];
 export const DEFAULT_MAP: MapId = "bulgaria";
@@ -56,6 +64,10 @@ export const MAPS: Record<MapId, GameMap> = {
     greece: historic("ancient", "greece", GREECE),
     nearEast: historic("ancient", "nearEast", NEAR_EAST),
     punicWars: historic("ancient", "punicWars", PUNIC_WARS),
+    europe1914: historic("worldWar1", "europe1914", EUROPE1914),
+    westernFront: historic("worldWar1", "westernFront", WESTERN_FRONT),
+    balkanFront: historic("worldWar1", "balkanFront", BALKAN_FRONT),
+    ottomanFronts: historic("worldWar1", "ottomanFronts", OTTOMAN_FRONTS),
 };
 
 /** Maps of one era, in menu order. */

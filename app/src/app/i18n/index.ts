@@ -25,6 +25,7 @@ const DICTIONARIES: Record<MapEra, Record<Language, Messages>> = {
     modern: { en, bg },
     medieval: { en: inEra(en, "medieval"), bg: inEra(bg, "medieval") },
     ancient: { en: inEra(en, "ancient"), bg: inEra(bg, "ancient") },
+    worldWar1: { en: inEra(en, "worldWar1"), bg: inEra(bg, "worldWar1") },
 };
 const LOCALES: Record<Language, string> = { en: "en-US", bg: "bg-BG" };
 const STORAGE_KEY = "conquiztador.language";

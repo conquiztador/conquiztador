@@ -4,12 +4,13 @@ import { MapEra, useEra } from "app/era";
 import { ancient } from "./scenes/ancient";
 import { medieval } from "./scenes/medieval";
 import { modern } from "./scenes/modern";
+import { worldWar1 } from "./scenes/worldWar1";
 import { Glow, GROUND, SceneKind, SceneSet, W } from "./scenes/parts";
 import "./Scene.css";
 
 export type { SceneKind };
 
-const SETS: Record<MapEra, SceneSet> = { modern, medieval, ancient };
+const SETS: Record<MapEra, SceneSet> = { modern, medieval, ancient, worldWar1 };
 
 /** Animated artwork behind a big moment, in the style of the era. */
 export function Scene({

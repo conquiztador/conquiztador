@@ -25,11 +25,13 @@ export const bg: Messages = {
             modern: "Класически",
             medieval: "Средновековен",
             ancient: "Античен",
+            worldWar1: "Първа световна",
         },
         titles: {
             modern: "Нова игра",
             medieval: "Средновековен режим",
             ancient: "Античен режим",
+            worldWar1: "Първа световна война",
         },
         short: {
             modern: "Завладей днешна България, област по област",
@@ -37,6 +39,8 @@ export const bg: Messages = {
                 "Битка за исторически земи: Балканите, Европа, Британските острови, Иберия",
             ancient:
                 "Поведи древния свят: Средиземноморието, Гърция, Близкият изток, Пуническите войни",
+            worldWar1:
+                "Поеми фронт от 1914–1918 г.: Европа, Западния фронт, Балканите, Близкия изток",
         },
         details: {
             modern: "Днешна България и нейните 28 области.",
@@ -44,6 +48,8 @@ export const bg: Messages = {
                 "Исторически земи, престоли и обсади. Правилата са същите: отговаряй, за да завладяваш, и накрая дръж най-много земи. Пунктирните линии са морски пътища, през които можеш да нападаш.",
             ancient:
                 "Градове-държави, легиони и империи от древността. Правилата са същите: отговаряй, за да завладяваш, и накрая дръж най-много земи. Пунктирните линии са морски пътища, през които можеш да нападаш.",
+            worldWar1:
+                "Окопи, оръдия и първите танкове и самолети. Правилата са същите: отговаряй, за да завладяваш, и накрая дръж най-много сектори. Пунктирните линии са морски пътища, през които можеш да нападаш.",
         },
         maps: {
             bulgaria: "България",
@@ -55,6 +61,10 @@ export const bg: Messages = {
             greece: "Гръцкият свят",
             nearEast: "Балкани и Близък изток",
             punicWars: "Пунически войни",
+            europe1914: "Европа 1914",
+            westernFront: "Западен фронт",
+            balkanFront: "Балкански фронт",
+            ottomanFronts: "Близък изток",
         },
         mapDetails: {
             bulgaria: (n: number) => `${n} области.`,
@@ -74,6 +84,14 @@ export const bg: Messages = {
                 `${n} земи на траки, гърци, египтяни и перси, от Илирия до Партия.`,
             punicWars: (n: number) =>
                 `${n} града и народа между Рим и Картаген, от Гадес до Сиракуза.`,
+            europe1914: (n: number) =>
+                `${n} земи на империите и техните съседи, от Ирландия до Анадола.`,
+            westernFront: (n: number) =>
+                `${n} сектора около окопите, от Фландрия през Сома и Вердюн до Вогезите.`,
+            balkanFront: (n: number) =>
+                `${n} сектора от Белград и Букурещ до Дойран, Солун и Галиполи.`,
+            ottomanFronts: (n: number) =>
+                `${n} сектора от Галиполи и Кавказ до Синай, Багдад и Хиджаз.`,
         },
     },
 
@@ -381,6 +399,80 @@ export const bg: Messages = {
     },
 
     eras: {
+        worldWar1: {
+            players: { neutral: "Местен гарнизон" },
+            status: {
+                selectingYourCapital: "Търси се място за твоя щаб…",
+                selectingCapital: (name: string) =>
+                    `${name} разполага щаба си…`,
+                yourCapital: (region: string) => `Твоят щаб: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} разполага щаба си: ${region}`,
+                chooseCapital: "Избери къде да разположиш щаба си",
+                yourTurn: "Твой ред — избери сектор за нападение",
+                choosingTarget: (name: string) =>
+                    `${name} разучава щабната карта…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `Вдигаш войниците в атака към ${region}!`
+                        : `${who.name} вдига войниците в атака към ${region}!`,
+                roundComplete: (round: number) =>
+                    `Настъпление ${round} приключи`,
+                finalRoundComplete: "Последното настъпление приключи!",
+                gameOver: "Оръдията замлъкнаха",
+                botTakesOver: (name: string) =>
+                    `${name} излезе — офицер (бот) поема командването`,
+                siegeContinues: (battle: number) =>
+                    `Атаката продължава!\nЩурм ${battle} срещу щаба`,
+                tieBreaker: "Затишие в окопите!\nРешава още един въпрос…",
+                holds: (who: Who, region: string) =>
+                    `${
+                        who.you ? "Удържаш" : `${who.name} удържа`
+                    } ${region}!\nФронтовата линия устоя`,
+                conquers: (who: Who, region: string) =>
+                    `${
+                        who.you ? "Превземаш" : `${who.name} превзема`
+                    } ${region}!\nФронтът се премести`,
+                capitalCaptured: (eliminated: Who) =>
+                    `Щабът падна!\n${
+                        eliminated.you
+                            ? "Твоята армия сложи оръжие"
+                            : `Армията на ${eliminated.name} сложи оръжие`
+                    }`,
+                wallBreached: "Окопната линия е пробита!",
+                capitalHit: (n: number) =>
+                    `Пряко попадение в щаба!\n${
+                        n === 1 ? "Остава" : "Остават"
+                    } ${shields(n)}`,
+            },
+            battle: {
+                battleFor: (region: string) => `Битката за ${region}`,
+                capitalSiege: (battle: number, n: number) =>
+                    `Атака срещу щаба — щурм ${battle}, ${remain(n)} ${shields(
+                        n
+                    )}`,
+                walled: "Окопи",
+                phaseMcq: "В атака · Избери отговор",
+                phaseNumeric:
+                    "Артилерийски двубой · Печели най-близкият отговор, после най-бързият",
+                wins: "ПРОБИВ",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Настъпление ${round}/${rounds}`,
+                regions: "Сектори",
+                shields: "Щитове на щаба",
+                out: "извън строя",
+            },
+            gameOver: {
+                draw: "Безизходица!",
+                victory: "Победа!",
+                wins: (name: string) => `${name} печели войната`,
+                eliminated: "извън строя",
+                regions: (n: number) => (n === 1 ? "1 сектор" : `${n} сектора`),
+                playAgain: "Нова кампания",
+            },
+        },
         ancient: {
             players: { neutral: "Местни племена" },
             status: {
