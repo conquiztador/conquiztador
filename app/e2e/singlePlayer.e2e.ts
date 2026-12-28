@@ -114,6 +114,14 @@ const HISTORIC_MODES = [
         round: "Year 1/1",
         over: "Peace at last",
     },
+    {
+        era: "worldWar1",
+        mode: "World War I mode",
+        map: "Western Front",
+        about: /sectors around the trench line/,
+        round: "Offensive 1/1",
+        over: "The guns fall silent",
+    },
 ];
 for (const { era, mode, map, about, round, over } of HISTORIC_MODES)
     test(`plays a match on a historic map, in ${era} style`, async ({

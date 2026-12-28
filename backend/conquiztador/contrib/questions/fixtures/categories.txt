@@ -5,6 +5,7 @@ history | History | История
       mesopotamia | Mesopotamia | Месопотамия
       ancient-persia | Ancient Persia | Древна Персия
     ancient-egypt | Ancient Egypt | Древен Египет
+      pharaohs | Pharaohs | Фараони
     ancient-greece | Ancient Greece | Древна Гърция
       persian-wars | Persian Wars | Гръко-персийски войни
       peloponnesian-war | Peloponnesian War | Пелопонеска война
@@ -17,6 +18,7 @@ history | History | История
       roman-republic | Roman Republic | Римска република
       roman-empire | Roman Empire | Римска империя
         roman-provinces | Roman Provinces | Римски провинции
+        roman-emperors | Roman Emperors | Римски императори
       roman-army | Roman Army | Римска армия
       roman-society | Roman Society and Daily Life | Римско общество и бит
     thracians | Thracians | Траки
@@ -50,6 +52,13 @@ history | History | История
     nineteenth-century | 19th Century | XIX век
     balkan-wars | Balkan Wars | Балкански войни
     world-war-1 | World War I | Първа световна война
+      ww1-western-front | Western Front of World War I | Западен фронт в Първата световна война
+      ww1-eastern-front | Eastern and Italian Fronts of World War I | Източен и италиански фронт в Първата световна война
+      ww1-bulgaria | Bulgaria and the Balkans in World War I | България и Балканите в Първата световна война
+      ww1-ottoman-fronts | Ottoman Fronts of World War I | Османски фронтове в Първата световна война
+      ww1-weapons | Weapons of World War I | Оръжия на Първата световна война
+      ww1-air-and-sea | World War I in the Air and at Sea | Първата световна война по въздух и море
+      ww1-home-front | World War I Home Front | Тилът през Първата световна война
     world-war-2 | World War II | Втора световна война
     cold-war | Cold War | Студена война
     interwar-period | Interwar Period | Период между световните войни
@@ -77,45 +86,68 @@ geography | Geography | География
     islands | Islands | Острови
     deserts-and-climate | Deserts and Climate | Пустини и климат
     protected-areas | National Parks and Reserves | Национални паркове и резервати
+    caves-and-waterfalls | Caves, Waterfalls and Gorges | Пещери, водопади и ждрела
   countries | Countries | Държави
     capitals | Capitals | Столици
     flags-and-symbols | Flags and Symbols | Знамена и символи
     borders | Borders | Граници
     provinces-and-regions | Provinces and Regions | Области и провинции
+    currencies | Currencies | Валути
   cities | Cities | Градове
     place-names | Old and New Place Names | Стари и нови имена на места
   landmarks | Landmarks | Забележителности
     bridges-and-canals | Bridges, Tunnels and Canals | Мостове, тунели и канали
+    castles-and-palaces | Castles and Palaces | Замъци и дворци
   bulgarian-geography | Geography of Bulgaria | География на България
+    bulgarian-towns | Bulgarian Towns and Villages | Български градове и села
+    bulgarian-mountains | Mountains of Bulgaria | Планините на България
+    bulgarian-waters | Rivers, Lakes and Coast of Bulgaria | Реки, езера и крайбрежие на България
   europe | Europe | Европа
     balkans | Balkans | Балкани
+    nordic-countries | Nordic Countries | Северни страни
+    british-isles | British Isles | Британски острови
+    alps | The Alps | Алпите
   asia | Asia | Азия
+    middle-east | Middle East | Близък изток
   africa | Africa | Африка
   north-america | North America | Северна Америка
+    us-states | US States | Американски щати
+    caribbean | Caribbean | Карибски басейн
   south-america | South America | Южна Америка
   oceania | Oceania | Океания
   polar-regions | Polar Regions | Полярни области
   geographic-terms | Geographic Terms | Географски термини
   maps-and-coordinates | Maps, Coordinates and Time Zones | Карти, координати и часови зони
+  transport | Railways, Roads and Airports | Железници, пътища и летища
 science | Science | Наука
   physics | Physics | Физика
     units-of-measurement | Units of Measurement | Мерни единици
     electricity-and-magnetism | Electricity and Magnetism | Електричество и магнетизъм
+    light-and-sound | Light and Sound | Светлина и звук
+    nuclear-physics | Atoms and Nuclear Physics | Атоми и ядрена физика
+    motion-and-energy | Motion, Forces and Energy | Движение, сили и енергия
   chemistry | Chemistry | Химия
     elements | Chemical Elements | Химични елементи
+    materials | Materials and Everyday Chemistry | Материали и химия в бита
   biology | Biology | Биология
     animals | Animals | Животни
       mammals | Mammals | Бозайници
       birds | Birds | Птици
       sea-life | Sea Life | Морски живот
       insects-and-spiders | Insects and Spiders | Насекоми и паяци
+      reptiles-and-amphibians | Reptiles and Amphibians | Влечуги и земноводни
+      fish | Fish | Риби
     plants | Plants | Растения
+      trees | Trees | Дървета
     human-body | Human Body and Medicine | Човешко тяло и медицина
       medicine | Diseases and Medicine | Болести и медицина
     genetics-and-evolution | Genetics and Evolution | Генетика и еволюция
+    fungi | Fungi | Гъби
+    bulgarian-nature | Nature of Bulgaria | Природата на България
   astronomy | Astronomy | Астрономия
     solar-system | Solar System | Слънчева система
     space-exploration | Space Exploration | Изследване на Космоса
+    stars-and-galaxies | Stars and Galaxies | Звезди и галактики
   mathematics | Mathematics | Математика
   earth-science | Earth Science | Науки за Земята
     prehistoric-life | Prehistoric Life | Праисторически живот
@@ -129,6 +161,7 @@ science | Science | Наука
 culture | Culture | Култура
   music | Music | Музика
     classical-music | Classical Music and Opera | Класическа музика и опера
+      opera | Opera | Опера
     popular-music | Popular Music | Популярна музика
       eurovision | Eurovision | Евровизия
     musical-instruments | Musical Instruments | Музикални инструменти
@@ -147,18 +180,30 @@ culture | Culture | Култура
     bulgarian-sport | Bulgarian Sport | Български спорт
     winter-sports | Winter Sports | Зимни спортове
     athletics | Athletics | Лека атлетика
+    tennis | Tennis | Тенис
+    motorsport | Motorsport | Моторни спортове
+    combat-sports | Combat Sports | Бойни спортове
+    team-sports | Team Sports | Отборни спортове
   mythology | Mythology | Митология
     greek-mythology | Greek Mythology | Гръцка митология
     norse-mythology | Norse Mythology | Скандинавска митология
+    egyptian-mythology | Egyptian Mythology | Египетска митология
   religion | Religion | Религия
     christianity | Christianity | Християнство
+    bible | The Bible | Библията
   food-and-drink | Food and Drink | Храна и напитки
     drinks | Drinks | Напитки
+    bulgarian-cuisine | Bulgarian Cuisine | Българска кухня
+    sweets | Sweets and Desserts | Сладкиши и десерти
+    cheese | Cheese | Сирена
   traditions | Traditions and Festivals | Традиции и празници
   languages | Languages | Езици
+    writing-systems | Alphabets and Writing Systems | Азбуки и писмености
+    word-origins | Word Origins | Произход на думите
   games | Games | Игри
     chess | Chess | Шахмат
     video-games | Video Games | Видеоигри
+    card-games | Card Games | Игри с карти
   bulgarian-culture | Bulgarian Culture | Българска култура
     bulgarian-music | Bulgarian Music | Българска музика
     bulgarian-film | Bulgarian Film and Theatre | Българско кино и театър
@@ -170,10 +215,15 @@ literature | Literature | Литература
     ivan-vazov | Ivan Vazov | Иван Вазов
     hristo-botev | Hristo Botev | Христо Ботев
     old-bulgarian-literature | Old Bulgarian Literature | Старобългарска литература
+    bulgarian-poetry | Bulgarian Poetry | Българска поезия
+    elin-pelin | Elin Pelin | Елин Пелин
+    yordan-yovkov | Yordan Yovkov | Йордан Йовков
+    modern-bulgarian-literature | Modern Bulgarian Literature | Съвременна българска литература
   ancient-literature | Ancient Literature | Антична литература
     homer | Homer | Омир
   english-literature | British and Irish Literature | Британска и ирландска литература
     shakespeare | Shakespeare | Шекспир
+    dickens | Charles Dickens | Чарлз Дикенс
   american-literature | American Literature | Американска литература
   french-literature | French Literature | Френска литература
   russian-literature | Russian Literature | Руска литература
@@ -204,3 +254,4 @@ literature | Literature | Литература
   short-stories | Short Stories | Разкази и новели
   writers | Writers' Lives | Животът на писателите
   medieval-literature | Medieval Literature | Средновековна литература
+  books-and-publishing | Books and Publishing | Книги и книгоиздаване

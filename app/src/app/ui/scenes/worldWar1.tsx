@@ -493,7 +493,7 @@ export const worldWar1: SceneSet = {
                     className="scene-lock"
                     style={{ transformOrigin: "400px 380px" }}
                 >
-                    <Airship x={404} y={384} scale={0.86} rim="#e8f1ff" />
+                    <Airship x={404} y={384} scale={0.74} rim="#e8f1ff" />
                 </g>
                 {[220, 580].map((x) => (
                     <g key={x} transform={`translate(${x} 556)`}>
@@ -601,7 +601,6 @@ export const worldWar1: SceneSet = {
                         transform="translate(494 454) scale(1.3)"
                     />
                 </g>
-                <path d={`M0 ${GROUND + 44}h800v40h-800Z`} fill={near} />
                 <Howitzer
                     x={246}
                     y={588}
@@ -613,8 +612,8 @@ export const worldWar1: SceneSet = {
         ),
         capital: () => (
             <>
-                <Headquarters x={400} y={544} scale={1.15} rim={light} />
-                <Flag x={400} y={360} scale={0.55} color={color} />
+                <Headquarters x={400} y={544} rim={light} />
+                <Flag x={400} y={384} scale={0.45} color={color} />
                 {glow(400, 500, 160)}
                 <Medal x={400} y={522} color={color} rim="#fff3cf" />
                 {[196, 266, 316].map((x) => (

@@ -57,7 +57,14 @@ describe("MenuView", () => {
         expect(button.textContent).toMatch(/the Balkans, Europe/);
         fireEvent.click(button);
         fireEvent.click(screen.getByRole("button", { name: "Ancient mode" }));
-        expect(onNewGame.mock.calls).toEqual([["medieval"], ["ancient"]]);
+        fireEvent.click(
+            screen.getByRole("button", { name: "World War I mode" })
+        );
+        expect(onNewGame.mock.calls).toEqual([
+            ["medieval"],
+            ["ancient"],
+            ["worldWar1"],
+        ]);
     });
 
     it("follows the language", () => {
