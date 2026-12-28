@@ -49,6 +49,29 @@
     --display: Forum, Georgia, serif;
 }
 
+:root[data-era="worldWar1"] {
+    --background: #cdc8b3;
+    --surface: #f6f1e2;
+    --sunken: #e6dfc9;
+    --line: #cbc2a5;
+    --land: #ddd5bb;
+    --ink: #25251d;
+    --ink-hover: #43432f;
+    --muted: #5f5c48;
+    --gold: #e0ab33;
+    --gold-soft: #f3e0a8;
+    --gold-text: #735000;
+    --correct: #466a2f;
+    --correct-soft: #dfe6c4;
+    --wrong: #a52f25;
+    --wrong-soft: #f3d5c8;
+    --radius: 3px;
+    --shadow: 0 1px 2px rgba(37, 37, 29, 0.14),
+        0 10px 28px rgba(37, 37, 29, 0.22);
+    --font: "Old Standard TT", Georgia, serif;
+    --display: Oswald, Impact, sans-serif;
+}
+
 :root[data-era]:not([data-era="modern"]) body {
     font-size: 17px;
     font-variant-numeric: lining-nums;
@@ -80,4 +103,16 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' fill='none' stroke='%23b4452a' stroke-width='1.5'%3E%3Cpath d='M0 10.5H2V1.5H14V8H6V5H10.5M14 8V10.5H16'/%3E%3C/svg%3E")
             repeat-x top center,
         linear-gradient(#fdfbf5, #f3eddf);
+}
+
+/* Cards are front pages: a double rule under the top edge. */
+:root[data-era="worldWar1"] :is(.card, .battle-box) {
+    border-radius: 2px;
+}
+:root[data-era="worldWar1"] .card,
+:root[data-era="worldWar1"] .battle-box:not(.staged) {
+    background: linear-gradient(var(--ink), var(--ink)) 0 5px / 100% 4px
+            no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 0 11px / 100% 1px no-repeat,
+        linear-gradient(#faf6ea, #efe8d3);
 }

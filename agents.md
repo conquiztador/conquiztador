@@ -18,7 +18,7 @@
 
 1. **Lobby Configuration:**
    - Select Game Mode (Single-Player / Multiplayer). Multiplayer setup happens in a room (§2.6).
-   - Select the map, which also decides the mode: classic, medieval or ancient (§2.9).
+   - Select the map, which also decides the mode: classic, medieval, ancient or World War I (§2.9).
    - Select Player Count (2–5 participants).
    - Select Match Length (presets 3, 5, 7, or any custom whole number from 1 to 15).
    - Select power-ups: supply mode and which kinds are in play (§2.5).
@@ -153,11 +153,12 @@ The room setting `map` picks the map, and every map belongs to an **era**, which
 | Classic (`modern`) | `bulgaria` (28 provinces) |
 | Medieval (`medieval`) | `balkans` (32), `europe` (40), `britishIsles` (33), `iberia` (22) |
 | Ancient (`ancient`) | `mediterranean` (41), `greece` (42), `nearEast` (40), `punicWars` (41) |
+| World War I (`worldWar1`) | `europe1914` (46), `westernFront` (38), `balkanFront` (45), `ottomanFronts` (42) |
 
 - The main menu has one button per mode with a one-line description; the lobby and room settings explain the chosen mode and map in a few words.
 - Historic regions are unions of modern provinces, so their borders are approximate and don't claim to show one exact year.
 - Some regions border each other **across the sea** (drawn as dashed lines); those attacks work like any other.
-- Each historic mode has its own wording (medieval: capital → throne, round → campaign; ancient: capital → citadel, round → year), palette, fonts and battle / victory screens.
+- Each historic mode has its own wording (medieval: capital → throne, round → campaign; ancient: capital → citadel, round → year; World War I: capital → headquarters, round → offensive), palette, fonts and battle / victory screens.
 
 ---
 
@@ -201,7 +202,7 @@ Bots are required for both Single-Player mode and defending Unoccupied territori
 - **Interactive Map:** Regions should clearly display ownership color, Capital icon + HP indicator (3 shields/hearts), Wall status, and highlight valid attackable neighbors on the active player's turn.
 - **Clear Feedback:** Clearly animate Capital siege chains so players understand why they are immediately entering a second or third consecutive question.
 - **Motion:** Animate what the player did or won: the attack crossing the map, provinces flooding with the new colour *after* the battle card closes, points floating up. Motion never blocks input: answers are clickable while they appear. Under `prefers-reduced-motion`, confetti, sparks and map shake are off (`prefersCalm` in `ui/motion.ts`) and CSS animations are cut short. Map tweens run by the clock, so slow devices drop frames instead of falling behind the server.
-- **Scenes:** the classic theme is modern warfare; medieval mode has knights, castles and siege engines; ancient mode has hoplites, war elephants and temples. Big moments (battle opening, results, victory, defeat) play over dark vector scenes from `ui/Scene.tsx`, with the artwork of each era in `ui/scenes`; everything you read or tap for longer stays on the light look below. Scenes are cropped to fill their box from the bottom centre, so keep the main subject low and in the middle, where phones show it. Flags fly in the winner's player colour.
+- **Scenes:** the classic theme is modern warfare; medieval mode has knights, castles and siege engines; ancient mode has hoplites, war elephants and temples; World War I mode has trenches, biplanes, airships and the first tanks. Big moments (battle opening, results, victory, defeat) play over dark vector scenes from `ui/Scene.tsx`, with the artwork of each era in `ui/scenes`; everything you read or tap for longer stays on the light look below. Scenes are cropped to fill their box from the bottom centre, so keep the main subject low and in the middle, where phones show it. Flags fly in the winner's player colour.
 - **Look:** light and flat. Colours, radii and shadows are CSS variables in `app/src/app/styles/main.css` (the canvas uses `colors()` in `game/ui.ts`; keep the two in step). Gold means "your move / you can choose this"; green and red only mean right and wrong. Icons are line drawings from `ui/Icon.tsx`, not emoji. The font (Onest) is bundled and covers Cyrillic.
 - **Layout:** only the map is drawn on the canvas; every other screen is React in real CSS pixels, never scaled. A timed question must fit without scrolling, down to 320×568 and on phones held sideways.
 - **Simple first:** settings most players leave alone (power-ups, a room's settings) are folded behind a one-line summary.

@@ -55,6 +55,17 @@ describe("historic eras", () => {
         expect(t().hud.round(2, 5)).toBe("Година 2/5");
     });
 
+    it("has a World War I look and wording of its own", () => {
+        setEra("ancient");
+        const ancient = colors();
+        setEra("worldWar1");
+        expect(document.documentElement.dataset.era).toBe("worldWar1");
+        expect(colors()).not.toEqual(ancient);
+        expect(t().hud.round(2, 5)).toBe("Offensive 2/5");
+        setLanguage("bg");
+        expect(t().hud.round(2, 5)).toBe("Настъпление 2/5");
+    });
+
     it("tells listeners only about real changes", () => {
         const listener = jest.fn();
         const stop = onEraChange(listener);

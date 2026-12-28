@@ -11,6 +11,7 @@ describe("map catalogue", () => {
         expect(mapsOf("modern")).toEqual(["bulgaria"]);
         expect(mapsOf("medieval")).toEqual(["balkans", "europe", "britishIsles", "iberia"]);
         expect(mapsOf("ancient")).toEqual(["mediterranean", "greece", "nearEast", "punicWars"]);
+        expect(mapsOf("worldWar1")).toEqual(["europe1914", "westernFront", "balkanFront", "ottomanFronts"]);
     });
 });
 

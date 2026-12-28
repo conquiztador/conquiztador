@@ -163,7 +163,11 @@ describe("LobbyView", () => {
         fireEvent.click(start());
 
         expect(onStart.mock.calls[0][0]).toMatchObject({
-            maps: { ancient: "mediterranean", medieval: "britishIsles" },
+            maps: {
+                ancient: "mediterranean",
+                medieval: "britishIsles",
+                worldWar1: "europe1914",
+            },
         });
     });
 
