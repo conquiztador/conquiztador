@@ -86,8 +86,11 @@ export interface LobbyOptions {
     shutdownMs?: number;
 }
 
-/** Settings a caller may leave out: power-ups default to all kinds, one each; the map to Bulgaria. */
-type Defaulted = "powerUps" | "map";
+/**
+ * Settings a caller may leave out: power-ups default to all kinds, one each;
+ * the map to Bulgaria; questions to any category; neutral forces to on.
+ */
+type Defaulted = "powerUps" | "map" | "category" | "neutralForces";
 export type RoomSettingsInput = Omit<RoomSettings, Defaulted> & Partial<Pick<RoomSettings, Defaulted>>;
 export type SoloSettingsInput = Omit<SoloSettings, Defaulted> & Partial<Pick<SoloSettings, Defaulted>>;
 
@@ -99,6 +102,8 @@ function checkSettings(settings: RoomSettingsInput): RoomSettings {
     const parsed = RoomSettings.safeParse({
         ...settings,
         map: settings.map ?? DEFAULT_MAP,
+        category: settings.category ?? "any",
+        neutralForces: settings.neutralForces ?? true,
         powerUps: settings.powerUps ?? DEFAULT_POWER_UPS,
     });
     if (!parsed.success) throw new RoomError("invalid", parsed.error.issues[0]?.message ?? "Invalid settings");
@@ -275,6 +280,8 @@ export class Lobby {
                 rounds: settings.rounds,
                 placement: settings.placement,
                 language: settings.language,
+                category: settings.category,
+                neutralForces: settings.neutralForces,
                 powerUps: settings.powerUps,
                 seats: settings.bots.length + 1,
             },
@@ -455,7 +462,7 @@ export class Lobby {
         const django = this.options.django;
         let deck;
         try {
-            deck = await django.deck(room.settings.language);
+            deck = await django.deck(room.settings.language, room.settings.category);
         } catch (e) {
             const code = e instanceof NoQuestionsError ? "no_questions" : "internal";
             if (code === "internal") console.error("deck: Django unavailable", e);
@@ -488,6 +495,7 @@ export class Lobby {
             ...DEFAULT_CONFIG,
             rounds: room.settings.rounds,
             placement: room.settings.placement,
+            neutralForces: room.settings.neutralForces,
             powerUps: room.settings.powerUps,
             ...(this.options.timeLimitMs ? { timeLimitMs: this.options.timeLimitMs } : {}),
             players: room.seats.map((s, i) =>

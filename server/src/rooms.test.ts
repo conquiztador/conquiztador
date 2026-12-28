@@ -21,7 +21,7 @@ class FakeMember implements Member {
     }
 }
 
-const SETTINGS: RoomSettings = { map: "bulgaria", rounds: 5, placement: "draft", seats: 3, language: "en", powerUps: ALL_POWER_UPS };
+const SETTINGS: RoomSettings = { map: "bulgaria", rounds: 5, placement: "draft", seats: 3, language: "en", category: "any", neutralForces: true, powerUps: ALL_POWER_UPS };
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 

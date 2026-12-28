@@ -35,6 +35,8 @@ const SETTINGS: RoomSettings = {
     seats: 2,
     language: "en",
     powerUps: ALL_POWER_UPS,
+    category: "any",
+    neutralForces: true,
 };
 
 const INITIAL = multiplayerStore.get();

@@ -11,7 +11,7 @@ import {
 } from "./protocol";
 
 const powerUps = { mode: "oneEach", kinds: ["fiftyFifty", "fortify"] };
-const settings = { map: "balkans", rounds: 5, placement: "draft", seats: 3, language: "en", powerUps };
+const settings = { map: "balkans", rounds: 5, placement: "draft", seats: 3, language: "en", category: "any", neutralForces: true, powerUps };
 
 describe("ClientMessage", () => {
     it("accepts valid messages of each kind", () => {
@@ -34,7 +34,7 @@ describe("ClientMessage", () => {
             { type: "usePowerUp", kind: "fortify", regionId: "sofia" },
             {
                 type: "startSolo",
-                settings: { map: "europe", rounds: 3, placement: "random", language: "bg", powerUps, bots: ["EASY"] },
+                settings: { map: "europe", rounds: 3, placement: "random", language: "bg", category: "history", neutralForces: false, powerUps, bots: ["EASY"] },
             },
         ];
         for (const m of valid) expect(ClientMessage.safeParse(m).success).toBe(true);
@@ -80,7 +80,7 @@ describe("ClientMessage", () => {
     });
 
     it("limits solo opponents to 1-4 known difficulties", () => {
-        const base = { map: "bulgaria", rounds: 3, placement: "draft", language: "en", powerUps };
+        const base = { map: "bulgaria", rounds: 3, placement: "draft", language: "en", category: "any", neutralForces: true, powerUps };
         expect(SoloSettings.safeParse({ ...base, bots: [] }).success).toBe(false);
         expect(SoloSettings.safeParse({ ...base, bots: Array(5).fill("EASY") }).success).toBe(false);
         expect(SoloSettings.safeParse({ ...base, bots: ["impossible"] }).success).toBe(false);
@@ -134,5 +134,15 @@ describe("pointsTotal", () => {
         expect(pointsTotal({ correct_answer: 3, victory: 1, capital_captured: 2 })).toBe(
             3 * POINT_VALUES.correct_answer + POINT_VALUES.victory + 2 * POINT_VALUES.capital_captured
         );
+    });
+});
+
+describe("category and neutral forces settings", () => {
+    it("accepts any or a top category, and nothing else", () => {
+        for (const category of ["any", "history", "literature"])
+            expect(RoomSettings.safeParse({ ...settings, category }).success).toBe(true);
+        for (const category of ["sports", "", undefined])
+            expect(RoomSettings.safeParse({ ...settings, category }).success).toBe(false);
+        expect(RoomSettings.safeParse({ ...settings, neutralForces: "off" }).success).toBe(false);
     });
 });

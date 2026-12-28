@@ -26,7 +26,7 @@ import {
  * extend the two unions below.
  */
 
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
 
 // ---------------------------------------------------------------- client → server
 
@@ -52,6 +52,18 @@ export const ROOM_COUNTDOWN_MS = 5000;
 export const QuestionLanguage = z.enum(["en", "bg"]);
 export type QuestionLanguage = z.infer<typeof QuestionLanguage>;
 
+/** Which questions a match asks: any, or one top category (agents.md §3.6). */
+export const QUESTION_CATEGORIES = [
+    "any",
+    "history",
+    "geography",
+    "science",
+    "culture",
+    "literature",
+] as const;
+export const QuestionCategory = z.enum(QUESTION_CATEGORIES);
+export type QuestionCategory = z.infer<typeof QuestionCategory>;
+
 export const PowerUpKindSchema = z.enum(POWER_UP_KINDS);
 export const PowerUpSettingsSchema = z
     .object({
@@ -73,6 +85,9 @@ export const RoomSettings = z.object({
     seats: z.number().int().min(ROOM_SEATS_MIN).max(ROOM_SEATS_MAX),
     /** Pool every player's questions come from. */
     language: QuestionLanguage,
+    category: QuestionCategory,
+    /** Whether unowned regions fight back (agents.md §2.1). */
+    neutralForces: z.boolean(),
     powerUps: PowerUpSettingsSchema,
 });
 export type RoomSettings = z.infer<typeof RoomSettings>;
@@ -133,21 +148,23 @@ export const MATCH_TIMING = {
     capitalRevealMs: 2_900,
     /** Revealing a capital a human clicked (no "selecting…" pause). */
     ownCapitalRevealMs: 1_800,
-    botThinkMs: 700,
-    botAttackMs: 900,
+    botThinkMs: 1_500,
+    botAttackMs: 2_000,
     /** The attack crosses the map and the two sides clash. */
-    battleIntroMs: 1_300,
-    chainAnnounceMs: 1_600,
+    battleIntroMs: 3_000,
+    chainAnnounceMs: 2_800,
     /** Extra wait for answers in flight when a question's time runs out. */
     answerGraceMs: 600,
     /** A bots-only question is shown this long. */
-    spectateMs: 1_800,
-    mcqRevealMs: 2_300,
-    tieBreakerMs: 1_100,
-    numericRevealMs: 2_700,
+    spectateMs: 4_000,
+    mcqRevealMs: 3_800,
+    tieBreakerMs: 3_000,
+    numericRevealMs: 4_800,
     /** The result in words, then on the map (conquest, hit or defence). */
-    resultMs: 3_100,
-    roundEndMs: 1_400,
+    resultMs: 5_600,
+    /** A region taken without a fight, shown on the map. */
+    claimMs: 1_200,
+    roundEndMs: 2_400,
 } as const;
 
 /** Points per event, for human players only (agents.md §2.7). */
@@ -175,6 +192,8 @@ export const SoloSettings = z.object({
     rounds: RoomSettings.shape.rounds,
     placement: RoomSettings.shape.placement,
     language: QuestionLanguage,
+    category: RoomSettings.shape.category,
+    neutralForces: RoomSettings.shape.neutralForces,
     powerUps: PowerUpSettingsSchema,
     /** One entry per opponent (1–4). */
     bots: z.array(z.enum(Difficulty)).min(1).max(ROOM_SEATS_MAX - 1),
@@ -186,7 +205,7 @@ export const StartSoloMessage = z.object({
     type: z.literal("startSolo"),
     settings: SoloSettings,
 });
-/** A capital (while drafting) or a target (on your turn). */
+/** A capital, a region to claim, or a target (on your turn). */
 export const SelectRegionMessage = z.object({
     type: z.literal("selectRegion"),
     regionId: z.string().min(1).max(64),
@@ -316,13 +335,20 @@ export type MatchEvent =
     /** Sent to the player who must choose. */
     | {
           kind: "prompt";
-          prompt: "capital" | "target";
+          prompt: "capital" | "claim" | "target";
           options: RegionId[];
           timeMs: number;
       }
     | { kind: "turn"; playerId: PlayerId }
     /** `auto`: the player's time ran out and the server chose for them. */
     | { kind: "target"; playerId: PlayerId; targetId: RegionId; auto: boolean }
+    /** A region taken without a fight (neutral forces off). */
+    | {
+          kind: "claimed";
+          playerId: PlayerId;
+          regionId: RegionId;
+          state: MatchSnapshot;
+      }
     | {
           kind: "battle";
           attackerId: PlayerId;

@@ -1,4 +1,9 @@
-import type { MapId, PowerUpKind, PowerUpMode } from "@conquiztador/core";
+import type {
+    MapId,
+    PowerUpKind,
+    PowerUpMode,
+    QuestionCategory,
+} from "@conquiztador/core";
 
 import { historicRegions } from "./historicRegions";
 
@@ -219,6 +224,22 @@ export const en = {
         powerUps: "Power-ups",
         powerUpKinds: "Power-ups in play",
         needKind: "Choose at least one power-up.",
+        category: "Questions",
+        categories: {
+            any: "All topics",
+            history: "History",
+            geography: "Geography",
+            science: "Science",
+            culture: "Culture",
+            literature: "Literature",
+        } as Record<QuestionCategory, string>,
+        neutralForces: "Neutral forces",
+        on: "On",
+        off: "Off",
+        neutralsOn: "Free regions fight back: answer to take them.",
+        neutralsOff:
+            "Take turns claiming regions before the first round. Any left over are taken without a fight.",
+        noNeutrals: "No neutral forces",
     },
 
     powerUps: {
@@ -293,6 +314,10 @@ export const en = {
         choseCapital: (name: string, region: string) =>
             `${name} chose ${region}`,
         chooseCapital: "Choose your capital",
+        chooseClaim: "Your turn — claim a region",
+        claiming: (name: string) => `${name} is claiming a region…`,
+        claimed: (who: Who, region: string) =>
+            who.you ? `You claim ${region}` : `${who.name} claims ${region}`,
         yourTurn: "Your turn — choose a region to attack",
         choosingTarget: (name: string) => `${name} is choosing a target…`,
         attacks: (who: Who, region: string) =>

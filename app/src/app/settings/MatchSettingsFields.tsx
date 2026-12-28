@@ -8,6 +8,8 @@ import {
     POWER_UP_MODES,
     PowerUpMode,
     PowerUpSettings,
+    QUESTION_CATEGORIES,
+    QuestionCategory,
     ROOM_ROUNDS,
     ROUNDS_MAX,
     ROUNDS_MIN,
@@ -104,6 +106,56 @@ export function MapField({
                 onChange={onChange}
             />
             <span className="hint">{m.modes.mapDetails[map](regions)}</span>
+        </Setting>
+    );
+}
+
+/** Which questions are asked. */
+export function CategoryField({
+    category,
+    onChange,
+}: {
+    category: QuestionCategory;
+    onChange?: (category: QuestionCategory) => void;
+}) {
+    const m = useMessages();
+    return (
+        <Setting label={m.settings.category}>
+            <Choice<QuestionCategory>
+                names
+                options={QUESTION_CATEGORIES.map((c) => ({
+                    value: c,
+                    label: m.settings.categories[c],
+                }))}
+                value={category}
+                onChange={onChange}
+            />
+        </Setting>
+    );
+}
+
+/** Whether unowned regions fight back. */
+export function NeutralForcesField({
+    neutralForces,
+    onChange,
+}: {
+    neutralForces: boolean;
+    onChange?: (neutralForces: boolean) => void;
+}) {
+    const m = useMessages();
+    return (
+        <Setting label={m.settings.neutralForces}>
+            <Choice<"on" | "off">
+                options={[
+                    { value: "on", label: m.settings.on },
+                    { value: "off", label: m.settings.off },
+                ]}
+                value={neutralForces ? "on" : "off"}
+                onChange={onChange && ((v) => onChange(v === "on"))}
+            />
+            <span className="hint">
+                {neutralForces ? m.settings.neutralsOn : m.settings.neutralsOff}
+            </span>
         </Setting>
     );
 }

@@ -5,8 +5,10 @@ import { useMessages } from "app/i18n";
 import { createStore } from "app/ui/store";
 import { LobbySettings, powerUpProblem, sanitizeLobby } from "./matchSettings";
 import {
+    CategoryField,
     Choice,
     MapField,
+    NeutralForcesField,
     PowerUpFields,
     RoundsField,
     Setting,
@@ -93,6 +95,10 @@ function LobbyForm({ era }: { era: MapEra }) {
                             }
                         />
                     )}
+                    <CategoryField
+                        category={settings.category}
+                        onChange={(category) => update({ category })}
+                    />
                     <Setting label={m.lobby.opponents}>
                         <Choice<number>
                             options={[1, 2, 3, 4].map((n) => ({
@@ -134,6 +140,10 @@ function LobbyForm({ era }: { era: MapEra }) {
                             onChange={(placement) => update({ placement })}
                         />
                     </Setting>
+                    <NeutralForcesField
+                        neutralForces={settings.neutralForces}
+                        onChange={(neutralForces) => update({ neutralForces })}
+                    />
                     <PowerUpFields
                         settings={settings.powerUps}
                         onChange={(powerUps) => update({ powerUps })}

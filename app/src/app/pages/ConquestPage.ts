@@ -39,15 +39,17 @@ import type { SceneKind } from "app/ui/Scene";
 import { gameClient } from "app/multiplayer/GameClient";
 import { sfx } from "app/audio/sfx";
 
+type PromptKind = Extract<MatchEvent, { kind: "prompt" }>["prompt"];
+
 /** Status text, re-read from the dictionary when the language changes. */
 type Text = (m: Messages) => string;
 /** Map labels never render smaller than this many CSS pixels. */
 const MIN_LABEL_PX = 9;
 const MAP_LABEL_FONT = 11;
 /** Your attack line reaching the target. */
-const ATTACK_MS = 450;
+const ATTACK_MS = 1100;
 /** The result in words, before the map shows it. */
-const RESULT_TEXT_MS = 1200;
+const RESULT_TEXT_MS = 3000;
 /** Leave the server's pause a little slack so we never fall behind. */
 const SLACK_MS = 100;
 /**
@@ -85,7 +87,7 @@ export class ConquestPage extends Page {
     } | null = null;
     /** The choice the server is waiting for from you, if any. */
     private promptInfo: {
-        kind: "capital" | "target";
+        kind: PromptKind;
         options: RegionId[];
     } | null = null;
     /** Picking one of your regions to fortify (during the target prompt). */
@@ -245,8 +247,24 @@ export class ConquestPage extends Page {
                 const target = e.targetId;
                 this.map.setFocus(target);
                 this.map.showAttack(target, e.playerId);
+                if (!late) sfx.attack();
                 this.status = (m) =>
                     m.status.attacks(who(player), m.regions[target]);
+                return;
+            }
+            case "claimed": {
+                this.endPrompt();
+                this.state = e.state;
+                const player = this.player(e.playerId);
+                const region = e.regionId;
+                this.map.setFocus(null);
+                this.status = (m) =>
+                    m.status.claimed(who(player), m.regions[region]);
+                if (late) return this.refresh();
+                sfx.select();
+                await this.map.conquer([region], this.colors[e.playerId], () =>
+                    this.refresh()
+                );
                 return;
             }
             case "battle":
@@ -280,12 +298,15 @@ export class ConquestPage extends Page {
                 return;
             }
             case "tieBreaker":
-                if (this.battleInfo && !late)
+                if (this.battleInfo && !late) {
+                    sfx.tieBreaker();
                     await this.overlay.announce(
                         (m) => m.status.tieBreaker,
                         "radar",
-                        MATCH_TIMING.tieBreakerMs - 300 - SLACK_MS
+                        MATCH_TIMING.tieBreakerMs - 300 - SLACK_MS,
+                        false
                     );
+                }
                 return;
             case "numericResult": {
                 if (!this.battleInfo) return;
@@ -307,7 +328,10 @@ export class ConquestPage extends Page {
                     e.final
                         ? m.status.finalRoundComplete
                         : m.status.roundComplete(e.round);
-                if (!late && !e.final) showBanner(e.round + 1);
+                if (!late && !e.final) {
+                    showBanner(e.round + 1);
+                    sfx.newRound();
+                }
                 return;
             case "powerUpUsed": {
                 // Fortify adds a wall; aids only change charges (keep the
@@ -480,14 +504,18 @@ export class ConquestPage extends Page {
         return s.turnOrder[s.turnIndex] ?? null;
     }
 
-    /** While drafting, says whose capital we're waiting for. */
+    /** While drafting or claiming, says who we're waiting for. */
     private describeWaiting() {
         const s = this.state;
         const active = this.activeId();
-        if (s.phase !== GamePhase.CapitalSelection || !active) return;
+        const claiming = s.phase === GamePhase.TerritorySelection;
+        if (!active || (!claiming && s.phase !== GamePhase.CapitalSelection))
+            return;
         if (active === this.you) return; // the prompt says it
         const player = this.player(active);
-        this.status = (m) => m.status.selectingCapital(playerName(player));
+        this.status = claiming
+            ? (m) => m.status.claiming(playerName(player))
+            : (m) => m.status.selectingCapital(playerName(player));
     }
 
     /**
@@ -563,18 +591,19 @@ export class ConquestPage extends Page {
     // ------------------------------------------------------------ your move
 
     /** Lets the player click a region until they do or time runs out. */
-    private prompt(
-        kind: "capital" | "target",
-        options: RegionId[],
-        timeMs: number
-    ) {
+    private prompt(kind: PromptKind, options: RegionId[], timeMs: number) {
         this.status = (m) =>
-            kind === "capital" ? m.status.chooseCapital : m.status.yourTurn;
+            kind === "capital"
+                ? m.status.chooseCapital
+                : kind === "claim"
+                ? m.status.chooseClaim
+                : m.status.yourTurn;
         this.promptInfo = { kind, options };
         this.fortifying = false;
         this.setPending(null);
         this.refresh();
         matchHud.set((s) => ({ ...s, deadline: performance.now() + timeMs }));
+        sfx.yourMove();
         this.map.setSelectable(options);
         this.regionWaiter = (id) => {
             if (kind === "target") this.map.setFocus(id);
@@ -809,8 +838,9 @@ export class ConquestPage extends Page {
             text = (m) => m.status.capitalHit(hp);
         }
         if (scene === "fallen") sfx.defeat();
-        else if (humanSide && (scene === "conquer" || scene === "defended"))
-            sfx.conquer();
+        else if (r.winner === "defender") sfx.defended();
+        else if (r.eliminatedPlayerId) sfx.capitalFall();
+        else if (r.captured) sfx.conquer();
         else sfx.impact();
         const id = this.matchId;
         await this.overlay.announce(text, scene, RESULT_TEXT_MS, false);

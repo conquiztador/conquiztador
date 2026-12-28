@@ -84,6 +84,8 @@ describe("LobbyView", () => {
             rounds: 7,
             placement: "random",
             powerUps: { ...DEFAULT_LOBBY.powerUps, mode: "reward" },
+            category: DEFAULT_LOBBY.category,
+            neutralForces: DEFAULT_LOBBY.neutralForces,
             maps: DEFAULT_LOBBY.maps,
         };
         expect(onStart).toHaveBeenCalledWith(chosen);

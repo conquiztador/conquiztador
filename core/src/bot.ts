@@ -112,7 +112,9 @@ export function scoreTarget(
 
     // Healthy capitals are expensive; neutral land is cheap.
     if (target.isCapital && target.hp === CAPITAL_HP) score -= 5;
-    if (target.ownerId === null) score += 3;
+    // Undefended land is a sure thing.
+    if (target.ownerId === null)
+        score += state.config.neutralForces ? 3 : 20;
 
     if (target.walled) score -= 100;
     return score;
@@ -148,4 +150,33 @@ export function botChooseTarget(
 /** Picks a starting capital among the allowed (spaced-out) regions. */
 export function botChooseCapital(rng: Rng, state: GameState): RegionId {
     return pick(rng, capitalCandidates(state));
+}
+
+/**
+ * Which free region to claim while sharing out the map: Easy picks any; the
+ * others grow from their own land.
+ */
+export function botChooseClaim(
+    rng: Rng,
+    state: GameState,
+    botId: PlayerId,
+    difficulty: Difficulty
+): RegionId {
+    const free = Object.values(state.territories)
+        .filter((t) => t.ownerId === null)
+        .map((t) => t.regionId);
+    if (difficulty === Difficulty.Easy) return pick(rng, free);
+    const bordering = attackableTargets(state, botId).filter((id) =>
+        free.includes(id)
+    );
+    if (bordering.length === 0) return pick(rng, free);
+    const own = (id: RegionId) =>
+        state.map.regions[id].neighbors.filter(
+            (n) => state.territories[n].ownerId === botId
+        ).length;
+    const most = Math.max(...bordering.map(own));
+    return pick(
+        rng,
+        bordering.filter((id) => own(id) === most)
+    );
 }

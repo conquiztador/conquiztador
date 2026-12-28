@@ -4,6 +4,8 @@ export type RegionId = string;
 export enum GamePhase {
     Lobby = "LOBBY",
     CapitalSelection = "CAPITAL_SELECTION",
+    /** Neutral forces off: players share out the map before round 1. */
+    TerritorySelection = "TERRITORY_SELECTION",
     TurnSelectTarget = "TURN_SELECT_TARGET",
     BattleMcq = "BATTLE_MCQ",
     BattleNumeric = "BATTLE_NUMERIC",
@@ -120,6 +122,11 @@ export interface GameConfig {
     placement: PlacementMode;
     onCapitalCaptured: CapitalCaptureRule;
     neutralDifficulty: Difficulty;
+    /**
+     * Whether unowned regions are defended. When false, they're claimed in
+     * turns after the capitals, and any left over is taken without a fight.
+     */
+    neutralForces: boolean;
     timeLimitMs: number;
     /** Rotate turn order each round so the same player doesn't always go first. */
     rotateTurnOrder: boolean;

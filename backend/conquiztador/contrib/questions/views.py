@@ -9,6 +9,8 @@ from rest_framework.response import Response
 from conquiztador.permissions import IsGameServer
 
 from . import models, serializers
+from .management.commands.seed_questions import Command as Seed
+from .management.commands.seed_questions import load_categories
 
 LANGUAGE_CODES = [code for code, _ in settings.LANGUAGES]
 DECK_MAX_SIZE = 200
@@ -25,6 +27,25 @@ def language_param(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
     return language, None
+
+
+def category_param(request, language):
+    """
+    Reads `?category=`, a top category's slug in `categories.txt`. Returns
+    (category ids or None, error response or None).
+    """
+    slug = request.query_params.get("category")
+    if slug is None:
+        return None, None
+    tree = load_categories()
+    top = [key for key, node in tree.items() if node["parent"] is None]
+    if slug not in top:
+        return None, Response(
+            {"category": f"Must be one of {top}"},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    languages = [language] if language else LANGUAGE_CODES
+    return [Seed.category_id(tree, code, slug) for code in languages], None
 
 
 def kind_param(request):
@@ -75,13 +96,16 @@ class QuestionViewSet(
     def get_deck(self, request):
         """
         A shuffled batch of questions with their solutions, for one match:
-        `?language=bg&kind=numeric&count=50`. Game server only: the
+        `?language=bg&kind=numeric&category=history&count=50`. Game server only: the
         solutions must never reach a browser (agents.md §3.1).
         """
         kind, error = kind_param(request)
         if error:
             return error
         language, error = language_param(request)
+        if error:
+            return error
+        categories, error = category_param(request, language)
         if error:
             return error
         try:
@@ -99,6 +123,8 @@ class QuestionViewSet(
             queryset = queryset.filter(language=language)
         if kind:
             queryset = queryset.filter(kind=kind)
+        if categories:
+            queryset = queryset.filter(categories__in=categories).distinct()
         questions = queryset.order_by("?")[:count]
 
         serializer = serializers.DeckQuestionSerializer(questions, many=True)

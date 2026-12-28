@@ -17,8 +17,10 @@ import { setEra } from "app/era";
 import { formatNumber, language, playerName, useMessages } from "app/i18n";
 import { DEFAULT_ROUNDS } from "app/settings/matchSettings";
 import {
+    CategoryField,
     Choice,
     ModeFields,
+    NeutralForcesField,
     PowerUpFields,
     RoundsField,
     Setting,
@@ -205,6 +207,8 @@ const DEFAULT_SETTINGS: RoomSettings = {
     seats: 2,
     language: "en",
     powerUps: ALL_POWER_UPS,
+    category: "any",
+    neutralForces: true,
 };
 
 function RoomList({ rooms }: { rooms: RoomSummary[] }) {
@@ -259,6 +263,14 @@ function RoomList({ rooms }: { rooms: RoomSummary[] }) {
                                         {m.modes.maps[r.settings.map]} ·{" "}
                                         {m.rooms.rounds(r.settings.rounds)} ·{" "}
                                         {r.settings.language.toUpperCase()} ·{" "}
+                                        {r.settings.category !== "any" &&
+                                            `${
+                                                m.settings.categories[
+                                                    r.settings.category
+                                                ]
+                                            } · `}
+                                        {!r.settings.neutralForces &&
+                                            `${m.settings.noNeutrals} · `}
                                         {
                                             m.powerUps.modes[
                                                 r.settings.powerUps.mode
@@ -443,6 +455,16 @@ function SettingsEditor({
                     }
                 />
             </Setting>
+            <CategoryField
+                category={settings.category}
+                onChange={onChange && ((category) => onChange({ category }))}
+            />
+            <NeutralForcesField
+                neutralForces={settings.neutralForces}
+                onChange={
+                    onChange && ((neutralForces) => onChange({ neutralForces }))
+                }
+            />
             <PowerUpFields
                 settings={settings.powerUps}
                 onChange={onChange && ((powerUps) => onChange({ powerUps }))}
@@ -553,6 +575,12 @@ function RoomScreen({
                         {m.modes.maps[room.settings.map]} ·{" "}
                         {m.rooms.rounds(room.settings.rounds)} ·{" "}
                         {room.settings.language.toUpperCase()} ·{" "}
+                        {room.settings.category !== "any" &&
+                            `${
+                                m.settings.categories[room.settings.category]
+                            } · `}
+                        {!room.settings.neutralForces &&
+                            `${m.settings.noNeutrals} · `}
                         {m.powerUps.modes[room.settings.powerUps.mode]}
                     </span>
                     <Icon name="chevron" />

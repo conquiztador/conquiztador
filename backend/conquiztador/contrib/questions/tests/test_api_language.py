@@ -214,3 +214,32 @@ class SeedQuestionsTestCase(APITestCase):
             Question.objects.filter(language="en").count(),
             Question.objects.filter(language="bg").count(),
         )
+
+
+@override_settings(GAME_SERVER_SECRET=SECRET)
+class DeckCategoryTestCase(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_questions", stdout=StringIO())
+
+    def deck(self, **params):
+        return self.client.get(
+            reverse("question-get-deck"),
+            params,
+            HTTP_X_GAME_SERVER_SECRET=SECRET,
+        )
+
+    def test_deck_filters_by_top_category(self):
+        for language, name in (("en", "Science"), ("bg", "Наука")):
+            for kind in ("multiple_choice", "numeric"):
+                deck = self.deck(
+                    category="science", language=language, kind=kind, count=30
+                ).json()
+                self.assertEqual(len(deck), 30)
+                for question in deck:
+                    self.assertIn(name, [c["name"] for c in question["categories"]])
+
+    def test_deck_rejects_other_categories(self):
+        # Only top categories can be chosen.
+        for category in ("physics", "nope", ""):
+            self.assertEqual(self.deck(category=category).status_code, 400)

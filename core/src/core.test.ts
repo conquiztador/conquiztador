@@ -6,6 +6,7 @@ import { applyAttackerWin, findAsymmetricEdges } from "./territory";
 import {
     botAnswerMcq,
     botAnswerNumeric,
+    botChooseClaim,
     botChooseTarget,
     BOT_MAX_RESPONSE_MS,
     BOT_MIN_RESPONSE_MS,
@@ -642,5 +643,65 @@ describe("GameEngine rule guards", () => {
         const { engine } = draftedGame();
         expect(() => engine.expireTimer()).toThrow(/No active question/);
         expect(() => engine.continue()).toThrow(/Cannot continue/);
+    });
+});
+
+describe("without neutral forces", () => {
+    /** Draft on LINE with capitals at a and e: b, c and d are free. */
+    const off = () => draftedGame({ neutralForces: false });
+
+    it("shares out the map in turns until there isn't one region each", () => {
+        const { engine, first, second } = off();
+        expect(engine.phase).toBe(GamePhase.TerritorySelection);
+        expect(() => engine.claimTerritory(second, "d")).toThrow(GameRuleError);
+        expect(() => engine.claimTerritory(first, "e")).toThrow(GameRuleError);
+        engine.claimTerritory(first, "b");
+        expect(engine.phase).toBe(GamePhase.TerritorySelection);
+        engine.claimTerritory(second, "d");
+
+        // One region left for two players: the rounds begin, first player first.
+        expect(engine.phase).toBe(GamePhase.TurnSelectTarget);
+        expect(engine.activePlayer.id).toBe(first);
+        expect(engine.getState().territories.c.ownerId).toBeNull();
+    });
+
+    it("takes a left-over region without a fight", () => {
+        const { engine, first, second } = off();
+        engine.claimTerritory(first, "b");
+        engine.claimTerritory(second, "d");
+        engine.selectTarget(first, "c");
+        expect(engine.getState().territories.c.ownerId).toBe(first);
+        expect(engine.getState().battle).toBeNull();
+        expect(engine.activePlayer.id).toBe(second);
+        // Owned land is still fought over.
+        engine.selectTarget(second, "c");
+        expect(engine.phase).toBe(GamePhase.BattleMcq);
+    });
+
+    it("lets bots claim too, after random capitals", () => {
+        const engine = new GameEngine(
+            humans({ neutralForces: false, placement: "random" }),
+            BULGARIA,
+            questions,
+            createSeededRng(3)
+        );
+        engine.start();
+        const rng = createSeededRng(4);
+        while (engine.phase === GamePhase.TerritorySelection) {
+            const { id } = engine.activePlayer;
+            engine.claimTerritory(
+                id,
+                botChooseClaim(rng, engine.getState(), id, Difficulty.Hard)
+            );
+        }
+        const owned = engine
+            .getState()
+            .players.map(
+                (p) =>
+                    Object.values(engine.getState().territories).filter(
+                        (t) => t.ownerId === p.id
+                    ).length
+            );
+        expect(owned).toEqual([14, 14]);
     });
 });
