@@ -18,6 +18,7 @@ import {
     applyAttackerWin,
     attackableTargets,
     capitalCandidates,
+    claimCandidates,
     isAttackable,
     territoriesOf,
 } from "./territory";
@@ -280,6 +281,11 @@ export class GameEngine {
             .map((t) => t.regionId);
     }
 
+    /** Free regions the player may claim right now. */
+    claimCandidates(playerId: PlayerId): RegionId[] {
+        return claimCandidates(this.state, playerId);
+    }
+
     /** Takes a free region while the map is being shared out. */
     claimTerritory(playerId: PlayerId, regionId: RegionId): void {
         this.expectPhase(GamePhase.TerritorySelection);
@@ -287,6 +293,8 @@ export class GameEngine {
         const t = this.state.territories[regionId];
         if (!t) throw new GameRuleError(`Unknown region ${regionId}`);
         if (t.ownerId !== null) throw new GameRuleError("Region already taken");
+        if (!claimCandidates(this.state, playerId).includes(regionId))
+            throw new GameRuleError("You can only claim a neighbouring region");
         t.ownerId = playerId;
         this.state.turnIndex =
             (this.state.turnIndex + 1) % this.state.turnOrder.length;

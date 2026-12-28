@@ -2,7 +2,11 @@ import { describe, it, expect } from "@jest/globals";
 
 import { BULGARIA } from "./maps/bulgaria";
 import { resolveMcq, resolveNumeric } from "./combat";
-import { applyAttackerWin, findAsymmetricEdges } from "./territory";
+import {
+    applyAttackerWin,
+    claimCandidates,
+    findAsymmetricEdges,
+} from "./territory";
 import {
     botAnswerMcq,
     botAnswerNumeric,
@@ -655,6 +659,9 @@ describe("without neutral forces", () => {
         expect(engine.phase).toBe(GamePhase.TerritorySelection);
         expect(() => engine.claimTerritory(second, "d")).toThrow(GameRuleError);
         expect(() => engine.claimTerritory(first, "e")).toThrow(GameRuleError);
+        // c is free, but doesn't border the first player's capital.
+        expect(engine.claimCandidates(first)).toEqual(["b"]);
+        expect(() => engine.claimTerritory(first, "c")).toThrow(GameRuleError);
         engine.claimTerritory(first, "b");
         expect(engine.phase).toBe(GamePhase.TerritorySelection);
         engine.claimTerritory(second, "d");
@@ -703,5 +710,35 @@ describe("without neutral forces", () => {
                     ).length
             );
         expect(owned).toEqual([14, 14]);
+    });
+});
+
+describe("claimCandidates", () => {
+    const owned = (owners: Record<string, string>) => ({
+        map: LINE,
+        territories: Object.fromEntries(
+            Object.keys(LINE.regions).map((id) => [
+                id,
+                {
+                    regionId: id,
+                    ownerId: owners[id] ?? null,
+                    hp: 1,
+                    isCapital: false,
+                    walled: false,
+                },
+            ])
+        ),
+    });
+
+    it("offers only neighbours", () => {
+        expect(claimCandidates(owned({ c: "p1" }), "p1").sort()).toEqual([
+            "b",
+            "d",
+        ]);
+    });
+
+    it("offers the closest free land to a player who is walled in", () => {
+        const state = owned({ a: "p1", b: "p2" });
+        expect(claimCandidates(state, "p1")).toEqual(["c"]);
     });
 });

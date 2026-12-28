@@ -145,3 +145,30 @@ export function findAsymmetricEdges(map: MapGraph): [RegionId, RegionId][] {
     }
     return problems;
 }
+
+/**
+ * Free regions the player may claim while the map is shared out: those
+ * bordering their land. A player who is walled in gets the free regions
+ * closest to their land instead, so everyone still ends with the same number.
+ */
+export function claimCandidates(
+    state: Pick<GameState, "map" | "territories">,
+    playerId: PlayerId
+): RegionId[] {
+    let edge = territoriesOf(state.territories, playerId).map((t) => t.regionId);
+    const seen = new Set(edge);
+    // Outwards one step at a time, until a step reaches free land.
+    while (edge.length) {
+        const next: RegionId[] = [];
+        for (const id of edge)
+            for (const n of state.map.regions[id].neighbors)
+                if (!seen.has(n)) {
+                    seen.add(n);
+                    next.push(n);
+                }
+        const free = next.filter((id) => state.territories[id].ownerId === null);
+        if (free.length) return free;
+        edge = next;
+    }
+    return [];
+}

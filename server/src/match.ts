@@ -351,7 +351,7 @@ export class Match {
 
     private async chooseClaim() {
         const { id } = this.engine.activePlayer;
-        const chosen = await this.ask(id, "claim", this.engine.freeRegions());
+        const chosen = await this.ask(id, "claim", this.engine.claimCandidates(id));
         // Read again: the player may have quit while choosing.
         const { difficulty } = this.engine.activePlayer;
         const region =

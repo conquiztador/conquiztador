@@ -238,7 +238,7 @@ export const en = {
         off: "Off",
         neutralsOn: "Free regions fight back: answer to take them.",
         neutralsOff:
-            "Take turns claiming regions before the first round. Any left over are taken without a fight.",
+            "Take turns claiming neighbouring regions before the first round. Any left over are taken without a fight.",
         noNeutrals: "No neutral forces",
     },
 

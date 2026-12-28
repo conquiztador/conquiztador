@@ -31,11 +31,12 @@
    - Each region must define an adjacency list (`neighbors: string[]`) to validate legal attacks.
    - Each player starts with **1 Capital territory** (3 HP/shields). All other territories start as **Neutral/Unoccupied** (1 HP).
 3. **Neutral forces off:**
-   - After every capital is placed, players claim one free region each in turn order, without fights. Any free region may be claimed, bordering or not.
+   - After every capital is placed, players claim one free region each in turn order, without fights. A claim must border the player's own land (sea routes count); no jumps.
+   - A player with no free region next to their land claims one of the free regions closest to it, so everyone still gets the same number.
    - Claiming goes on in whole turns until fewer free regions remain than there are players, so everyone has the same number. Then round 1 starts.
    - A left-over free region is taken without a battle by a player who borders it; it uses their turn.
    - Claims and free captures earn no points and don't count towards power-ups.
-   - A claim uses the 20-second choice timer (§2.8). Bots (Medium, Hard) grow from their own land; Easy bots claim anywhere.
+   - A claim uses the 20-second choice timer (§2.8). Bots (Medium, Hard) keep their land compact; Easy bots claim any allowed region.
 
 ### 2.2 Turn & Round Structure
 

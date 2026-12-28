@@ -1,4 +1,4 @@
-import { capitalCandidates } from "./territory";
+import { capitalCandidates, claimCandidates } from "./territory";
 import { gaussian, pick, randomInt, Rng, shuffle } from "./rng";
 import { attackableTargets } from "./territory";
 import {
@@ -153,8 +153,8 @@ export function botChooseCapital(rng: Rng, state: GameState): RegionId {
 }
 
 /**
- * Which free region to claim while sharing out the map: Easy picks any; the
- * others grow from their own land.
+ * Which region to claim while sharing out the map: Easy picks any it may; the
+ * others keep their land compact.
  */
 export function botChooseClaim(
     rng: Rng,
@@ -162,21 +162,15 @@ export function botChooseClaim(
     botId: PlayerId,
     difficulty: Difficulty
 ): RegionId {
-    const free = Object.values(state.territories)
-        .filter((t) => t.ownerId === null)
-        .map((t) => t.regionId);
-    if (difficulty === Difficulty.Easy) return pick(rng, free);
-    const bordering = attackableTargets(state, botId).filter((id) =>
-        free.includes(id)
-    );
-    if (bordering.length === 0) return pick(rng, free);
+    const options = claimCandidates(state, botId);
+    if (difficulty === Difficulty.Easy) return pick(rng, options);
     const own = (id: RegionId) =>
         state.map.regions[id].neighbors.filter(
             (n) => state.territories[n].ownerId === botId
         ).length;
-    const most = Math.max(...bordering.map(own));
+    const most = Math.max(...options.map(own));
     return pick(
         rng,
-        bordering.filter((id) => own(id) === most)
+        options.filter((id) => own(id) === most)
     );
 }
