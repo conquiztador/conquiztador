@@ -86,7 +86,7 @@ function run<T>(call: () => T): T {
 async function opened(battle: BattleInfo = info()) {
     render(<BattleOverlayView />);
     const opening = run(() => overlay.open(battle));
-    await pass(750);
+    await pass(1600);
     await opening;
 }
 
@@ -244,7 +244,7 @@ describe("multiple choice", () => {
         ).toBeTruthy();
         // Your chip marks the option you picked.
         expect(button(/Plovdiv/).textContent).toBe("Y1. Plovdiv");
-        await pass(2200);
+        await pass(3500);
         await revealing;
     });
 
@@ -415,7 +415,7 @@ describe("tie-breaker", () => {
         ).toBeTruthy();
         expect(screen.getByText("No answer")).toBeTruthy();
         expect(screen.getByText("WINS")).toBeTruthy();
-        await pass(2600);
+        await pass(4500);
         await revealing;
     });
 });

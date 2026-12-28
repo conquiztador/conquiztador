@@ -23,11 +23,19 @@
    - Select Match Length (presets 3, 5, 7, or any custom whole number from 1 to 15).
    - Select power-ups: supply mode and which kinds are in play (§2.5).
    - Select Starting Placement Mode: **Random** or **Draft/Selected** (players pick their starting Capital region in turn order).
+   - Select the **question category**: any, or one of the five top categories (§3.6).
+   - Select **neutral forces**: on (default) or off.
    - Capitals may not border each other: at least one region must separate any two capitals.
 2. **Map Data:**
    - The map consists of interconnected nodes (regions/oblasts).
    - Each region must define an adjacency list (`neighbors: string[]`) to validate legal attacks.
    - Each player starts with **1 Capital territory** (3 HP/shields). All other territories start as **Neutral/Unoccupied** (1 HP).
+3. **Neutral forces off:**
+   - After every capital is placed, players claim one free region each in turn order, without fights. Any free region may be claimed, bordering or not.
+   - Claiming goes on in whole turns until fewer free regions remain than there are players, so everyone has the same number. Then round 1 starts.
+   - A left-over free region is taken without a battle by a player who borders it; it uses their turn.
+   - Claims and free captures earn no points and don't count towards power-ups.
+   - A claim uses the 20-second choice timer (§2.8). Bots (Medium, Hard) grow from their own land; Easy bots claim anywhere.
 
 ### 2.2 Turn & Round Structure
 
@@ -107,7 +115,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 2. **Access:** A room is either **open** (anyone can join) or **protected with a password** (joining requires the password). After 5 wrong passwords for a room, a player must wait up to a minute before trying again.
 3. **Joining:** Players join a room by taking a free seat that is open for players.
 4. **Room author (host):** The player who created the room controls it:
-   - **Settings:** map (§2.9), match length, placement mode, number of seats (2–5), power-ups (§2.5) and **question language** (all players in a room get questions from the same language pool; each player still sees the UI in their own language).
+   - **Settings:** map (§2.9), match length, placement mode, number of seats (2–5), question category, neutral forces (§2.1), power-ups (§2.5) and **question language** (all players in a room get questions from the same language pool; each player still sees the UI in their own language).
    - **Seats:** each seat is either **open for a player** or a **Bot** with its own difficulty (**Easy**, **Medium**, **Hard**). Turning an occupied seat into a bot removes that player from the seat.
 5. **Locking & start:** When every seat is filled (by a player or a bot), the author can **lock** the room. A short **5-second countdown** follows, then the match starts.
 6. **After the match:** the room reopens with the same seats, so the players can go again (the author locks it again). A seat whose player quit mid-match stays a bot.
@@ -135,7 +143,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 
 ### 2.8 Multiplayer Timing & Connection Rules
 
-- **Choice timer:** a human has 20 seconds to choose a capital (draft) or a target; when it expires the server picks one using the bot logic, so no player can stall a match. The HUD shows the seconds left.
+- **Choice timer:** a human has 20 seconds to choose a capital (draft), a region to claim (§2.1) or a target; when it expires the server picks one using the bot logic, so no player can stall a match. The HUD shows the seconds left.
 - **Answer timing:** response times are measured by the server, from when it sent the question to when the answer arrives (clients can't claim to be faster).
 - **Quitting:** a player who quits mid-match is replaced by a Medium bot immediately. If no humans are left, the match stops (points earned so far are still saved).
 - **Disconnects:** a player who disconnects mid-match has 60 seconds to reconnect (the client retries automatically and resumes the match where it is, including an open question). Meanwhile their questions time out unanswered. After that, a Medium bot takes over the seat for the rest of the match. On resume the server re-sends the open question with its **base** time left (possibly 0 while Extra Time still runs), then that player's power-up effects for it (50/50, Range Finder, Extra Time — the client adds the bonus once), and at their target prompt their Scout result for this turn.
@@ -174,7 +182,7 @@ When writing code, designing schemas, or implementing features for Conquiztador,
 - **Server-paced matches:** the game server drives the match and waits a fixed time for each step (`MATCH_TIMING` in `core/src/protocol.ts`): capital reveals, bot thinking, question reveals, battle results. The client plays the server's events in order, fitting each animation inside that time; if it falls behind (e.g. the tab was in the background) it skips animations to catch up. Change client animation lengths and `MATCH_TIMING` together.
 - **Protocol:** every WebSocket message is typed in `core/src/protocol.ts` and validated with zod on the server. Bump `PROTOCOL_VERSION` on incompatible changes.
 - **Explicit States:**
-  - `LOBBY` -> `CAPITAL_SELECTION` -> `TURN_SELECT_TARGET` -> `BATTLE_MCQ` -> `BATTLE_NUMERIC` -> `BATTLE_RESOLUTION` -> `ROUND_END` -> `GAME_OVER`
+  - `LOBBY` -> `CAPITAL_SELECTION` -> `TERRITORY_SELECTION` (neutral forces off) -> `TURN_SELECT_TARGET` -> `BATTLE_MCQ` -> `BATTLE_NUMERIC` -> `BATTLE_RESOLUTION` -> `ROUND_END` -> `GAME_OVER`
 
 ### 3.2 Map & Graph Integrity
 
@@ -220,6 +228,7 @@ Three processes (npm workspaces at the repo root: `core`, `app`, `server`; run `
 
 - **Categories form a tree** (`Category.parent`): History → Ancient History → Ancient Greece → Persian Wars. The five top categories are History, Geography, Science, Culture and Literature. Each language has its own copy of the tree.
 - **A question belongs to several categories** and to all their parents, so filtering by any level finds it. Its `main_category` is the top of its first tag. That's the only one the game shows (Scout, battle card): a narrower one could give away the answer.
+- **A match's category:** with one chosen, every question (multiple-choice and numeric) has it among its categories; otherwise questions come from all of them. Only top categories can be chosen, so each has enough questions.
 - The built-in set is in `backend/conquiztador/contrib/questions/fixtures`: the tree in `categories.txt`, and one question per line with both languages in `questions/<category>.jsonl`. Older questions are in `seed_questions.json`. The first option is the correct one. Never change or reuse an `id`. `seed_questions` loads everything and can be run again after any edit.
 - Tag a question with the narrowest categories that fit (1–6, the first inside its own top category); parents are added automatically. Every top category keeps at least 500 questions per language.
 - Write questions with one undisputed answer that won't change soon, and options that are clearly wrong. Numeric answers are whole numbers the number pad can type (up to 9 digits).

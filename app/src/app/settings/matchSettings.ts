@@ -8,6 +8,7 @@ import {
     PowerUpMode,
     PowerUpSettings,
     PowerUpSettingsSchema,
+    QuestionCategory,
     ROOM_ROUNDS,
     ROOM_SEATS_MAX,
     ROUNDS_MAX,
@@ -86,6 +87,8 @@ export interface LobbySettings {
     rounds: number;
     placement: "draft" | "random";
     powerUps: PowerUpSettings;
+    category: QuestionCategory;
+    neutralForces: boolean;
     /** The map to play in each historic mode (the classic mode has just one). */
     maps: Record<HistoricEra, MapId>;
 }
@@ -96,6 +99,8 @@ export const DEFAULT_LOBBY: LobbySettings = {
     rounds: DEFAULT_ROUNDS,
     placement: "draft",
     powerUps: ALL_POWER_UPS,
+    category: "any",
+    neutralForces: true,
     maps: {
         ancient: "mediterranean",
         medieval: "balkans",
@@ -133,6 +138,8 @@ export function sanitizeLobby(raw: unknown): LobbySettings {
             : DEFAULT_LOBBY.placement;
     const powerUps =
         "powerUps" in o ? sanitizePowerUps(o.powerUps) : ALL_POWER_UPS;
+    const category = QuestionCategory.safeParse(o.category).data ?? "any";
+    const neutralForces = o.neutralForces !== false;
     const saved = (o.maps ?? {}) as Record<string, unknown>;
     const maps = Object.fromEntries(
         HISTORIC_ERAS.map((era) => [
@@ -147,6 +154,8 @@ export function sanitizeLobby(raw: unknown): LobbySettings {
         rounds,
         placement,
         powerUps,
+        category,
+        neutralForces,
         maps,
     };
 }

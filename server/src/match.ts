@@ -2,6 +2,7 @@ import {
     BattleAids,
     DEFAULT_MAP,
     botChooseCapital,
+    botChooseClaim,
     botChooseFortify,
     botChooseTarget,
     DeckQuestionProvider,
@@ -55,7 +56,7 @@ type Pending =
           playerId: PlayerId;
           options: RegionId[];
           deadline: number;
-          prompt: "capital" | "target";
+          prompt: RegionPrompt;
           resolve: (regionId: RegionId | null) => void;
       }
     | {
@@ -69,6 +70,8 @@ type Pending =
           reschedule: () => void;
           resolve: () => void;
       };
+
+type RegionPrompt = Extract<MatchEvent, { kind: "prompt" }>["prompt"];
 
 /** Power-up news to everyone, before its state is attached. */
 type Announcement =
@@ -291,9 +294,12 @@ export class Match {
                 case GamePhase.CapitalSelection:
                     await this.chooseCapital();
                     break;
+                case GamePhase.TerritorySelection:
+                    await this.chooseClaim();
+                    break;
                 case GamePhase.TurnSelectTarget:
-                    await this.chooseTarget();
-                    await this.battle();
+                    // No battle if the region was free for the taking.
+                    if (await this.chooseTarget()) await this.battle();
                     break;
                 case GamePhase.BattleMcq:
                 case GamePhase.BattleNumeric:
@@ -343,7 +349,24 @@ export class Match {
         this.engine.selectCapital(player.id, region ?? botChooseCapital(this.rng, this.engine.getState()));
     }
 
-    private async chooseTarget() {
+    private async chooseClaim() {
+        const { id } = this.engine.activePlayer;
+        const chosen = await this.ask(id, "claim", this.engine.freeRegions());
+        // Read again: the player may have quit while choosing.
+        const { difficulty } = this.engine.activePlayer;
+        const region =
+            chosen ?? botChooseClaim(this.rng, this.engine.getState(), id, difficulty ?? Difficulty.Medium);
+        this.engine.claimTerritory(id, region);
+        await this.showClaim(id, region);
+    }
+
+    private async showClaim(playerId: PlayerId, regionId: RegionId) {
+        this.broadcast({ kind: "claimed", playerId, regionId, state: this.snapshot() });
+        await this.sleep(this.timing.claimMs);
+    }
+
+    /** Resolves true when the choice started a battle. */
+    private async chooseTarget(): Promise<boolean> {
         const player = this.engine.activePlayer;
         this.scouts.clear();
         this.broadcast({ kind: "turn", playerId: player.id });
@@ -365,8 +388,12 @@ export class Match {
         );
         this.broadcast({ kind: "target", playerId: player.id, targetId: target, auto });
         if (player.kind === "bot" || auto) await this.sleep(this.timing.botAttackMs);
+        const { territories, config } = this.engine.getState();
+        const free = !config.neutralForces && territories[target].ownerId === null;
         this.engine.selectTarget(player.id, target);
         this.scouts.clear();
+        if (free) await this.showClaim(player.id, target);
+        return !free;
     }
 
     /** Bots wall their capital when it's threatened (agents.md §2.5). */
@@ -552,7 +579,7 @@ export class Match {
     }
 
     /** Prompts a human to choose; null when their time ran out (or they left). */
-    private async ask(playerId: PlayerId, prompt: "capital" | "target", options: RegionId[]) {
+    private async ask(playerId: PlayerId, prompt: RegionPrompt, options: RegionId[]) {
         if (!this.isHuman(playerId)) return null;
         const timeMs = this.timing.choiceMs;
         this.hooks.send(playerId, { kind: "prompt", prompt, options, timeMs });

@@ -145,6 +145,49 @@ export const sfx = {
         noise(0.5, 0.6);
         play([{ freq: 110, to: 55, dur: 0.4, wave: "sine", gain: 0.6 }]);
     },
+    /** War drums and a horn: an army is on the move. */
+    attack: () => {
+        noise(0.18, 0.7);
+        noise(0.18, 0.7, 0.22);
+        play([
+            { freq: 147, dur: 0.2, wave: "sawtooth", gain: 0.22 },
+            { freq: 220, at: 0.22, dur: 0.6, wave: "sawtooth", gain: 0.22 },
+        ]);
+    },
+    /** A drum roll that rises into the deciding question. */
+    tieBreaker: () => {
+        for (let i = 0; i < 12; i++) noise(0.08, 0.2 + i * 0.03, i * 0.09);
+        play([
+            { freq: 220, to: 880, dur: 1.1, wave: "sawtooth", gain: 0.12 },
+            { freq: 880, at: 1.12, dur: 0.5, wave: "square", gain: 0.2 },
+        ]);
+    },
+    /** A blow glancing off a shield. */
+    defended: () => {
+        noise(0.15, 0.5);
+        play([
+            { freq: 1319, dur: 0.5, wave: "triangle", gain: 0.25 },
+            { freq: 1865, dur: 0.35, wave: "sine", gain: 0.2 },
+            { freq: 659, at: 0.3, dur: 0.6, wave: "triangle", gain: 0.3 },
+        ]);
+    },
+    /** A capital falls: a crash, then a fanfare. */
+    capitalFall: () => {
+        noise(0.8, 0.7);
+        play(arpeggio(262, 0.16).map((n) => ({ ...n, at: n.at + 0.35 })));
+    },
+    /** You're being waited for. */
+    yourMove: () =>
+        play([
+            { freq: 659, dur: 0.12, gain: 0.3 },
+            { freq: 988, at: 0.12, dur: 0.3, gain: 0.3 },
+        ]),
+    newRound: () =>
+        play([
+            { freq: 392, dur: 0.2, wave: "square", gain: 0.18 },
+            { freq: 392, at: 0.24, dur: 0.12, wave: "square", gain: 0.18 },
+            { freq: 587, at: 0.4, dur: 0.6, wave: "square", gain: 0.18 },
+        ]),
     victory: () =>
         play([
             ...arpeggio(523, 0.12),

@@ -1,4 +1,4 @@
-import { McqQuestion, NumericQuestion, PublicUser, QuestionDeck, QuestionLanguage } from "@conquiztador/core";
+import { McqQuestion, NumericQuestion, PublicUser, QuestionCategory, QuestionDeck, QuestionLanguage } from "@conquiztador/core";
 import { z } from "zod";
 
 /** Shape of Django's `GET /api/users/me/`. */
@@ -35,7 +35,7 @@ export interface DjangoClient {
     /** The user a REST token belongs to, or null if the token is invalid. */
     me(token: string): Promise<PublicUser | null>;
     /** A match's questions, with solutions. Throws NoQuestionsError if empty. */
-    deck(language: QuestionLanguage): Promise<QuestionDeck>;
+    deck(language: QuestionLanguage, category: QuestionCategory): Promise<QuestionDeck>;
     /** Saves a match's points; returns the new balances by user uuid. */
     award(matchId: string, players: AwardPlayer[]): Promise<Record<string, number>>;
 }
@@ -67,9 +67,10 @@ export class HttpDjangoClient implements DjangoClient {
         return { uuid: body.uuid, displayName: body.display_name, points: body.points };
     }
 
-    async deck(language: QuestionLanguage): Promise<QuestionDeck> {
+    async deck(language: QuestionLanguage, category: QuestionCategory): Promise<QuestionDeck> {
         const fetchKind = async (kind: DeckQuestion["kind"]) => {
             const params = new URLSearchParams({ language, kind, count: String(DECK_SIZE) });
+            if (category !== "any") params.set("category", category);
             const response = await this.fetch(`/api/questions/deck/?${params}`, {
                 headers: { ...this.serverHeaders(), Accept: "application/json" },
             });

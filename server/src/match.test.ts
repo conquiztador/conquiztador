@@ -192,7 +192,7 @@ describe("matches", () => {
         const { lobby, awards, human } = setup();
         const alice = human("alice");
         const bob = human("bob");
-        const settings: RoomSettings = { map: "bulgaria", rounds: 3, placement: "random", seats: 2, language: "en", powerUps: ALL_POWER_UPS };
+        const settings: RoomSettings = { map: "bulgaria", rounds: 3, placement: "random", seats: 2, language: "en", category: "any", neutralForces: true, powerUps: ALL_POWER_UPS };
         const room = await lobby.create(alice, { name: "r", settings });
         await lobby.join(bob, room.id);
         lobby.lock(alice);
@@ -636,6 +636,43 @@ describe("maps", () => {
         assert.equal(started?.kind === "started" && started.map, "britishIsles");
         assert.ok("wessex" in over.state.territories);
         assert.ok(!("sofia-city" in over.state.territories));
+    });
+});
+
+describe("category and neutral forces", () => {
+    it("asks for the chosen category", async () => {
+        const asked: string[] = [];
+        const lobby: Lobby = new Lobby({
+            matchTiming: FAST,
+            django: {
+                deck: async (language, category) => {
+                    asked.push(`${language}/${category}`);
+                    return DECK;
+                },
+                award: async () => ({}),
+            },
+        });
+        const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0 }, (me) => lobby.matchOf(me));
+        lobby.connect(alice);
+        await lobby.startSolo(alice, { rounds: 1, placement: "random", language: "bg", category: "science", bots: [Difficulty.Easy] });
+        await until(() => asked.length > 0);
+        lobby.leave(alice);
+        assert.deepEqual(asked, ["bg/science"]);
+    });
+
+    it("shares out the map before the first battle", async () => {
+        const { lobby, human } = setup();
+        const alice = human("alice");
+        await lobby.startSolo(alice, { rounds: 1, placement: "draft", language: "en", neutralForces: false, bots: [Difficulty.Medium] });
+        const over = await alice.done();
+
+        const firstBattle = alice.events.findIndex((e) => e.kind === "battle");
+        const claims = alice.events.slice(0, firstBattle).filter((e) => e.kind === "claimed");
+        // 28 regions, 2 capitals: 13 claims each.
+        assert.equal(claims.length, 26);
+        assert.equal(alice.events.filter((e) => e.kind === "prompt" && e.prompt === "claim").length, 13);
+        assert.ok(alice.events.every((e) => e.kind !== "battle" || e.defenderId !== null));
+        assert.ok(Object.values(over.state.territories).every((t) => t.ownerId !== null));
     });
 });
 

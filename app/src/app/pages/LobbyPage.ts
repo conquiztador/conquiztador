@@ -50,6 +50,8 @@ export class LobbyPage extends Page {
             placement: s.placement,
             language: language(),
             powerUps: s.powerUps,
+            category: s.category,
+            neutralForces: s.neutralForces,
             bots: Array.from({ length: s.opponents }, () => s.difficulty),
         });
     }

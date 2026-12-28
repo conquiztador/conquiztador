@@ -94,6 +94,8 @@ describe("sanitizeLobby", () => {
             rounds: 7,
             placement: "random",
             powerUps: ALL_POWER_UPS,
+            category: "any",
+            neutralForces: true,
             maps: {
                 ancient: "mediterranean",
                 medieval: "balkans",

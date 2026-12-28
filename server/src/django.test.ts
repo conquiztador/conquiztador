@@ -83,7 +83,7 @@ describe("HttpDjangoClient.deck", () => {
                           ]),
                       ],
         }));
-        const deck = await client().deck("bg");
+        const deck = await client().deck("bg", "any");
         assert.deepEqual(deck.mcq, [
             { id: "m1", text: "Q m1", category: "History", options: ["a", "b"], correctIndex: 1 },
         ]);
@@ -114,7 +114,7 @@ describe("HttpDjangoClient.deck", () => {
                           ]),
                           ],
         }));
-        const deck = await client().deck("en");
+        const deck = await client().deck("en", "any");
         assert.deepEqual(deck.mcq.map((q) => q.id), ["good"]);
         assert.deepEqual(deck.numeric.map((q) => q.id), ["ok"]);
     });
@@ -123,12 +123,25 @@ describe("HttpDjangoClient.deck", () => {
         stubFetch((url) => ({
             body: url.searchParams.get("kind") === "numeric" ? [] : [mcq("m", [{ text: "a", is_correct: true }, { text: "b", is_correct: false }])],
         }));
-        await assert.rejects(client().deck("en"), NoQuestionsError);
+        await assert.rejects(client().deck("en", "any"), NoQuestionsError);
     });
 
     it("throws on an HTTP error", async () => {
         stubFetch(() => ({ status: 403 }));
-        await assert.rejects(client().deck("en"), /403/);
+        await assert.rejects(client().deck("en", "any"), /403/);
+    });
+});
+
+describe("HttpDjangoClient.deck category", () => {
+    it("is sent only when one is chosen", async () => {
+        const asked: (string | null)[] = [];
+        stubFetch((url) => {
+            asked.push(url.searchParams.get("category"));
+            return { body: [] };
+        });
+        await assert.rejects(client().deck("en", "history"), NoQuestionsError);
+        await assert.rejects(client().deck("en", "any"), NoQuestionsError);
+        assert.deepEqual(asked, ["history", "history", null, null]);
     });
 });
 
@@ -157,7 +170,7 @@ describe("HttpDjangoClient timeouts", () => {
         const django = new HttpDjangoClient(`http://127.0.0.1:${port}`, "secret", 30);
         try {
             await assert.rejects(django.me("t"), { name: "TimeoutError" });
-            await assert.rejects(django.deck("en"), { name: "TimeoutError" });
+            await assert.rejects(django.deck("en", "any"), { name: "TimeoutError" });
             await assert.rejects(django.award("m", []), { name: "TimeoutError" });
         } finally {
             slow.closeAllConnections();

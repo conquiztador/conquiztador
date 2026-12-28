@@ -58,6 +58,7 @@ export const DEFAULT_CONFIG: Omit<GameConfig, "players"> = {
     placement: "random",
     onCapitalCaptured: "transfer",
     neutralDifficulty: Difficulty.Medium,
+    neutralForces: true,
     timeLimitMs: 15000,
     rotateTurnOrder: true,
     powerUps: NO_POWER_UPS,
@@ -220,7 +221,7 @@ export class GameEngine {
                 );
                 this.state.turnIndex++;
             }
-            this.beginRound();
+            this.afterCapitals();
         } else {
             this.state.phase = GamePhase.CapitalSelection;
             this.autoDraftBots();
@@ -262,7 +263,46 @@ export class GameEngine {
             );
             this.state.turnIndex++;
         }
-        this.beginRound();
+        this.afterCapitals();
+    }
+
+    private afterCapitals() {
+        if (this.state.config.neutralForces) return this.beginRound();
+        this.state.phase = GamePhase.TerritorySelection;
+        this.state.turnIndex = 0;
+        this.endClaimsIfShort();
+    }
+
+    /** Regions nobody owns. */
+    freeRegions(): RegionId[] {
+        return Object.values(this.state.territories)
+            .filter((t) => t.ownerId === null)
+            .map((t) => t.regionId);
+    }
+
+    /** Takes a free region while the map is being shared out. */
+    claimTerritory(playerId: PlayerId, regionId: RegionId): void {
+        this.expectPhase(GamePhase.TerritorySelection);
+        this.expectActive(playerId);
+        const t = this.state.territories[regionId];
+        if (!t) throw new GameRuleError(`Unknown region ${regionId}`);
+        if (t.ownerId !== null) throw new GameRuleError("Region already taken");
+        t.ownerId = playerId;
+        this.state.turnIndex =
+            (this.state.turnIndex + 1) % this.state.turnOrder.length;
+        this.endClaimsIfShort();
+    }
+
+    /**
+     * Claiming goes on in whole turns of the table, so everyone ends with the
+     * same number: it stops when there isn't one region left for each player.
+     */
+    private endClaimsIfShort() {
+        if (
+            this.state.turnIndex === 0 &&
+            this.freeRegions().length < this.state.turnOrder.length
+        )
+            this.beginRound();
     }
 
     // ---------------------------------------------------------------- turns
@@ -292,6 +332,12 @@ export class GameEngine {
         this.expectActive(playerId);
         if (!isAttackable(this.state, playerId, targetId)) {
             throw new GameRuleError(`${targetId} is not attackable`);
+        }
+        const target = this.state.territories[targetId];
+        // Without neutral forces there's nobody to fight for a free region.
+        if (!this.state.config.neutralForces && target.ownerId === null) {
+            target.ownerId = playerId;
+            return this.advanceTurn();
         }
         this.startBattle(playerId, targetId, 1);
     }

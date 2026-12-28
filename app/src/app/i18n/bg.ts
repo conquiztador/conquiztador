@@ -206,6 +206,23 @@ export const bg: Messages = {
         powerUps: "Бонуси",
         powerUpKinds: "Бонуси в играта",
         needKind: "Избери поне един бонус.",
+        category: "Въпроси",
+        categories: {
+            any: "Всички теми",
+            history: "История",
+            geography: "География",
+            science: "Наука",
+            culture: "Култура",
+            literature: "Литература",
+        },
+        neutralForces: "Неутрални сили",
+        on: "Включени",
+        off: "Изключени",
+        neutralsOn:
+            "Свободните области се бранят: отговорете, за да ги вземете.",
+        neutralsOff:
+            "Преди първия кръг се редувате да заемате области. Останалите се вземат без бой.",
+        noNeutrals: "Без неутрални сили",
     },
 
     powerUps: {
@@ -279,6 +296,10 @@ export const bg: Messages = {
         choseCapital: (name: string, region: string) =>
             `${name} избра ${region}`,
         chooseCapital: "Избери столица",
+        chooseClaim: "Ваш ред — заемете област",
+        claiming: (name: string) => `${name} заема област…`,
+        claimed: (who: Who, region: string) =>
+            who.you ? `Заехте ${region}` : `${who.name} зае ${region}`,
         yourTurn: "Твой ред — избери област за нападение",
         choosingTarget: (name: string) => `${name} избира цел…`,
         attacks: (who: Who, region: string) =>

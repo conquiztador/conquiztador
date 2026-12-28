@@ -125,7 +125,7 @@ export class BattleOverlay {
         }));
         sfx.battleStart();
         // The first battle opens with the two sides clashing.
-        await wait(info.chainIndex === 1 ? 750 : 250);
+        await wait(info.chainIndex === 1 ? 1600 : 250);
     }
 
     close() {
@@ -177,7 +177,7 @@ export class BattleOverlay {
         else if (answers[this.humanSide]?.optionIndex === correctIndex)
             sfx.correct();
         else sfx.wrong();
-        await wait(2200);
+        await wait(3500);
     }
 
     askNumeric(
@@ -206,7 +206,7 @@ export class BattleOverlay {
         if (!this.humanSide) sfx.reveal();
         else if (winner === this.humanSide) sfx.correct();
         else sfx.wrong();
-        await wait(2600);
+        await wait(4500);
     }
 
     /**
