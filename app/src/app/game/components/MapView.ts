@@ -435,8 +435,11 @@ export class MapView extends PIXI.Container {
     private placeName({ id, name, centroid }: RegionView) {
         const text = regionName(id);
         const generated = !!this.gameMap.labels[id];
-        name.text =
-            generated && this.labelScale > 1 ? text.replace(/ /g, "\n") : text;
+        name.text = this.gameMap.unnamed
+            ? ""
+            : generated && this.labelScale > 1
+            ? text.replace(/ /g, "\n")
+            : text;
 
         const t = this.state?.territories[id];
         const badge = !generated || t?.isCapital || t?.walled;

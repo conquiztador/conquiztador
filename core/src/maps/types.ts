@@ -15,6 +15,8 @@ export interface MapSource {
     labels: Partial<Record<RegionId, number[]>>;
     /** Sea routes between regions, drawn as lines: [x0, y0, x1, y1]. */
     crossings: number[][];
+    /** The regions have no names to show on the map. */
+    unnamed?: boolean;
 }
 
 export interface GameMap extends Omit<MapSource, "neighbors"> {

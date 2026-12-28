@@ -6,6 +6,7 @@ import type {
 } from "@conquiztador/core";
 
 import { historicRegions } from "./historicRegions";
+import { unnamedRegions } from "./unnamedRegions";
 
 /**
  * English UI text. This file defines the shape of `Messages`; every other
@@ -72,6 +73,7 @@ export const en = {
         },
         maps: {
             bulgaria: "Bulgaria",
+            bulgariaSmall: "Small Bulgaria",
             balkans: "The Balkans",
             europe: "Europe",
             britishIsles: "British Isles",
@@ -87,6 +89,8 @@ export const en = {
         } as Record<MapId, string>,
         mapDetails: {
             bulgaria: (n: number) => `${n} provinces.`,
+            bulgariaSmall: (n: number) =>
+                `${n} large regions, for a quicker match.`,
             balkans: (n: number) =>
                 `${n} lands of tsars, despots and emperors, from Croatia to Constantinople.`,
             europe: (n: number) =>
@@ -438,6 +442,7 @@ export const en = {
         "sofia-city": "Sofia City",
         "sofia-province": "Sofia Province",
         ...historicRegions("en"),
+        ...unnamedRegions("bulgariaSmall", "the region"),
     } as Record<string, string>,
 
     /** Replaces the messages above while playing in a historic mode. */

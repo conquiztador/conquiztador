@@ -84,17 +84,15 @@ function LobbyForm({ era }: { era: MapEra }) {
                     <p className="lobby-intro">{m.modes.details[era]}</p>
                 )}
                 <div className="settings">
-                    {era !== "modern" && (
-                        <MapField
-                            era={era}
-                            map={settings.maps[era]}
-                            onChange={(map) =>
-                                update({
-                                    maps: { ...settings.maps, [era]: map },
-                                })
-                            }
-                        />
-                    )}
+                    <MapField
+                        era={era}
+                        map={settings.maps[era]}
+                        onChange={(map) =>
+                            update({
+                                maps: { ...settings.maps, [era]: map },
+                            })
+                        }
+                    />
                     <CategoryField
                         category={settings.category}
                         onChange={(category) => update({ category })}

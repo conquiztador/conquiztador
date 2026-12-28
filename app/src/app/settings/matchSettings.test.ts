@@ -97,6 +97,7 @@ describe("sanitizeLobby", () => {
             category: "any",
             neutralForces: true,
             maps: {
+                modern: "bulgaria",
                 ancient: "mediterranean",
                 medieval: "balkans",
                 worldWar1: "europe1914",

@@ -1,5 +1,6 @@
 import type { Messages, Who } from "./en";
 import { historicRegions } from "./historicRegions";
+import { unnamedRegions } from "./unnamedRegions";
 
 /** Bulgarian UI text. Addresses the player informally (ти). */
 
@@ -53,6 +54,7 @@ export const bg: Messages = {
         },
         maps: {
             bulgaria: "България",
+            bulgariaSmall: "Малка България",
             balkans: "Балканите",
             europe: "Европа",
             britishIsles: "Британски острови",
@@ -68,6 +70,8 @@ export const bg: Messages = {
         },
         mapDetails: {
             bulgaria: (n: number) => `${n} области.`,
+            bulgariaSmall: (n: number) =>
+                `${n} големи области, за по-бърза игра.`,
             balkans: (n: number) =>
                 `${n} земи на царе, деспоти и императори, от Хърватия до Константинопол.`,
             europe: (n: number) =>
@@ -417,6 +421,7 @@ export const bg: Messages = {
         "sofia-city": "София-град",
         "sofia-province": "Софийска област",
         ...historicRegions("bg"),
+        ...unnamedRegions("bulgariaSmall", "областта"),
     },
 
     eras: {

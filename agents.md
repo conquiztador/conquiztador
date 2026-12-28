@@ -159,12 +159,13 @@ The room setting `map` picks the map, and every map belongs to an **era**, which
 
 | Mode (era) | Maps |
 | --- | --- |
-| Classic (`modern`) | `bulgaria` (28 provinces) |
+| Classic (`modern`) | `bulgaria` (28 provinces), `bulgariaSmall` (15 unnamed regions) |
 | Medieval (`medieval`) | `balkans` (32), `europe` (40), `britishIsles` (33), `iberia` (22) |
 | Ancient (`ancient`) | `mediterranean` (41), `greece` (42), `nearEast` (40), `punicWars` (41) |
 | World War I (`worldWar1`) | `europe1914` (46), `westernFront` (38), `balkanFront` (45), `ottomanFronts` (42) |
 
 - The main menu has one button per mode with a one-line description; the lobby and room settings explain the chosen mode and map in a few words.
+- `bulgariaSmall` groups neighbouring provinces and shows no names (messages say "the region"); edit the groups in `app/scripts/gen_bulgaria_small.py` and rerun it.
 - Historic regions are unions of modern provinces, so their borders are approximate and don't claim to show one exact year.
 - Some regions border each other **across the sea** (drawn as dashed lines); those attacks work like any other.
 - Each historic mode has its own wording (medieval: capital → throne, round → campaign; ancient: capital → citadel, round → year; World War I: capital → headquarters, round → offensive), palette, fonts and battle / victory screens.

@@ -173,10 +173,17 @@ describe("LobbyView", () => {
         });
     });
 
-    it("has no map choice in the classic mode", () => {
+    it("offers the small map in the classic mode", () => {
         open();
 
-        expect(screen.queryByText("Map")).toBeNull();
+        fireEvent.click(button("Small Bulgaria"));
+        fireEvent.click(button("Start"));
+
+        expect(onStart).toHaveBeenCalledWith(
+            expect.objectContaining({
+                maps: { ...DEFAULT_LOBBY.maps, modern: "bulgariaSmall" },
+            })
+        );
     });
 
     it("goes back", () => {
