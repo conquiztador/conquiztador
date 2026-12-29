@@ -125,7 +125,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 
 ### 2.7 Points & Rewards
 
-- **Accounts:** Multiplayer and single-player both require a logged-in account. Single-player is a private room with bots only, run by the game server like any other match, so its points can't be faked. Email case never matters. Passwords must pass Django's validators (at least 8 characters, not common, not all digits, not like the email). After 10 wrong passwords in a minute, logins to that account are refused until the minute is over.
+- **Accounts:** Multiplayer and single-player both require a logged-in account. Single-player is a private room with bots only, run by the game server like any other match, so its points can't be faked. Email case never matters. Passwords must pass Django's validators (at least 8 characters, not common, not all digits, not like the email). After 10 wrong passwords in a minute, logins to that account are refused until the minute is over. Registration and password reset ask for the password twice (checked in the client). A new account can't log in until the emailed link is opened; logging in with the right password sends it again. A password reset link also confirms the address and ends the account's other logins. Both links last 3 days, work once, and are sent at most once a minute. A reset request gets the same answer whether or not the account exists.
 - **Point values** (human players only; bots earn nothing):
 
   | Event | Points |

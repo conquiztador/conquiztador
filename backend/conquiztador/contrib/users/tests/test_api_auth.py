@@ -122,6 +122,7 @@ class RegistrationTestCase(APITestCase, TestMixin):
         self.assertEqual(again.status_code, 400)
         self.assertIn("email", again.json())
 
+        User.objects.update(email_confirmed=True)
         login = self.client.post(
             "/api/token/",
             data={"email": "iVan@example.com", "password": GOOD},

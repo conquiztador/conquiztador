@@ -259,15 +259,38 @@ describe("accounts", () => {
         expect(notice()).toBe(message);
     });
 
-    it("registers, logs in and connects", async () => {
+    it("registers, then asks to check the email", async () => {
         post.mockResolvedValueOnce({ data: {} });
-        post.mockResolvedValueOnce({ data: { token: "fresh" } });
         gameClient.open();
+        gameClient.showRegister();
 
         await gameClient.register("a@example.com", "pw", "");
 
-        expect(state().screen).toBe("rooms");
-        expect(FakeSocket.all).toHaveLength(1);
+        expect(state().screen).toBe("login");
+        expect(notice()).toBe(en.account.checkEmail("a@example.com"));
+        expect(FakeSocket.all).toHaveLength(0);
+    });
+
+    it("confirms the email from a link", async () => {
+        post.mockResolvedValueOnce({ data: {} });
+
+        await gameClient.openLink({ kind: "confirm", uid: "MQ", token: "t" });
+
+        expect(state()).toMatchObject({ screen: "login", busy: false });
+        expect(notice()).toBe(en.account.confirmed);
+    });
+
+    it("sets a new password from a link, logging out", async () => {
+        localStorage.setItem(TOKEN_KEY, "old");
+        post.mockResolvedValueOnce({ data: {} });
+        await gameClient.openLink({ kind: "reset", uid: "MQ", token: "t" });
+        expect(state().screen).toBe("reset");
+
+        await gameClient.resetPassword("new-password");
+
+        expect(state().screen).toBe("login");
+        expect(notice()).toBe(en.account.passwordChanged);
+        expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
     });
 
     it("switches between the login and register forms, clearing notices", async () => {

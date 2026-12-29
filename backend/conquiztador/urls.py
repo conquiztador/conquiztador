@@ -21,7 +21,10 @@ from rest_framework.routers import DefaultRouter
 from conquiztador.contrib.points.views import PointsViewSet
 from conquiztador.contrib.questions.views import (CategoryViewSet,
                                                   QuestionViewSet)
-from conquiztador.contrib.users.views import ObtainAuthToken, UserViewSet
+from conquiztador.contrib.users.views import (ConfirmEmailView,
+                                              ObtainAuthToken,
+                                              PasswordResetConfirmView,
+                                              PasswordResetView, UserViewSet)
 
 router = DefaultRouter()
 router.register(r"users", UserViewSet, basename="user")
@@ -35,6 +38,9 @@ urlpatterns = [
     path("api/", include(router.urls)),
     path("api/auth/", include("rest_framework.urls")),
     path("api/token/", ObtainAuthToken.as_view()),
+    path("api/confirm-email/", ConfirmEmailView.as_view()),
+    path("api/password-reset/", PasswordResetView.as_view()),
+    path("api/password-reset/confirm/", PasswordResetConfirmView.as_view()),
 ]
 
 if settings.DEBUG:

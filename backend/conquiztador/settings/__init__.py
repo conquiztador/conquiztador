@@ -26,6 +26,7 @@ include(
     "components/templates.py",
     "components/rest_framework.py",
     "components/game_server.py",
+    "components/email.py",
     "environments/{0}.py".format(ENV),
     optional("environments/local.py"),
 )

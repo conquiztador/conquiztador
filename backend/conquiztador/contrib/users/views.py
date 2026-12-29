@@ -6,9 +6,13 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.authtoken import views as authtoken_views
 from rest_framework.exceptions import NotFound
+from rest_framework.authtoken.models import Token
+from rest_framework.views import APIView
 
 from . import permissions as custom_permissions
 from . import serializers
+from .backends import forget_failed_logins
+from .emails import send_password_reset
 
 UserModel = get_user_model()
 
@@ -66,3 +70,51 @@ class UserViewSet(viewsets.ModelViewSet):
 
 class ObtainAuthToken(authtoken_views.ObtainAuthToken):
     serializer_class = serializers.AuthTokenSerializer
+
+
+class AnonymousPostView(APIView):
+    """For people who can't log in; the emailed token is the credential."""
+
+    authentication_classes = ()
+    permission_classes = ()
+    serializer_class = None
+
+    def post(self, request):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform(serializer.validated_data)
+        return Response(status=204)
+
+
+class ConfirmEmailView(AnonymousPostView):
+    serializer_class = serializers.ConfirmEmailSerializer
+
+    def perform(self, data):
+        data["user"].email_confirmed = True
+        data["user"].save(update_fields=["email_confirmed"])
+
+
+class PasswordResetView(AnonymousPostView):
+    serializer_class = serializers.PasswordResetSerializer
+
+    def perform(self, data):
+        # The same answer either way, so it doesn't reveal who has an account.
+        user = UserModel.objects.filter(
+            email=data["email"].lower(), is_active=True
+        ).first()
+        if user is not None:
+            send_password_reset(user, self.request.data.get("language"))
+
+
+class PasswordResetConfirmView(AnonymousPostView):
+    serializer_class = serializers.PasswordResetConfirmSerializer
+
+    def perform(self, data):
+        user = data["user"]
+        user.set_password(data["password"])
+        # The link arrived by email, so the address is theirs.
+        user.email_confirmed = True
+        user.save(update_fields=["password", "email_confirmed"])
+        # Whoever was logged in with the old password has to log in again.
+        Token.objects.filter(user=user).delete()
+        forget_failed_logins(user.email)

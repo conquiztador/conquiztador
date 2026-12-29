@@ -137,6 +137,25 @@ export const en = {
         loggedInAs: (name: string) => `Logged in as ${name}`,
         points: (n: string) => `${n} points`,
         back: "Back",
+        repeatPassword: "Repeat password",
+        passwordMismatch: "The passwords don't match.",
+        checkEmail: (email: string) =>
+            `We sent a link to ${email}. Open it to confirm your account.`,
+        unconfirmed:
+            "Confirm your email first. Check your inbox for the link we sent.",
+        confirmed: "Your email is confirmed. You can log in now.",
+        confirmFailed:
+            "That link is invalid or already used. Log in to get a new one if you still need it.",
+        forgotPassword: "Forgot your password?",
+        resetPassword: "Reset password",
+        sendLink: "Email me a link",
+        resetSent: "If that email has an account, we sent it a link.",
+        newPassword: "New password",
+        changePassword: "Change password",
+        passwordChanged: "Password changed. You can log in now.",
+        resetFailed: "That link is invalid or has expired. Ask for a new one.",
+        newLink: "Get a new link",
+        backToLogin: "Back to log in",
     },
 
     rooms: {

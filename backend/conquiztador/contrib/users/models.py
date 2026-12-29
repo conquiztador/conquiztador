@@ -35,6 +35,9 @@ class User(AbstractUser):
         ),
     )
 
+    # False only between signing up and following the emailed link.
+    email_confirmed = models.BooleanField(_("Email confirmed"), default=True)
+
     objects = UserManager()
 
     USERNAME_FIELD = "email"

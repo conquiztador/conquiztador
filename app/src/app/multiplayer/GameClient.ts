@@ -16,13 +16,20 @@ import {
 import { environment } from "src/environments/environment";
 import { Messages, setLocalPlayerId } from "app/i18n";
 import {
+    confirmEmail,
+    EmailLink,
+    EmailUnconfirmedError,
+    InvalidLinkError,
     login,
     LoginFailedError,
     logout,
     register,
     RegisterFailedError,
+    requestPasswordReset,
+    resetPassword,
     savedToken,
     TooManyLoginsError,
+    WeakPasswordError,
 } from "app/services/AuthService";
 import { createStore } from "app/ui/store";
 
@@ -43,7 +50,7 @@ const HEARTBEAT_MS = 10_000;
 type Text = (m: Messages) => string;
 
 /**
- * - login/register: account forms
+ * - login/register/forgot/reset: account forms
  * - rooms/room: multiplayer room list and room
  * - solo: waiting for a single-player match to start
  * - match: a match is on screen (the PIXI pages take over)
@@ -52,6 +59,8 @@ export type Screen =
     | "closed"
     | "login"
     | "register"
+    | "forgot"
+    | "reset"
     | "rooms"
     | "room"
     | "solo"
@@ -72,7 +81,7 @@ export interface MultiplayerState {
     lost: Text | null;
     /** Trying to get back into a running match or room. */
     reconnecting: boolean;
-    /** A login/register request is in flight. */
+    /** An account request is in flight. */
     busy: boolean;
 }
 
@@ -109,6 +118,8 @@ function gameServerUrl(): string {
 class GameClient {
     private socket: WebSocket | null = null;
     private pendingSolo: SoloSettings | null = null;
+    /** The emailed reset link being used. */
+    private resetLink: EmailLink | null = null;
     /** When to give up reconnecting; null while connected. */
     private reconnectUntil: number | null = null;
     private heartbeat: ReturnType<typeof setInterval> | null = null;
@@ -176,6 +187,8 @@ class GameClient {
             (e) =>
                 e instanceof LoginFailedError
                     ? (m) => m.account.loginFailed
+                    : e instanceof EmailUnconfirmedError
+                    ? (m) => m.account.unconfirmed
                     : e instanceof TooManyLoginsError
                     ? (m) => m.account.tooManyLogins
                     : null
@@ -187,8 +200,14 @@ class GameClient {
         password: string,
         username: string
     ): Promise<void> {
-        await this.authenticate(
-            () => register(email, password, username),
+        await this.submit(
+            async () => {
+                await register(email, password, username);
+                patch({
+                    screen: "login",
+                    notice: (m) => m.account.checkEmail(email),
+                });
+            },
             (e) => {
                 if (!(e instanceof RegisterFailedError)) return null;
                 const first = e.problems[0];
@@ -198,6 +217,60 @@ class GameClient {
                     ? (m) => m.account.passwordProblem
                     : (m) => m.account.emailProblem;
             }
+        );
+    }
+
+    showForgotPassword(): void {
+        patch({ screen: "forgot", notice: null });
+    }
+
+    async requestPasswordReset(email: string): Promise<void> {
+        await this.submit(async () => {
+            await requestPasswordReset(email);
+            patch({ screen: "login", notice: (m) => m.account.resetSent });
+        });
+    }
+
+    /** The game was opened from a link in an account email. */
+    async openLink(link: EmailLink): Promise<void> {
+        this.disconnect();
+        if (link.kind === "reset") {
+            this.resetLink = link;
+            patch({ ...INITIAL, screen: "reset" });
+            return;
+        }
+        patch({ ...INITIAL, screen: "login" });
+        await this.submit(
+            async () => {
+                await confirmEmail(link);
+                patch({ notice: (m) => m.account.confirmed });
+            },
+            (e) =>
+                e instanceof InvalidLinkError
+                    ? (m) => m.account.confirmFailed
+                    : null
+        );
+    }
+
+    async resetPassword(password: string): Promise<void> {
+        const link = this.resetLink;
+        if (!link) return;
+        await this.submit(
+            async () => {
+                await resetPassword(link, password);
+                // The server dropped the old token.
+                logout();
+                patch({
+                    screen: "login",
+                    notice: (m) => m.account.passwordChanged,
+                });
+            },
+            (e) =>
+                e instanceof WeakPasswordError
+                    ? (m) => m.account.passwordProblem
+                    : e instanceof InvalidLinkError
+                    ? (m) => m.account.resetFailed
+                    : null
         );
     }
 
@@ -310,12 +383,23 @@ class GameClient {
         request: () => Promise<string>,
         explain: (e: unknown) => Text | null
     ) {
-        patch({ busy: true, notice: null });
-        try {
+        await this.submit(async () => {
             const token = await request();
             const solo = multiplayerStore.get().mode === "solo";
-            patch({ busy: false, screen: solo ? "solo" : "rooms" });
+            patch({ screen: solo ? "solo" : "rooms" });
             this.connect(token);
+        }, explain);
+    }
+
+    /** Runs an account request, showing why if it fails. */
+    private async submit(
+        request: () => Promise<void>,
+        explain: (e: unknown) => Text | null = () => null
+    ) {
+        patch({ busy: true, notice: null });
+        try {
+            await request();
+            patch({ busy: false });
         } catch (e) {
             console.error(e);
             patch({

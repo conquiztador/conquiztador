@@ -1,10 +1,14 @@
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.utils.http import urlsafe_base64_decode
 from django.utils.translation import gettext_lazy as _
 from rest_framework import exceptions, serializers
 
 from .backends import too_many_logins
+from .emails import send_confirmation
+from .tokens import confirmation_token_generator
 
 UserModel = get_user_model()
 
@@ -36,12 +40,13 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
 
     def create(self, validated_data):
         password = validated_data.pop("password", None)
-        instance = self.Meta.model(**validated_data)
+        instance = self.Meta.model(**validated_data, email_confirmed=False)
 
         if password is not None:
             instance.set_password(password)
 
         instance.save()
+        send_confirmation(instance, self.context["request"].data.get("language"))
         return instance
 
 
@@ -124,5 +129,53 @@ class AuthTokenSerializer(serializers.Serializer):
             msg = _('Must include "username" and "password".')
             raise serializers.ValidationError(msg, code="authorization")
 
+        # Only told to someone who knows the password.
+        if not user.email_confirmed:
+            send_confirmation(user, self.initial_data.get("language"))
+            raise serializers.ValidationError(
+                {"email_unconfirmed": [_("Confirm your email address first.")]}
+            )
+
         attrs["user"] = user
+        return attrs
+
+
+class EmailLinkSerializer(serializers.Serializer):
+    """The `uid` and `token` from an emailed link."""
+
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    generator = None
+
+    def validate(self, attrs):
+        try:
+            pk = urlsafe_base64_decode(attrs["uid"]).decode()
+            user = UserModel.objects.get(pk=pk, is_active=True)
+        except (ValueError, OverflowError, UserModel.DoesNotExist):
+            user = None
+        if user is None or not self.generator.check_token(user, attrs["token"]):
+            raise serializers.ValidationError(
+                {"token": [_("This link is invalid or has expired.")]}
+            )
+        attrs["user"] = user
+        return attrs
+
+
+class ConfirmEmailSerializer(EmailLinkSerializer):
+    generator = confirmation_token_generator
+
+
+class PasswordResetSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+
+class PasswordResetConfirmSerializer(EmailLinkSerializer):
+    generator = default_token_generator
+    password = serializers.CharField(
+        max_length=128, trim_whitespace=False, write_only=True
+    )
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        check_password_rules(attrs["password"], attrs["user"], "password")
         return attrs

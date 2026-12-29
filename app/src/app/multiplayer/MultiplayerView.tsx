@@ -55,6 +55,10 @@ export function MultiplayerView() {
     let body: ReactNode;
     if (state.screen === "login" || state.screen === "register")
         body = <AccountForm mode={state.screen} busy={state.busy} />;
+    else if (state.screen === "forgot")
+        body = <ForgotPasswordForm busy={state.busy} />;
+    else if (state.screen === "reset")
+        body = <ResetPasswordForm busy={state.busy} />;
     else if (state.lost)
         body = (
             <div className="mp-center">
@@ -137,9 +141,11 @@ function AccountForm({
     const [password, setPassword] = useState("");
     const [username, setUsername] = useState("");
     const registering = mode === "register";
+    const repeat = useRepeatedPassword(password);
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
+        if (registering && !repeat.check()) return;
         if (registering) void gameClient.register(email, password, username);
         else void gameClient.login(email, password);
     };
@@ -180,9 +186,19 @@ function AccountForm({
                     onChange={(e) => setPassword(e.target.value)}
                 />
             </label>
+            {registering && repeat.field}
             <button className="button primary" type="submit" disabled={busy}>
                 {registering ? m.account.register : m.account.login}
             </button>
+            {!registering && (
+                <button
+                    type="button"
+                    className="link"
+                    onClick={() => gameClient.showForgotPassword()}
+                >
+                    {m.account.forgotPassword}
+                </button>
+            )}
             <button
                 type="button"
                 className="link"
@@ -193,6 +209,111 @@ function AccountForm({
                 }
             >
                 {registering ? m.account.haveAccount : m.account.noAccount}
+            </button>
+        </form>
+    );
+}
+
+/** The second password field, and whether it matches the first. */
+function useRepeatedPassword(password: string) {
+    const m = useMessages();
+    const [repeated, setRepeated] = useState("");
+    const [mismatch, setMismatch] = useState(false);
+    return {
+        check: () => {
+            setMismatch(repeated !== password);
+            return repeated === password;
+        },
+        field: (
+            <>
+                <label>
+                    {m.account.repeatPassword}
+                    <input
+                        type="password"
+                        autoComplete="new-password"
+                        required
+                        value={repeated}
+                        onChange={(e) => {
+                            setRepeated(e.target.value);
+                            setMismatch(false);
+                        }}
+                    />
+                </label>
+                {mismatch && <p role="alert">{m.account.passwordMismatch}</p>}
+            </>
+        ),
+    };
+}
+
+function ForgotPasswordForm({ busy }: { busy: boolean }) {
+    const m = useMessages();
+    const [email, setEmail] = useState("");
+    return (
+        <form
+            className="form"
+            onSubmit={(e) => {
+                e.preventDefault();
+                void gameClient.requestPasswordReset(email);
+            }}
+        >
+            <h2>{m.account.resetPassword}</h2>
+            <label>
+                {m.account.email}
+                <input
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                />
+            </label>
+            <button className="button primary" type="submit" disabled={busy}>
+                {m.account.sendLink}
+            </button>
+            <button
+                type="button"
+                className="link"
+                onClick={() => gameClient.showLogin()}
+            >
+                {m.account.backToLogin}
+            </button>
+        </form>
+    );
+}
+
+function ResetPasswordForm({ busy }: { busy: boolean }) {
+    const m = useMessages();
+    const [password, setPassword] = useState("");
+    const repeat = useRepeatedPassword(password);
+    return (
+        <form
+            className="form"
+            onSubmit={(e) => {
+                e.preventDefault();
+                if (repeat.check()) void gameClient.resetPassword(password);
+            }}
+        >
+            <h2>{m.account.resetPassword}</h2>
+            <label>
+                {m.account.newPassword}
+                <input
+                    type="password"
+                    autoComplete="new-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+            </label>
+            {repeat.field}
+            <button className="button primary" type="submit" disabled={busy}>
+                {m.account.changePassword}
+            </button>
+            <button
+                type="button"
+                className="link"
+                onClick={() => gameClient.showForgotPassword()}
+            >
+                {m.account.newLink}
             </button>
         </form>
     );

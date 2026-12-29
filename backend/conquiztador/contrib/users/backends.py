@@ -14,6 +14,10 @@ def too_many_logins(email):
     return cache.get(_key(email), 0) > MAX_FAILED_LOGINS
 
 
+def forget_failed_logins(email):
+    cache.delete(_key(email))
+
+
 class LimitedLoginBackend(ModelBackend):
     """
     Refuses logins to an account for a while after too many wrong passwords.

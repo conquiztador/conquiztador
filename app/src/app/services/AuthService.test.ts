@@ -8,12 +8,18 @@ import {
 } from "app/testing/memoryStorage";
 
 import {
+    confirmEmail,
+    EmailUnconfirmedError,
+    InvalidLinkError,
     login,
     LoginFailedError,
     logout,
+    readEmailLink,
     register,
     RegisterFailedError,
+    resetPassword,
     savedToken,
+    WeakPasswordError,
 } from "./AuthService";
 
 jest.mock("axios");
@@ -43,6 +49,7 @@ describe("login", () => {
         expect(post).toHaveBeenCalledWith(`${environment.apiUrl}/token/`, {
             email: "a@example.com",
             password: "pw",
+            language: "en",
         });
         expect(savedToken()).toBe("abc");
     });
@@ -72,25 +79,23 @@ describe("login", () => {
 });
 
 describe("register", () => {
-    it("creates the account, then logs in", async () => {
+    it("creates the account without logging in", async () => {
         post.mockResolvedValueOnce({ data: {} });
-        post.mockResolvedValueOnce({ data: { token: "new" } });
 
-        await expect(register("a@example.com", "pw", "  ivan ")).resolves.toBe(
-            "new"
-        );
+        await register("a@example.com", "pw", "  ivan ");
 
-        expect(post).toHaveBeenNthCalledWith(
-            1,
-            `${environment.apiUrl}/users/`,
-            { email: "a@example.com", password: "pw", username: "ivan" }
-        );
-        expect(savedToken()).toBe("new");
+        expect(post).toHaveBeenCalledTimes(1);
+        expect(post).toHaveBeenCalledWith(`${environment.apiUrl}/users/`, {
+            email: "a@example.com",
+            password: "pw",
+            username: "ivan",
+            language: "en",
+        });
+        expect(savedToken()).toBeNull();
     });
 
     it("sends a blank player name as null", async () => {
         post.mockResolvedValueOnce({ data: {} });
-        post.mockResolvedValueOnce({ data: { token: "new" } });
 
         await register("a@example.com", "pw", "   ");
 
@@ -134,6 +139,39 @@ describe("register", () => {
 
         await expect(register("a@example.com", "pw", "")).rejects.toBe(error);
         expect(post).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("emailed links", () => {
+    const link = { kind: "reset", uid: "MQ", token: "abc-123" } as const;
+
+    it("reads the link from the address", () => {
+        expect(readEmailLink("#reset=MQ/abc-123")).toEqual(link);
+        expect(readEmailLink("#confirm=MQ/abc-123")?.kind).toBe("confirm");
+        expect(readEmailLink("#reset=MQ")).toBeNull();
+        expect(readEmailLink("")).toBeNull();
+    });
+
+    it("tells an unconfirmed account from wrong credentials", async () => {
+        post.mockRejectedValueOnce(
+            httpError(400, { email_unconfirmed: ["Confirm"] })
+        );
+
+        await expect(login("a@example.com", "pw")).rejects.toBeInstanceOf(
+            EmailUnconfirmedError
+        );
+    });
+
+    it("tells a weak password from a bad link", async () => {
+        post.mockRejectedValueOnce(httpError(400, { password: ["Short"] }));
+        await expect(resetPassword(link, "1")).rejects.toBeInstanceOf(
+            WeakPasswordError
+        );
+
+        post.mockRejectedValueOnce(httpError(400, { token: ["Invalid"] }));
+        await expect(confirmEmail(link)).rejects.toBeInstanceOf(
+            InvalidLinkError
+        );
     });
 });
 

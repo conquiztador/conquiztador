@@ -106,6 +106,9 @@ beforeEach(() => {
         "register",
         "showLogin",
         "showRegister",
+        "showForgotPassword",
+        "requestPasswordReset",
+        "resetPassword",
         "reconnect",
         "dismissNotice",
         "createRoom",
@@ -165,9 +168,61 @@ describe("account forms", () => {
             target: { value: "ivan" },
         });
         fireEvent.change(field("Password"), { target: { value: "pw" } });
+        fireEvent.change(field("Repeat password"), {
+            target: { value: "pw" },
+        });
         fireEvent.click(button("Create account"));
 
         expect(calls.register).toHaveBeenCalledWith("a@b.c", "pw", "ivan");
+    });
+
+    it("won't register or reset with passwords that differ", () => {
+        for (const [shown, label, submit] of [
+            ["register", "Password", "Create account"],
+            ["reset", "New password", "Change password"],
+        ] as const) {
+            show({ screen: shown });
+            if (shown === "register")
+                fireEvent.change(field("Email"), {
+                    target: { value: "a@b.c" },
+                });
+            fireEvent.change(field(label), { target: { value: "one" } });
+            fireEvent.change(field("Repeat password"), {
+                target: { value: "two" },
+            });
+            fireEvent.click(button(submit));
+
+            expect(screen.getByRole("alert").textContent).toBe(
+                "The passwords don't match."
+            );
+            cleanup();
+        }
+        expect(calls.register).not.toHaveBeenCalled();
+        expect(calls.resetPassword).not.toHaveBeenCalled();
+    });
+
+    it("sets a new password typed twice", () => {
+        show({ screen: "reset" });
+
+        fireEvent.change(field("New password"), { target: { value: "pw" } });
+        fireEvent.change(field("Repeat password"), {
+            target: { value: "pw" },
+        });
+        fireEvent.click(button("Change password"));
+
+        expect(calls.resetPassword).toHaveBeenCalledWith("pw");
+    });
+
+    it("asks for a reset link", () => {
+        show({ screen: "login" });
+        fireEvent.click(button("Forgot your password?"));
+        expect(calls.showForgotPassword).toHaveBeenCalled();
+
+        act(() => multiplayerStore.set((s) => ({ ...s, screen: "forgot" })));
+        fireEvent.change(field("Email"), { target: { value: "a@b.c" } });
+        fireEvent.click(button("Email me a link"));
+
+        expect(calls.requestPasswordReset).toHaveBeenCalledWith("a@b.c");
     });
 
     it("switches between the forms", () => {
