@@ -6,6 +6,7 @@ import { MatchHudView, RoundBanner } from "app/game/components/MatchHudView";
 import { PowerUpToast } from "app/game/components/PowerUpBar";
 import { MultiplayerView } from "app/multiplayer/MultiplayerView";
 import { GameOverView } from "app/pages/GameOverView";
+import { LandingView } from "app/pages/LandingView";
 import { MenuView } from "app/pages/MenuView";
 import { LobbyView } from "app/settings/LobbyView";
 import { CornerControls } from "./CornerControls";
@@ -18,6 +19,7 @@ export function mountUi(root: HTMLElement): void {
             <RoundBanner />
             <BattleOverlayView />
             <PowerUpToast />
+            <LandingView />
             <MenuView />
             <LobbyView />
             <GameOverView />

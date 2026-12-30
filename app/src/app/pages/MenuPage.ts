@@ -1,18 +1,25 @@
 import Application from "../Application";
-import { ButtonEvent } from "../Events";
+import { ButtonEvent, GameEvent } from "../Events";
 import { Page } from "shared/Page";
 import { gameClient } from "app/multiplayer/GameClient";
 import { setEra } from "app/era";
 import { readEmailLink } from "app/services/AuthService";
+import { landingStore } from "./LandingView";
 import { menuStore } from "./MenuView";
 
-/** The main menu; the screen itself is React (`MenuView`). */
+/**
+ * The landing page and the main menu; the screens themselves are React
+ * (`LandingView`, `MenuView`). "Back" leads to whichever was used last; after
+ * a match that's the menu.
+ */
 export class MenuPage extends Page {
+    private home: "landing" | "menu" = "landing";
+
     constructor(app: Application) {
         super(app);
 
         menuStore.set({
-            visible: true,
+            visible: false,
             onNewGame: (era) => {
                 this.show(false);
                 this.app.stage.emit(ButtonEvent.newGameButtonClicked, era);
@@ -21,6 +28,23 @@ export class MenuPage extends Page {
                 this.show(false);
                 gameClient.open();
             },
+            onAbout: () => this.goHome("landing"),
+        });
+        landingStore.set({
+            visible: true,
+            onNewGame: (era) => {
+                this.show(false);
+                gameClient.withLogin(() =>
+                    this.app.stage.emit(ButtonEvent.newGameButtonClicked, era)
+                );
+            },
+            onMultiplayer: () => {
+                this.show(false);
+                gameClient.open();
+            },
+        });
+        this.app.stage.on(GameEvent.startMatch, () => {
+            this.home = "menu";
         });
         gameClient.onExit = () => this.show(true);
         this.app.stage.on(ButtonEvent.exitButtonClicked, () => this.show(true));
@@ -40,8 +64,18 @@ export class MenuPage extends Page {
         void gameClient.openLink(link);
     }
 
+    private goHome(home: "landing" | "menu") {
+        this.home = home;
+        this.show(true);
+    }
+
     private show(visible: boolean) {
         if (visible) setEra("modern");
-        menuStore.set((s) => ({ ...s, visible }));
+        const { home } = this;
+        menuStore.set((s) => ({ ...s, visible: visible && home === "menu" }));
+        landingStore.set((s) => ({
+            ...s,
+            visible: visible && home === "landing",
+        }));
     }
 }

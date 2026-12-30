@@ -17,15 +17,19 @@ export function Scene({
     kind,
     color = "#ffc53d",
     rival = "#8792a5",
+    era,
 }: {
     kind: SceneKind;
     /** The winner's (or attacker's) player colour, for flags and lights. */
     color?: string;
     /** The other side's colour. */
     rival?: string;
+    /** Artwork of this era instead of the one on screen. */
+    era?: MapEra;
 }) {
     const id = useId();
-    const set = SETS[useEra()];
+    const current = useEra();
+    const set = SETS[era ?? current];
     const [top, low, light, far, near] = set.palettes[kind];
     const url = (name: string) => `url(#${id}${name})`;
     const ruined = kind === "fallen" || kind === "defeat";

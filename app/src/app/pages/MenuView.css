@@ -11,17 +11,11 @@
     overflow-y: auto;
     background: var(--background);
 }
-.menu-map {
+.menu .map-picture {
     /* The picture gives way first, so that every button fits the screen. */
     flex: 0 1 34vh;
     min-height: 88px;
     width: min(560px, 100%);
-}
-.menu-map polygon {
-    fill: var(--land);
-    stroke: var(--background);
-    stroke-width: 3;
-    stroke-linejoin: round;
 }
 .menu-content {
     display: flex;
@@ -74,7 +68,7 @@
         gap: clamp(20px, 6vw, 96px);
         padding: 24px;
     }
-    .menu-map {
+    .menu .map-picture {
         flex: 0 1 560px;
         min-width: 0;
         max-height: 80vh;
@@ -90,22 +84,6 @@
         padding-top: 60px;
     }
 }
-
-.menu-map {
-    overflow: visible;
-}
-.menu-map polygon {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: fill 600ms;
-    animation: province-in 500ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
-}
-@keyframes province-in {
-    from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.7);
-    }
-}
 .menu-content > * {
     animation: rise-in 400ms ease-out backwards;
 }
@@ -117,4 +95,7 @@
 }
 .menu-content > :nth-child(n + 4) {
     animation-delay: 240ms;
+}
+.menu-about {
+    min-height: 32px;
 }

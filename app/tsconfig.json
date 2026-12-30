@@ -21,5 +21,10 @@
     "esModuleInterop": true,
     "jsx": "react-jsx"
   },
-  "exclude": ["node_modules", "dist", "e2e/gameServer.mts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "e2e/gameServer.mts",
+    "scripts/landing_screenshots.mts"
+  ]
 }

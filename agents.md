@@ -164,6 +164,7 @@ The room setting `map` picks the map, and every map belongs to an **era**, which
 | Ancient (`ancient`) | `mediterranean` (41), `greece` (42), `nearEast` (40), `punicWars` (41) |
 | World War I (`worldWar1`) | `europe1914` (46), `westernFront` (38), `balkanFront` (45), `ottomanFronts` (42) |
 
+- **Landing page:** the game opens on it (how a turn works, capital sieges, the modes, multiplayer, with real screenshots). "New game" and the mode cards lead to the game setup, after logging in if there's no saved login. "Back" from there returns to the landing page; after a match, "Main menu" leads to the menu. The screenshots, one set per language, are retaken with `app/scripts/landing_screenshots.mts`.
 - The main menu has one button per mode with a one-line description; the lobby and room settings explain the chosen mode and map in a few words.
 - `bulgariaSmall` groups neighbouring provinces and shows no names (messages say "the region"); edit the groups in `app/scripts/gen_bulgaria_small.py` and rerun it.
 - Historic regions are unions of modern provinces, so their borders are approximate and don't claim to show one exact year.

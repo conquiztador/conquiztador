@@ -37,7 +37,12 @@ describe("MenuView", () => {
     it("starts a new game or opens multiplayer", () => {
         const onNewGame = jest.fn();
         const onMultiplayer = jest.fn();
-        menuStore.set({ visible: true, onNewGame, onMultiplayer });
+        menuStore.set({
+            ...INITIAL,
+            visible: true,
+            onNewGame,
+            onMultiplayer,
+        });
         render(<MenuView />);
 
         fireEvent.click(screen.getByRole("button", { name: "New game" }));

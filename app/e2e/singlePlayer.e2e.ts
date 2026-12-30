@@ -37,8 +37,8 @@ async function playUntilGameOver(
     return answers;
 }
 
-/** Opens the menu with a fake Django login; returns the page's errors. */
-async function openMenu(page: Page): Promise<string[]> {
+/** Opens the game with a fake Django login; returns the page's errors. */
+async function openGame(page: Page): Promise<string[]> {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -53,24 +53,27 @@ async function openMenu(page: Page): Promise<string[]> {
     return errors;
 }
 
-/** One opponent, one round, random capitals; logs in on the way. */
-async function startShortMatch(page: Page) {
-    await page.getByRole("button", { name: "1", exact: true }).click();
-    await page.getByRole("spinbutton").fill("1");
-    await page.getByRole("button", { name: "Random" }).click();
-    await page.getByRole("button", { name: "Start" }).click();
-
-    // Single-player runs on the game server, so the player logs in first.
+/** Visitors are asked to log in before setting up a game. */
+async function logIn(page: Page) {
     await page.getByLabel("Email").fill("tester@example.com");
     await page.getByLabel("Password").fill("secret");
     await page.getByRole("button", { name: "Log in" }).click();
 }
 
-test("plays a single-player match from the menu to the game over screen", async ({
+/** One opponent, one round, random capitals. */
+async function startShortMatch(page: Page) {
+    await page.getByRole("button", { name: "1", exact: true }).click();
+    await page.getByRole("spinbutton").fill("1");
+    await page.getByRole("button", { name: "Random" }).click();
+    await page.getByRole("button", { name: "Start" }).click();
+}
+
+test("plays a single-player match from the landing page to the game over screen", async ({
     page,
 }) => {
-    const errors = await openMenu(page);
-    await page.getByRole("button", { name: "New game" }).click();
+    const errors = await openGame(page);
+    await page.getByRole("button", { name: "New game" }).first().click();
+    await logIn(page);
     await expect(
         page.getByRole("heading", { name: "New conquest" })
     ).toBeVisible();
@@ -100,6 +103,7 @@ test("plays a single-player match from the menu to the game over screen", async 
 const HISTORIC_MODES = [
     {
         era: "medieval",
+        card: "Medieval",
         mode: "Medieval mode",
         map: "British Isles",
         about: /Saxon, Welsh, Gaelic/,
@@ -108,6 +112,7 @@ const HISTORIC_MODES = [
     },
     {
         era: "ancient",
+        card: "Ancient",
         mode: "Ancient mode",
         map: "Greek world",
         about: /city-states, islands and kingdoms/,
@@ -116,6 +121,7 @@ const HISTORIC_MODES = [
     },
     {
         era: "worldWar1",
+        card: "World War I",
         mode: "World War I mode",
         map: "Western Front",
         about: /sectors around the trench line/,
@@ -123,14 +129,15 @@ const HISTORIC_MODES = [
         over: "The guns fall silent",
     },
 ];
-for (const { era, mode, map, about, round, over } of HISTORIC_MODES)
+for (const { era, card, mode, map, about, round, over } of HISTORIC_MODES)
     test(`plays a match on a historic map, in ${era} style`, async ({
         page,
     }) => {
-        const errors = await openMenu(page);
+        const errors = await openGame(page);
         const root = page.locator("html");
 
-        await page.getByRole("button", { name: mode }).click();
+        await page.getByRole("button", { name: card, exact: true }).click();
+        await logIn(page);
         await expect(page.getByRole("heading", { name: mode })).toBeVisible();
         await expect(root).toHaveAttribute("data-era", era);
         await page.getByRole("button", { name: map }).click();
@@ -154,3 +161,25 @@ for (const { era, mode, map, about, round, over } of HISTORIC_MODES)
         await expect(root).toHaveAttribute("data-era", "modern");
         expect(errors).toEqual([]);
     });
+
+test("goes back to the landing page, and straight to setup once logged in", async ({
+    page,
+}) => {
+    await openGame(page);
+    const newGame = page.getByRole("button", { name: "New game" }).first();
+    const landing = page.getByRole("heading", { name: "How a turn works" });
+
+    await newGame.click();
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await expect(landing).toBeVisible();
+
+    await newGame.click();
+    await logIn(page);
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await expect(landing).toBeVisible();
+
+    await newGame.click();
+    await expect(
+        page.getByRole("heading", { name: "New conquest" })
+    ).toBeVisible();
+});

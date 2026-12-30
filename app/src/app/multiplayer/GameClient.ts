@@ -118,6 +118,8 @@ function gameServerUrl(): string {
 class GameClient {
     private socket: WebSocket | null = null;
     private pendingSolo: SoloSettings | null = null;
+    /** What the player wanted to do when we asked them to log in. */
+    private afterLogin: (() => void) | null = null;
     /** The emailed reset link being used. */
     private resetLink: EmailLink | null = null;
     /** When to give up reconnecting; null while connected. */
@@ -143,6 +145,16 @@ class GameClient {
         if (token) this.connect(token);
     }
 
+    /** Runs `action` right away with a saved login, else after logging in. */
+    withLogin(action: () => void): void {
+        if (savedToken()) {
+            action();
+            return;
+        }
+        this.afterLogin = action;
+        patch({ ...INITIAL, mode: "solo", screen: "login" });
+    }
+
     /**
      * Starts a single-player match on the server (logging in first if
      * needed). The match screen appears once the server starts it.
@@ -164,6 +176,7 @@ class GameClient {
     /** Back to the main menu, leaving any room or match. */
     exit(): void {
         this.pendingSolo = null;
+        this.afterLogin = null;
         this.reconnectUntil = null;
         // Mid-match, just closing the socket would hold the seat for a reconnect.
         const s = multiplayerStore.get();
@@ -385,6 +398,15 @@ class GameClient {
     ) {
         await this.submit(async () => {
             const token = await request();
+            // They went back while the request was running.
+            if (multiplayerStore.get().screen === "closed") return;
+            const next = this.afterLogin;
+            if (next) {
+                this.afterLogin = null;
+                patch({ screen: "closed" });
+                next();
+                return;
+            }
             const solo = multiplayerStore.get().mode === "solo";
             patch({ screen: solo ? "solo" : "rooms" });
             this.connect(token);

@@ -132,6 +132,45 @@ afterEach(() => {
     jest.restoreAllMocks();
 });
 
+describe("withLogin", () => {
+    it("acts at once when there's a saved login", () => {
+        storage.set(TOKEN_KEY, "tok");
+        const action = jest.fn();
+
+        gameClient.withLogin(action);
+
+        expect(action).toHaveBeenCalledTimes(1);
+        expect(state().screen).toBe("closed");
+    });
+
+    it("asks for a login first, then acts", async () => {
+        post.mockResolvedValue({ data: { token: "tok" } });
+        const action = jest.fn();
+
+        gameClient.withLogin(action);
+        expect(state().screen).toBe("login");
+        expect(action).not.toHaveBeenCalled();
+
+        await gameClient.login("a@example.com", "secret");
+        expect(action).toHaveBeenCalledTimes(1);
+        expect(state().screen).toBe("closed");
+        expect(FakeSocket.all).toHaveLength(0);
+    });
+
+    it("forgets the action when the player goes back", async () => {
+        post.mockResolvedValue({ data: { token: "tok" } });
+        const action = jest.fn();
+
+        gameClient.withLogin(action);
+        const login = gameClient.login("a@example.com", "secret");
+        gameClient.exit();
+        await login;
+
+        expect(action).not.toHaveBeenCalled();
+        expect(state().screen).toBe("closed");
+    });
+});
+
 /** Logged in, connected and looking at the room list. */
 function openRooms() {
     storage.set(TOKEN_KEY, "tok");

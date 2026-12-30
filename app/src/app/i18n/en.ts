@@ -34,6 +34,46 @@ export const en = {
         tagline: "Conquer the map, one question at a time",
         multiplayer: "Multiplayer",
         multiplayerDetails: "Play with friends in any mode",
+        about: "About the game",
+    },
+
+    landing: {
+        newGame: "New game",
+        intro:
+            "Pick a region, beat its defender at trivia, and it's yours. Play against bots or up to four friends.",
+        seeHow: "See how it works",
+        howTitle: "How a turn works",
+        target: {
+            title: "Choose your target",
+            text:
+                "Attack any region next to your land. Close in on a rival, or build a wall around what you already hold.",
+            alt:
+                "The map of Bulgaria split between four players during a match",
+        },
+        question: {
+            title: "Answer to conquer",
+            text:
+                "You and the defender get the same question. If you're right and they're wrong, the region changes hands.",
+            alt: "A battle with a question and four possible answers",
+        },
+        tieBreaker: {
+            title: "Both right? Closest guess wins",
+            text:
+                "A number decides it: how many, how long, which year. If you're equally close, the faster answer wins.",
+            alt: "A tie-breaker question answered on a number pad",
+        },
+        siegeTitle: "Three shields between you and a capital",
+        siegeText:
+            "Every win breaks one shield and lets you strike again at once. Take the capital and everything its owner holds becomes yours.",
+        modesTitle: "Four ages, fourteen maps",
+        modesText:
+            "The rules stay the same. The map, the look and the battles change.",
+        modeAlt: (map: string) => `A match on the map “${map}”`,
+        friendsTitle: "Bring your friends",
+        friendsText:
+            "Open a room for up to five players, set a password if you like, and let bots fill the empty seats.",
+        finalTitle: "The map is waiting",
+        finalText: "A free account keeps the points you win.",
     },
 
     /** Game modes and their maps, for the lobby and room settings. */
