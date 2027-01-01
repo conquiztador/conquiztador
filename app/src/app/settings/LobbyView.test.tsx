@@ -168,7 +168,9 @@ describe("LobbyView", () => {
             maps: {
                 ancient: "mediterranean",
                 medieval: "britishIsles",
+                napoleonic: "europe1812",
                 worldWar1: "europe1914",
+                worldWar2: "europe1939",
             },
         });
     });

@@ -8,10 +8,12 @@ import { MAP_IDS, MAPS, mapsOf } from "./index";
 
 describe("map catalogue", () => {
     it("has historic maps next to the modern one", () => {
-        expect(mapsOf("modern")).toEqual(["bulgaria", "bulgariaSmall"]);
-        expect(mapsOf("medieval")).toEqual(["balkans", "europe", "britishIsles", "iberia"]);
-        expect(mapsOf("ancient")).toEqual(["mediterranean", "greece", "nearEast", "punicWars"]);
+        expect(mapsOf("modern")).toEqual(["bulgaria", "bulgariaSmall", "world", "europeToday", "unitedStates"]);
+        expect(mapsOf("medieval")).toEqual(["balkans", "europe", "britishIsles", "iberia", "holyLand"]);
+        expect(mapsOf("ancient")).toEqual(["mediterranean", "greece", "nearEast", "punicWars", "gaul"]);
+        expect(mapsOf("napoleonic")).toEqual(["europe1812", "centralEurope", "italy1796", "peninsularWar"]);
         expect(mapsOf("worldWar1")).toEqual(["europe1914", "westernFront", "balkanFront", "ottomanFronts"]);
+        expect(mapsOf("worldWar2")).toEqual(["europe1939", "easternFront", "northAfrica", "pacific"]);
     });
 });
 

@@ -49,6 +49,29 @@
     --display: Forum, Georgia, serif;
 }
 
+:root[data-era="napoleonic"] {
+    --background: #d3dae0;
+    --surface: #fbf7ee;
+    --sunken: #ebe5d8;
+    --line: #d2c9b6;
+    --land: #e9e0ce;
+    --ink: #1c2438;
+    --ink-hover: #364160;
+    --muted: #585d70;
+    --gold: #e6b137;
+    --gold-soft: #f6e3ab;
+    --gold-text: #7a5200;
+    --correct: #2f6b45;
+    --correct-soft: #d8e7d6;
+    --wrong: #a32a35;
+    --wrong-soft: #f5d5d3;
+    --radius: 5px;
+    --shadow: 0 1px 2px rgba(28, 36, 56, 0.12),
+        0 10px 28px rgba(28, 36, 56, 0.2);
+    --font: Alegreya, Georgia, serif;
+    --display: "Old Standard TT", Georgia, serif;
+}
+
 :root[data-era="worldWar1"] {
     --background: #cdc8b3;
     --surface: #f6f1e2;
@@ -69,6 +92,29 @@
     --shadow: 0 1px 2px rgba(37, 37, 29, 0.14),
         0 10px 28px rgba(37, 37, 29, 0.22);
     --font: "Old Standard TT", Georgia, serif;
+    --display: Oswald, Impact, sans-serif;
+}
+
+:root[data-era="worldWar2"] {
+    --background: #c3c9bd;
+    --surface: #f4f4ec;
+    --sunken: #dfe2d4;
+    --line: #bdc3af;
+    --land: #d3d6c2;
+    --ink: #1e2622;
+    --ink-hover: #3b473f;
+    --muted: #525c52;
+    --gold: #e8b62e;
+    --gold-soft: #f5e5a6;
+    --gold-text: #6d5000;
+    --correct: #356b3c;
+    --correct-soft: #d8e6cf;
+    --wrong: #a8322c;
+    --wrong-soft: #f3d4cc;
+    --radius: 3px;
+    --shadow: 0 1px 2px rgba(30, 38, 34, 0.14),
+        0 10px 28px rgba(30, 38, 34, 0.24);
+    --font: "Onest Variable", system-ui, sans-serif;
     --display: Oswald, Impact, sans-serif;
 }
 
@@ -115,4 +161,31 @@
             no-repeat,
         linear-gradient(var(--ink), var(--ink)) 0 11px / 100% 1px no-repeat,
         linear-gradient(#faf6ea, #efe8d3);
+}
+
+/* Cards are imperial decrees: a gold rule inside a blue edge. */
+:root[data-era="napoleonic"] :is(.card, .battle-box) {
+    border-radius: 5px;
+}
+:root[data-era="napoleonic"] .card,
+:root[data-era="napoleonic"] .battle-box:not(.staged) {
+    background: linear-gradient(#fdfaf3, #f3ecdd);
+    border-top: 5px solid #2b4f9e;
+    outline: 1px solid var(--gold);
+    outline-offset: -6px;
+}
+
+/* Cards are orders from a field folder: hazard stripes along the top. */
+:root[data-era="worldWar2"] :is(.card, .battle-box) {
+    border-radius: 3px;
+}
+:root[data-era="worldWar2"] .card,
+:root[data-era="worldWar2"] .battle-box:not(.staged) {
+    background: repeating-linear-gradient(
+                -45deg,
+                var(--ink) 0 9px,
+                #c9b25a 9px 18px
+            )
+            top / 100% 6px no-repeat,
+        linear-gradient(#f8f8f1, #e9ebde);
 }

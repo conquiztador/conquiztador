@@ -26,7 +26,7 @@ import {
  * extend the two unions below.
  */
 
-export const PROTOCOL_VERSION = 4;
+export const PROTOCOL_VERSION = 5;
 
 // ---------------------------------------------------------------- client → server
 
@@ -58,7 +58,10 @@ export const QUESTION_CATEGORIES = [
     "history",
     "geography",
     "science",
+    "nature",
     "culture",
+    "entertainment",
+    "sports",
     "literature",
 ] as const;
 export const QuestionCategory = z.enum(QUESTION_CATEGORIES);

@@ -139,9 +139,9 @@ describe("pointsTotal", () => {
 
 describe("category and neutral forces settings", () => {
     it("accepts any or a top category, and nothing else", () => {
-        for (const category of ["any", "history", "literature"])
+        for (const category of ["any", "history", "nature", "sports", "literature"])
             expect(RoomSettings.safeParse({ ...settings, category }).success).toBe(true);
-        for (const category of ["sports", "", undefined])
+        for (const category of ["cooking", "", undefined])
             expect(RoomSettings.safeParse({ ...settings, category }).success).toBe(false);
         expect(RoomSettings.safeParse({ ...settings, neutralForces: "off" }).success).toBe(false);
     });

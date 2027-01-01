@@ -1,7 +1,8 @@
 # Conquiztador
 
-A turn-based trivia game: answer questions to conquer the provinces of Bulgaria,
-alone against bots or in a room of up to five players. In English and Bulgarian.
+A turn-based trivia game: answer questions to conquer Bulgaria, today's world or a
+historic map, alone against bots or in a room of up to five players. In English
+and Bulgarian.
 
 | Folder | What it is |
 | --- | --- |

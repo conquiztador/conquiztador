@@ -65,9 +65,15 @@
     border-radius: var(--radius);
     background: var(--sunken);
 }
+/* Too many names for one row: three in each. */
+.choice.names:has(> :nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
 /* Names too long for one row on a phone. */
 @media (max-width: 480px) {
-    .choice.names {
+    .choice.names,
+    .choice.names:has(> :nth-child(5)) {
         display: grid;
         grid-template-columns: 1fr 1fr;
     }

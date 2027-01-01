@@ -106,7 +106,9 @@ export const DEFAULT_LOBBY: LobbySettings = {
         modern: "bulgaria",
         ancient: "mediterranean",
         medieval: "balkans",
+        napoleonic: "europe1812",
         worldWar1: "europe1914",
+        worldWar2: "europe1939",
     },
 };
 

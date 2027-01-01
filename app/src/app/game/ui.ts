@@ -7,7 +7,9 @@ const FONTS: Record<MapEra, string> = {
     modern: FONT,
     medieval: "Alegreya, Georgia, serif",
     ancient: "Philosopher, Georgia, serif",
+    napoleonic: "Alegreya, Georgia, serif",
     worldWar1: '"Old Standard TT", Georgia, serif',
+    worldWar2: FONT,
 };
 
 /** The canvas's colours; everything else uses the CSS variables. */
@@ -51,6 +53,18 @@ const COLORS: Record<MapEra, typeof MODERN> = {
         highlight: 0xe8b23a,
         gold: 0x7d5200,
     },
+    /** An engraved map tinted with watercolour: cream land, misty blue sea. */
+    napoleonic: {
+        background: 0xa9bfcd,
+        text: 0x1c2438,
+        neutral: 0x76798a,
+        land: 0xe9e0ce,
+        border: 0xfffaf0,
+        correct: 0x2f6b45,
+        wrong: 0xa32a35,
+        highlight: 0xe6b137,
+        gold: 0x7a5200,
+    },
     /** A staff map: khaki land, grey sea. */
     worldWar1: {
         background: 0xa9b5b3,
@@ -63,6 +77,18 @@ const COLORS: Record<MapEra, typeof MODERN> = {
         highlight: 0xe0ab33,
         gold: 0x735000,
     },
+    /** An operations map: field grey-green land, steel sea. */
+    worldWar2: {
+        background: 0x9fb0b8,
+        text: 0x1e2622,
+        neutral: 0x6c756c,
+        land: 0xd3d6c2,
+        border: 0xf3f4ea,
+        correct: 0x356b3c,
+        wrong: 0xa8322c,
+        highlight: 0xe8b62e,
+        gold: 0x6d5000,
+    },
 };
 
 /** Distinct, colour-blind-friendly-ish player colours (index = seat). */
@@ -73,8 +99,12 @@ const SEAT_COLORS: Record<MapEra, number[]> = {
     medieval: [0x2c5a9c, 0xa93232, 0x3f7a3a, 0xc07a10, 0x6f3f83],
     /** Aegean blue, terracotta, olive, saffron, Tyrian purple. */
     ancient: [0x1f6390, 0xb4452a, 0x66782c, 0xc98a12, 0x7b2d5e],
+    /** Imperial blue, redcoat scarlet, rifle green, cuirass brass, violet. */
+    napoleonic: [0x2b4f9e, 0xb52f3c, 0x356e50, 0xc68a1a, 0x74458c],
     /** Horizon blue, poppy red, olive drab, brass, plum. */
     worldWar1: [0x3d6a93, 0xb03a2e, 0x5f7031, 0xbd8318, 0x6d4470],
+    /** Air force blue, signal red, olive drab, desert ochre, dusk purple. */
+    worldWar2: [0x2f5f8a, 0xb5382f, 0x566b2f, 0xc07f1c, 0x68497e],
 };
 
 /** The current era's canvas colours. Read when drawing, not cached. */

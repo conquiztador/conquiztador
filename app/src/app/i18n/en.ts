@@ -65,7 +65,7 @@ export const en = {
         siegeTitle: "Three shields between you and a capital",
         siegeText:
             "Every win breaks one shield and lets you strike again at once. Take the capital and everything its owner holds becomes yours.",
-        modesTitle: "Four ages, fourteen maps",
+        modesTitle: "Six ages, twenty-seven maps",
         modesText:
             "The rules stay the same. The map, the look and the battles change.",
         modeAlt: (map: string) => `A match on the map “${map}”`,
@@ -84,53 +84,86 @@ export const en = {
             modern: "Classic",
             medieval: "Medieval",
             ancient: "Ancient",
+            napoleonic: "Napoleonic",
             worldWar1: "World War I",
+            worldWar2: "World War II",
         },
         /** Buttons in the main menu. */
         titles: {
             modern: "New game",
             medieval: "Medieval mode",
             ancient: "Ancient mode",
+            napoleonic: "Napoleonic mode",
             worldWar1: "World War I mode",
+            worldWar2: "World War II mode",
         },
         short: {
-            modern: "Conquer today's Bulgaria, province by province",
+            modern:
+                "Conquer today's world: Bulgaria, Europe, the United States or the whole globe",
             medieval:
-                "Fight for historic realms: the Balkans, Europe, the British Isles, Iberia",
+                "Fight for historic realms: the Balkans, Europe, the British Isles, Iberia, the Holy Land",
             ancient:
-                "Lead the ancient world: the Mediterranean, Greece, the Near East, the Punic Wars",
+                "Lead the ancient world: the Mediterranean, Greece, the Near East, the Punic Wars, Gaul",
+            napoleonic:
+                "March with the Grande Armée or against it: Europe, Germany, Italy, Spain",
             worldWar1:
                 "Command a front of 1914–1918: Europe, the Western Front, the Balkans, the Middle East",
+            worldWar2:
+                "Plan the operations of 1939–1945: Europe, the Eastern Front, North Africa, the Pacific",
         },
         details: {
-            modern: "Today's Bulgaria and its 28 provinces.",
+            modern:
+                "Today's provinces, states and countries. Dashed lines are sea routes you can attack across.",
             medieval:
                 "Historic realms, thrones and sieges. The rules are the same: answer to conquer, and hold the most realms at the end. Dashed lines are sea routes you can attack across.",
             ancient:
                 "City-states, legions and empires of antiquity. The rules are the same: answer to conquer, and hold the most lands at the end. Dashed lines are sea routes you can attack across.",
+            napoleonic:
+                "Muskets, cuirassiers and cannon smoke. The rules are the same: answer to conquer, and hold the most provinces at the end. Dashed lines are sea routes you can attack across.",
             worldWar1:
                 "Trenches, field guns and the first tanks and aircraft. The rules are the same: answer to conquer, and hold the most sectors at the end. Dashed lines are sea routes you can attack across.",
+            worldWar2:
+                "Tank columns, air raids and landings from the sea. The rules are the same: answer to conquer, and hold the most zones at the end. Dashed lines are sea routes you can attack across.",
         },
         maps: {
             bulgaria: "Bulgaria",
             bulgariaSmall: "Small Bulgaria",
+            world: "The world",
+            europeToday: "Europe today",
+            unitedStates: "United States",
             balkans: "The Balkans",
             europe: "Europe",
             britishIsles: "British Isles",
             iberia: "Iberia",
+            holyLand: "Holy Land",
             mediterranean: "Mediterranean",
             greece: "Greek world",
             nearEast: "Balkans & Near East",
             punicWars: "Punic Wars",
+            gaul: "Gaul",
+            europe1812: "Europe 1812",
+            centralEurope: "Central Europe",
+            italy1796: "Italy 1796",
+            peninsularWar: "Peninsular War",
             europe1914: "Europe 1914",
             westernFront: "Western Front",
             balkanFront: "Balkan Front",
             ottomanFronts: "Middle East",
+            europe1939: "Europe 1939",
+            easternFront: "Eastern Front",
+            northAfrica: "North Africa",
+            pacific: "Asia & the Pacific",
         } as Record<MapId, string>,
         mapDetails: {
             bulgaria: (n: number) => `${n} provinces.`,
             bulgariaSmall: (n: number) =>
                 `${n} large regions, for a quicker match.`,
+            world: (n: number) =>
+                `${n} countries and regions on six continents, from Alaska to New Zealand.`,
+            europeToday: (n: number) =>
+                `${n} countries, from Ireland and Portugal to Russia and Turkey.`,
+            unitedStates: (n: number) =>
+                `${n} states, from California to Maine, with the smallest joined to their neighbours.`,
             balkans: (n: number) =>
                 `${n} lands of tsars, despots and emperors, from Croatia to Constantinople.`,
             europe: (n: number) =>
@@ -139,6 +172,8 @@ export const en = {
                 `${n} Saxon, Welsh, Gaelic and Norse realms, with the Irish Sea to cross.`,
             iberia: (n: number) =>
                 `${n} Christian kingdoms and Moorish taifas, from Galicia to Granada.`,
+            holyLand: (n: number) =>
+                `${n} crusader fiefs, emirates and cities, from Edessa and Antioch to Jerusalem and Cairo.`,
             mediterranean: (n: number) =>
                 `${n} provinces and neighbours of Rome, from Lusitania to Mesopotamia.`,
             greece: (n: number) =>
@@ -147,6 +182,16 @@ export const en = {
                 `${n} lands of Thracians, Greeks, Egyptians and Persians, from Illyria to Parthia.`,
             punicWars: (n: number) =>
                 `${n} cities and peoples caught between Rome and Carthage, from Gades to Syracuse.`,
+            gaul: (n: number) =>
+                `${n} tribes of Gaul and their neighbours, from the Aquitani to the Britons and the Suebi.`,
+            europe1812: (n: number) =>
+                `${n} lands of Napoleon, his allies and his enemies, from Lisbon to Moscow.`,
+            centralEurope: (n: number) =>
+                `${n} provinces and battlefields, from Waterloo through Jena and Austerlitz to Friedland.`,
+            italy1796: (n: number) =>
+                `${n} cities and battlefields of Bonaparte's first campaigns, from Montenotte and Lodi to Sicily.`,
+            peninsularWar: (n: number) =>
+                `${n} provinces and fortresses, from Lisbon and Cádiz to Zaragoza and Toulouse.`,
             europe1914: (n: number) =>
                 `${n} lands of the empires and their neighbours, from Ireland to Anatolia.`,
             westernFront: (n: number) =>
@@ -155,6 +200,14 @@ export const en = {
                 `${n} sectors from Belgrade and Bucharest to Doiran, Thessalonica and Gallipoli.`,
             ottomanFronts: (n: number) =>
                 `${n} sectors from Gallipoli and the Caucasus to Sinai, Baghdad and the Hejaz.`,
+            europe1939: (n: number) =>
+                `${n} lands on the eve of war, from Ireland to Moscow.`,
+            easternFront: (n: number) =>
+                `${n} sectors, from Leningrad and Moscow to Stalingrad, the Caucasus and Budapest.`,
+            northAfrica: (n: number) =>
+                `${n} sectors around the Mediterranean, from Casablanca through Tobruk to El Alamein and Rome.`,
+            pacific: (n: number) =>
+                `${n} islands, ports and provinces, from Manchuria to Singapore and Guadalcanal.`,
         } as Record<MapId, (n: number) => string>,
     },
 
@@ -293,7 +346,10 @@ export const en = {
             history: "History",
             geography: "Geography",
             science: "Science",
+            nature: "Nature",
             culture: "Culture",
+            entertainment: "Entertainment",
+            sports: "Sports",
             literature: "Literature",
         } as Record<QuestionCategory, string>,
         neutralForces: "Neutral forces",
@@ -506,6 +562,161 @@ export const en = {
 
     /** Replaces the messages above while playing in a historic mode. */
     eras: {
+        worldWar2: {
+            players: { neutral: "Local resistance" },
+            status: {
+                selectingYourCapital: "Finding a place for your command post…",
+                selectingCapital: (name: string) =>
+                    `${name} is setting up a command post…`,
+                yourCapital: (region: string) => `Your command post: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} sets up a command post in ${region}`,
+                chooseCapital: "Choose where to set up your command post",
+                yourTurn: "Your turn — choose a zone to attack",
+                choosingTarget: (name: string) =>
+                    `${name} waits for reconnaissance…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `You launch an attack on ${region}!`
+                        : `${who.name} launches an attack on ${region}!`,
+                roundComplete: (round: number) => `Operation ${round} is over`,
+                finalRoundComplete: "The last operation is over!",
+                gameOver: "Cease-fire",
+                botTakesOver: (name: string) =>
+                    `${name} left — the chief of staff (bot) takes command`,
+                siegeContinues: (battle: number) =>
+                    `The attack goes on!\nWave ${battle} against the command post`,
+                tieBreaker:
+                    "Neither side gives way!\nOne more question decides…",
+                holds: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You hold" : `${who.name} holds`
+                    } ${region}!\nThe attack was beaten back`,
+                conquers: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You take" : `${who.name} takes`
+                    } ${region}!\nThe defences are broken`,
+                capitalCaptured: (eliminated: Who) =>
+                    `The command post has fallen!\n${
+                        eliminated.you
+                            ? "Your army surrenders"
+                            : `The army of ${eliminated.name} surrenders`
+                    }`,
+                wallBreached: "The bunkers are breached!",
+                capitalHit: (shields: number) =>
+                    `Direct hit on the command post!\n${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+            },
+            battle: {
+                battleFor: (region: string) => `The battle for ${region}`,
+                capitalSiege: (battle: number, shields: number) =>
+                    `Attack on the command post — wave ${battle}, ${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+                walled: "Bunkers",
+                phaseMcq: "First strike · Choose your answer",
+                phaseNumeric:
+                    "Tank duel · The closest answer wins, then the fastest",
+                wins: "PREVAILS",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `Operation ${round}/${rounds}`,
+                regions: "Zones",
+                shields: "Shields of the command post",
+                out: "surrendered",
+            },
+            gameOver: {
+                draw: "No side prevailed!",
+                victory: "Victory!",
+                wins: (name: string) => `${name} wins the war`,
+                eliminated: "surrendered",
+                regions: (n: number) => plural(n, "zone", "zones"),
+                playAgain: "New operation",
+            },
+        },
+        napoleonic: {
+            players: { neutral: "Local militia" },
+            status: {
+                selectingYourCapital: "Your court is choosing a palace…",
+                selectingCapital: (name: string) =>
+                    `${name} is choosing a palace…`,
+                yourCapital: (region: string) => `Your palace: ${region}`,
+                choseCapital: (name: string, region: string) =>
+                    `${name} holds court in ${region}`,
+                chooseCapital: "Choose where to hold court",
+                yourTurn: "Your turn — choose a province to march on",
+                choosingTarget: (name: string) =>
+                    `${name} bends over the campaign map…`,
+                attacks: (who: Who, region: string) =>
+                    who.you
+                        ? `You send your columns against ${region}!`
+                        : `${who.name} sends columns against ${region}!`,
+                roundComplete: (round: number) => `War ${round} is over`,
+                finalRoundComplete: "The last war is over!",
+                gameOver: "Peace is signed",
+                botTakesOver: (name: string) =>
+                    `${name} left — a marshal (bot) takes command`,
+                siegeContinues: (battle: number) =>
+                    `The attack goes on!\nAssault ${battle} on the palace`,
+                tieBreaker: "Neither line wavers!\nOne more question decides…",
+                holds: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You hold" : `${who.name} holds`
+                    } ${region}!\nThe square did not break`,
+                conquers: (who: Who, region: string) =>
+                    `${
+                        who.you ? "You take" : `${who.name} takes`
+                    } ${region}!\nThe drums beat the victory`,
+                capitalCaptured: (eliminated: Who) =>
+                    `The palace has fallen!\n${
+                        eliminated.you
+                            ? "You go into exile"
+                            : `${eliminated.name} goes into exile`
+                    }`,
+                wallBreached: "The redoubt is taken!",
+                capitalHit: (shields: number) =>
+                    `Cannonballs hit the palace!\n${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+            },
+            battle: {
+                battleFor: (region: string) => `The battle for ${region}`,
+                capitalSiege: (battle: number, shields: number) =>
+                    `Attack on the palace — assault ${battle}, ${plural(
+                        shields,
+                        "shield",
+                        "shields"
+                    )} left`,
+                walled: "Redoubt",
+                phaseMcq: "First volley · Choose your answer",
+                phaseNumeric:
+                    "Cavalry charge · The closest answer wins, then the fastest",
+                wins: "GLORIOUS",
+            },
+            hud: {
+                round: (round: number, rounds: number) =>
+                    `War ${round}/${rounds}`,
+                regions: "Provinces",
+                shields: "Shields of the palace",
+                out: "exiled",
+            },
+            gameOver: {
+                draw: "The congress decides nothing!",
+                victory: "Glory to the victor!",
+                wins: (name: string) => `${name} rules the continent`,
+                eliminated: "exiled",
+                regions: (n: number) => plural(n, "province", "provinces"),
+                playAgain: "Return from exile",
+            },
+        },
         worldWar1: {
             players: { neutral: "Local garrison" },
             status: {

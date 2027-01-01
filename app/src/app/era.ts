@@ -7,7 +7,9 @@ export type HistoricEra = Exclude<MapEra, "modern">;
 export const HISTORIC_ERAS: HistoricEra[] = [
     "ancient",
     "medieval",
+    "napoleonic",
     "worldWar1",
+    "worldWar2",
 ];
 
 /**
@@ -24,7 +26,9 @@ const CANVAS_FONTS: Record<MapEra, string> = {
     modern: '600 12px "Onest Variable"',
     medieval: '700 12px "Alegreya"',
     ancient: '700 12px "Philosopher"',
+    napoleonic: '700 12px "Alegreya"',
     worldWar1: '700 12px "Old Standard TT"',
+    worldWar2: '600 12px "Onest Variable"',
 };
 
 export function era(): MapEra {

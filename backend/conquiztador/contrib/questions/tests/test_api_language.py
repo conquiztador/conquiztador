@@ -140,7 +140,7 @@ class SeedFilesTestCase(APITestCase, TestMixin):
         self.assertEqual(question.main_category.name, "История")
 
     def test_seed_drops_retired_categories_unless_still_used(self):
-        for language, name in (("en", "Nature"), ("en", "Sport")):
+        for language, name in (("en", "Food & Drink"), ("en", "Sport")):
             Category.objects.create(
                 uuid=seed_uuid("category", language, name), name=name, language=language
             )
@@ -151,7 +151,7 @@ class SeedFilesTestCase(APITestCase, TestMixin):
         path = Path(__file__).resolve().parents[1] / "fixtures" / "seed_questions.json"
         call_command("seed_questions", file=str(path), stdout=StringIO())
 
-        self.assertFalse(Category.objects.filter(name="Nature").exists())
+        self.assertFalse(Category.objects.filter(name="Food & Drink").exists())
         self.assertTrue(Category.objects.filter(name="Sport").exists())
 
     def test_seed_file_is_playable(self):
@@ -187,7 +187,7 @@ class SeedQuestionsTestCase(APITestCase):
     def test_seed_fills_every_top_category_in_both_languages(self):
         for language in ("en", "bg"):
             tops = Category.objects.filter(language=language, parent=None)
-            self.assertEqual(tops.count(), 5)
+            self.assertEqual(tops.count(), 8)
             for top in tops:
                 with self.subTest(category=top.name):
                     questions = Question.objects.filter(main_category=top)

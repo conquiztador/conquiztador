@@ -32,7 +32,9 @@ const MATCHES = [
     { file: "tieBreaker", era: "modern", map: "bulgaria", opponents: 1 },
     { file: "ancient", era: "ancient", map: "mediterranean" },
     { file: "medieval", era: "medieval", map: "europe" },
+    { file: "napoleonic", era: "napoleonic", map: "europe1812" },
     { file: "worldWar1", era: "worldWar1", map: "europe1914" },
+    { file: "worldWar2", era: "worldWar2", map: "europe1939" },
 ];
 type Match = typeof MATCHES[number];
 

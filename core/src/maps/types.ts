@@ -1,7 +1,7 @@
 import type { MapGraph, RegionId } from "../types";
 
 /** What a map looks like and which style of game it belongs to. */
-export type MapEra = "modern" | "medieval" | "ancient" | "worldWar1";
+export type MapEra = "modern" | "medieval" | "ancient" | "napoleonic" | "worldWar1" | "worldWar2";
 
 /** A generated map: borders between regions plus how to draw them. */
 export interface MapSource {

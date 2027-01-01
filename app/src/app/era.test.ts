@@ -66,6 +66,28 @@ describe("historic eras", () => {
         expect(t().hud.round(2, 5)).toBe("Настъпление 2/5");
     });
 
+    it("has a Napoleonic look and wording of its own", () => {
+        setEra("medieval");
+        const medieval = colors();
+        setEra("napoleonic");
+        expect(document.documentElement.dataset.era).toBe("napoleonic");
+        expect(colors()).not.toEqual(medieval);
+        expect(t().hud.round(2, 5)).toBe("War 2/5");
+        setLanguage("bg");
+        expect(t().hud.round(2, 5)).toBe("Война 2/5");
+    });
+
+    it("has a World War II look and wording of its own", () => {
+        setEra("worldWar1");
+        const worldWar1 = colors();
+        setEra("worldWar2");
+        expect(document.documentElement.dataset.era).toBe("worldWar2");
+        expect(colors()).not.toEqual(worldWar1);
+        expect(t().hud.round(2, 5)).toBe("Operation 2/5");
+        setLanguage("bg");
+        expect(t().hud.round(2, 5)).toBe("Операция 2/5");
+    });
+
     it("tells listeners only about real changes", () => {
         const listener = jest.fn();
         const stop = onEraChange(listener);

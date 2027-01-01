@@ -20,10 +20,7 @@ NAMESPACE = uuid.UUID("6f3b8f0e-6a0e-4f6c-9d3e-2a1f4b9c7e10")
 SEED_AUTHOR_EMAIL = "questions@conquiztador.local"
 # Categories of earlier seeds that the tree no longer has under these names.
 RETIRED_CATEGORIES = [
-    ("en", "Nature"),
-    ("bg", "Природа"),
     ("en", "Sport"),
-    ("bg", "Спорт"),
     ("en", "Food & Drink"),
     ("bg", "Храна и напитки"),
 ]

@@ -120,6 +120,15 @@ const HISTORIC_MODES = [
         over: "Peace at last",
     },
     {
+        era: "napoleonic",
+        card: "Napoleonic",
+        mode: "Napoleonic mode",
+        map: "Italy 1796",
+        about: /Bonaparte's first campaigns/,
+        round: "War 1/1",
+        over: "Peace is signed",
+    },
+    {
         era: "worldWar1",
         card: "World War I",
         mode: "World War I mode",
@@ -127,6 +136,15 @@ const HISTORIC_MODES = [
         about: /sectors around the trench line/,
         round: "Offensive 1/1",
         over: "The guns fall silent",
+    },
+    {
+        era: "worldWar2",
+        card: "World War II",
+        mode: "World War II mode",
+        map: "Eastern Front",
+        about: /from Leningrad and Moscow to Stalingrad/,
+        round: "Operation 1/1",
+        over: "Cease-fire",
     },
 ];
 for (const { era, card, mode, map, about, round, over } of HISTORIC_MODES)

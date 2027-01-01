@@ -30,7 +30,9 @@ const SHOWN_MAP: Record<MapEra, MapId> = {
     modern: "bulgaria",
     medieval: "europe",
     ancient: "mediterranean",
+    napoleonic: "europe1812",
     worldWar1: "europe1914",
+    worldWar2: "europe1939",
 };
 const SHIELDS = 3;
 const SIEGE_STEP_MS = 1600;

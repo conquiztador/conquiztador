@@ -47,6 +47,9 @@ history | History | История
     ottoman-empire | Ottoman Empire | Османска империя
     french-revolution | French Revolution | Френска революция
     napoleonic-wars | Napoleonic Wars | Наполеонови войни
+      napoleon | Napoleon Bonaparte | Наполеон Бонапарт
+      napoleonic-battles | Battles of the Napoleonic Wars | Битки от Наполеоновите войни
+      napoleonic-europe | Europe in the Age of Napoleon | Европа по времето на Наполеон
     reformation | Reformation and Wars of Religion | Реформация и религиозни войни
   modern-history | Modern History | Нова и съвременна история
     nineteenth-century | 19th Century | XIX век
@@ -60,6 +63,13 @@ history | History | История
       ww1-air-and-sea | World War I in the Air and at Sea | Първата световна война по въздух и море
       ww1-home-front | World War I Home Front | Тилът през Първата световна война
     world-war-2 | World War II | Втора световна война
+      ww2-western-front | Western Front of World War II | Западен фронт през Втората световна война
+      ww2-eastern-front | Eastern Front of World War II | Източен фронт през Втората световна война
+      ww2-pacific | World War II in Asia and the Pacific | Втората световна война в Азия и Тихия океан
+      ww2-mediterranean | World War II in Africa and the Mediterranean | Втората световна война в Африка и Средиземноморието
+      ww2-balkans | Bulgaria and the Balkans in World War II | България и Балканите през Втората световна война
+      ww2-weapons | Weapons and Technology of World War II | Оръжия и техника на Втората световна война
+      ww2-home-front | World War II Home Front and Resistance | Тилът и Съпротивата през Втората световна война
     cold-war | Cold War | Студена война
     interwar-period | Interwar Period | Период между световните войни
   american-history | History of the Americas | История на Америка
@@ -130,27 +140,15 @@ science | Science | Наука
     elements | Chemical Elements | Химични елементи
     materials | Materials and Everyday Chemistry | Материали и химия в бита
   biology | Biology | Биология
-    animals | Animals | Животни
-      mammals | Mammals | Бозайници
-      birds | Birds | Птици
-      sea-life | Sea Life | Морски живот
-      insects-and-spiders | Insects and Spiders | Насекоми и паяци
-      reptiles-and-amphibians | Reptiles and Amphibians | Влечуги и земноводни
-      fish | Fish | Риби
-    plants | Plants | Растения
-      trees | Trees | Дървета
     human-body | Human Body and Medicine | Човешко тяло и медицина
       medicine | Diseases and Medicine | Болести и медицина
     genetics-and-evolution | Genetics and Evolution | Генетика и еволюция
-    fungi | Fungi | Гъби
-    bulgarian-nature | Nature of Bulgaria | Природата на България
   astronomy | Astronomy | Астрономия
     solar-system | Solar System | Слънчева система
     space-exploration | Space Exploration | Изследване на Космоса
     stars-and-galaxies | Stars and Galaxies | Звезди и галактики
   mathematics | Mathematics | Математика
   earth-science | Earth Science | Науки за Земята
-    prehistoric-life | Prehistoric Life | Праисторически живот
     minerals-and-rocks | Minerals and Rocks | Минерали и скали
     weather | Weather and Atmosphere | Време и атмосфера
   technology | Technology | Технологии
@@ -158,32 +156,35 @@ science | Science | Наука
     inventions | Inventions | Изобретения
   scientists | Scientists | Учени
   bulgarian-science | Bulgarian Science | Българска наука
+nature | Nature | Природа
+  animals | Animals | Животни
+    mammals | Mammals | Бозайници
+    birds | Birds | Птици
+    sea-life | Sea Life | Морски живот
+    insects-and-spiders | Insects and Spiders | Насекоми и паяци
+    reptiles-and-amphibians | Reptiles and Amphibians | Влечуги и земноводни
+    fish | Fish | Риби
+    animal-behaviour | Animal Behaviour and Records | Поведение и рекорди при животните
+    pets-and-farm-animals | Pets and Farm Animals | Домашни любимци и селскостопански животни
+  plants | Plants | Растения
+    trees | Trees | Дървета
+    flowers | Flowers | Цветя
+    crops | Crops, Fruit and Vegetables | Земеделски култури, плодове и зеленчуци
+  fungi | Fungi | Гъби
+  prehistoric-life | Prehistoric Life | Праисторически живот
+  bulgarian-nature | Nature of Bulgaria | Природата на България
+  ecosystems | Ecosystems and Conservation | Екосистеми и опазване на природата
 culture | Culture | Култура
   music | Music | Музика
     classical-music | Classical Music and Opera | Класическа музика и опера
       opera | Opera | Опера
-    popular-music | Popular Music | Популярна музика
-      eurovision | Eurovision | Евровизия
     musical-instruments | Musical Instruments | Музикални инструменти
   visual-arts | Visual Arts | Изобразително изкуство
     painting | Painting | Живопис
     sculpture | Sculpture | Скулптура
     museums | Museums and Galleries | Музеи и галерии
   architecture | Architecture | Архитектура
-  film-and-tv | Film and Television | Кино и телевизия
-    animation | Animation | Анимация
-    television | Television | Телевизия
   theatre-and-dance | Theatre and Dance | Театър и танц
-  sports | Sports | Спорт
-    football | Football | Футбол
-    olympics | Olympic Games | Олимпийски игри
-    bulgarian-sport | Bulgarian Sport | Български спорт
-    winter-sports | Winter Sports | Зимни спортове
-    athletics | Athletics | Лека атлетика
-    tennis | Tennis | Тенис
-    motorsport | Motorsport | Моторни спортове
-    combat-sports | Combat Sports | Бойни спортове
-    team-sports | Team Sports | Отборни спортове
   mythology | Mythology | Митология
     greek-mythology | Greek Mythology | Гръцка митология
     norse-mythology | Norse Mythology | Скандинавска митология
@@ -200,16 +201,48 @@ culture | Culture | Култура
   languages | Languages | Езици
     writing-systems | Alphabets and Writing Systems | Азбуки и писмености
     word-origins | Word Origins | Произход на думите
-  games | Games | Игри
-    chess | Chess | Шахмат
-    video-games | Video Games | Видеоигри
-    card-games | Card Games | Игри с карти
   bulgarian-culture | Bulgarian Culture | Българска култура
     bulgarian-music | Bulgarian Music | Българска музика
     bulgarian-film | Bulgarian Film and Theatre | Българско кино и театър
     bulgarian-art | Bulgarian Art and Architecture | Българско изкуство и архитектура
     bulgarian-folklore | Bulgarian Folklore and Customs | Български фолклор и обичаи
   fashion | Fashion | Мода
+entertainment | Entertainment | Развлечения
+  film-and-tv | Film and Television | Кино и телевизия
+    film-directors | Film Directors | Режисьори
+    actors | Actors | Актьори
+    film-characters | Film Characters | Филмови герои
+    animation | Animation | Анимация
+    television | Television | Телевизия
+  popular-music | Popular Music | Популярна музика
+    bands | Bands | Групи
+    songs-and-albums | Songs and Albums | Песни и албуми
+    eurovision | Eurovision | Евровизия
+  games | Games | Игри
+    chess | Chess | Шахмат
+    video-games | Video Games | Видеоигри
+    card-games | Card Games | Игри с карти
+    board-games | Board Games | Настолни игри
+  comics | Comics and Superheroes | Комикси и супергерои
+sports | Sports | Спорт
+  football | Football | Футбол
+    world-cup | Football World Cup | Световно първенство по футбол
+  olympics | Olympic Games | Олимпийски игри
+  bulgarian-sport | Bulgarian Sport | Български спорт
+  winter-sports | Winter Sports | Зимни спортове
+  athletics | Athletics | Лека атлетика
+  tennis | Tennis | Тенис
+  motorsport | Motorsport | Моторни спортове
+  combat-sports | Combat Sports | Бойни спортове
+  team-sports | Team Sports | Отборни спортове
+  basketball | Basketball | Баскетбол
+  volleyball | Volleyball | Волейбол
+  cycling | Cycling | Колоездене
+  water-sports | Water Sports | Водни спортове
+  gymnastics | Gymnastics | Гимнастика
+  weightlifting | Weightlifting | Вдигане на тежести
+  golf-and-snooker | Golf and Snooker | Голф и снукър
+  sports-rules | Rules and Equipment | Правила и екипировка
 literature | Literature | Литература
   bulgarian-literature | Bulgarian Literature | Българска литература
     ivan-vazov | Ivan Vazov | Иван Вазов

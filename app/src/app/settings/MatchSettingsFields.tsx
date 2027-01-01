@@ -174,6 +174,7 @@ export function ModeFields({
         <>
             <Setting label={m.modes.mode}>
                 <Choice<MapEra>
+                    names
                     options={(["modern", ...HISTORIC_ERAS] as const).map(
                         (e) => ({
                             value: e,
