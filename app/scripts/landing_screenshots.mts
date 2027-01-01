@@ -82,12 +82,12 @@ const DECKS = { en: deck("en"), bg: deck("bg") };
 const django: DjangoClient = {
     // Every browser is its own player, so the matches can run side by side.
     async me(token) {
-        return { uuid: token, displayName: "Player", points: 0 };
+        return { uuid: token, displayName: "Player", points: 0, avatar: "" };
     },
     async deck(language) {
         return DECKS[language];
     },
-    async award(_, players) {
+    async award({ players }) {
         return Object.fromEntries(players.map((p) => [p.user, 0]));
     },
 };

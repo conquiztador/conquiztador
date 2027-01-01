@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { Messages, playerName, useMessages } from "app/i18n";
+import { Avatar } from "app/ui/Avatar";
 import { Icon } from "app/ui/Icon";
 import { css } from "app/ui/store";
 
@@ -133,6 +134,11 @@ function Player({ player: p }: { player: HudPlayer }) {
         >
             <span className="dot" style={{ background: css(p.color) }} />
             <span className="hud-name">
+                {p.avatar && (
+                    <>
+                        <Avatar id={p.avatar} name={p.name} />{" "}
+                    </>
+                )}
                 {playerName(p)}
                 {p.isBot && <Icon name="bot" />}
             </span>

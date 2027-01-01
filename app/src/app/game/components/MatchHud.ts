@@ -7,6 +7,8 @@ export interface HudPlayer {
     name: string;
     color: number;
     isBot: boolean;
+    /** One of `AVATARS`, or "" for none. */
+    avatar: string;
     regions: number;
     capitalHp: number;
     eliminated: boolean;

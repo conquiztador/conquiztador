@@ -53,6 +53,13 @@ class AwardPointsTestCase(APITestCase, TestMixin):
         self.assertEqual(self.alice.points, 230)
         self.assertEqual(PointsEntry.objects.filter(user=self.alice).count(), 2)
 
+    def test_remembers_whether_the_match_was_against_humans(self):
+        self.award(self.payload(against_humans=True))
+        self.award(self.payload(match_id=str(uuid.uuid4())))
+
+        matches = PointsEntry.objects.filter(against_humans=True)
+        self.assertEqual({str(e.match_id) for e in matches}, {self.match_id})
+
     def test_retrying_the_same_match_pays_once(self):
         self.award(self.payload())
         response = self.award(self.payload())
@@ -172,6 +179,7 @@ class LedgerAndMeTestCase(APITestCase, TestMixin):
                 "username": None,
                 "display_name": "carol",
                 "points": 100,
+                "avatar": "",
             },
         )
 

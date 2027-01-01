@@ -7,8 +7,8 @@ import { CloseCode } from "./connection.js";
 import type { DjangoClient } from "./django.js";
 import { GameServer, startGameServer } from "./server.js";
 
-const ALICE: PublicUser = { uuid: "u-alice", displayName: "alice", points: 0 };
-const BOB: PublicUser = { uuid: "u-bob", displayName: "bob", points: 0 };
+const ALICE: PublicUser = { uuid: "u-alice", displayName: "alice", points: 0, avatar: "" };
+const BOB: PublicUser = { uuid: "u-bob", displayName: "bob", points: 0, avatar: "" };
 
 /** Fake Django: "good-token" is Alice, "bob-token" Bob, "broken-token" an outage; anything else is invalid. */
 const django: DjangoClient = {
@@ -122,7 +122,7 @@ describe("connection auth", () => {
         c.socket.close();
     });
 
-    it("routes match input, refusing it outside a match", async () => {
+    it("routes match input and chat, refusing them outside a room", async () => {
         const c = await connect();
         c.send({ type: "auth", token: "good-token", protocol: PROTOCOL_VERSION });
         assert.equal((await c.next()).type, "welcome");
@@ -130,6 +130,7 @@ describe("connection auth", () => {
             { type: "usePowerUp", kind: "fiftyFifty" },
             { type: "usePowerUp", kind: "fortify", regionId: "sofia" },
             { type: "selectRegion", regionId: "sofia" },
+            { type: "sendChat", text: "hi" },
         ]) {
             c.send(message);
             assert.equal(((await c.next()) as { code: string }).code, "not_in_room");

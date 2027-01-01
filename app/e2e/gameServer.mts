@@ -9,7 +9,7 @@ import type { DjangoClient } from "../../server/src/django.js";
 import { startGameServer } from "../../server/src/server.js";
 
 const TOKEN = "e2e-token";
-const USER = { uuid: "u-e2e", displayName: "tester", points: 0 };
+const USER = { uuid: "u-e2e", displayName: "tester", points: 0, avatar: "" };
 
 const DECK: QuestionDeck = {
     mcq: Array.from({ length: 10 }, (_, i) => ({
@@ -33,7 +33,7 @@ const django: DjangoClient = {
     async deck() {
         return DECK;
     },
-    async award(_, players) {
+    async award({ players }) {
         return Object.fromEntries(players.map((p) => [p.user, 100]));
     },
 };

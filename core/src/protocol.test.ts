@@ -2,6 +2,7 @@ import { describe, it, expect } from "@jest/globals";
 
 import { MAP_IDS } from "./maps";
 import {
+    CHAT_MAX_LENGTH,
     ClientMessage,
     POINT_VALUES,
     PROTOCOL_VERSION,
@@ -28,6 +29,7 @@ describe("ClientMessage", () => {
             { type: "setSeat", index: 0, seat: { kind: "open" } },
             { type: "lockRoom" },
             { type: "unlockRoom" },
+            { type: "sendChat", text: "Good luck!" },
             { type: "selectRegion", regionId: "sofia" },
             { type: "answer", value: 2 },
             { type: "usePowerUp", kind: "fiftyFifty" },
@@ -53,6 +55,13 @@ describe("ClientMessage", () => {
         expect(
             ClientMessage.safeParse({ type: "auth", token: "x".repeat(201), protocol: 1 }).success
         ).toBe(false);
+    });
+
+    it("trims chat messages and rejects empty or long ones", () => {
+        const text = (t: string) => ClientMessage.safeParse({ type: "sendChat", text: t });
+        expect(text("  hi ").data).toEqual({ type: "sendChat", text: "hi" });
+        expect(text("x".repeat(CHAT_MAX_LENGTH)).success).toBe(true);
+        for (const bad of ["", "   ", "x".repeat(CHAT_MAX_LENGTH + 1)]) expect(text(bad).success).toBe(false);
     });
 
     it("rejects bad room names", () => {

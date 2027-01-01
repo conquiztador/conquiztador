@@ -32,12 +32,24 @@ class PointsEntry(models.Model):
         _("Count"), help_text=_("How many times it happened in the match.")
     )
     amount = models.IntegerField(_("Amount"))
+    against_humans = models.BooleanField(
+        _("Against humans"),
+        default=False,
+        help_text=_(
+            "The match started with at least two human players. Only these "
+            "count on the leaderboards."
+        ),
+    )
     created_at = models.DateTimeField(_("Created at"), auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at"]
         verbose_name = _("Points entry")
         verbose_name_plural = _("Points entries")
+        indexes = [
+            # The leaderboards read every entry of a period.
+            models.Index(fields=["against_humans", "created_at"]),
+        ]
         constraints = [
             # A match credits each reason to a player at most once, so a
             # retried award request can't pay out twice.

@@ -126,6 +126,10 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 ### 2.7 Points & Rewards
 
 - **Accounts:** Multiplayer and single-player both require a logged-in account. Single-player is a private room with bots only, run by the game server like any other match, so its points can't be faked. Email case never matters. Passwords must pass Django's validators (at least 8 characters, not common, not all digits, not like the email). After 10 wrong passwords in a minute, logins to that account are refused until the minute is over. Registration and password reset ask for the password twice (checked in the client). A new account can't log in until the emailed link is opened; logging in with the right password sends it again. A password reset link also confirms the address and ends the account's other logins. Both links last 3 days, work once, and are sent at most once a minute. A reset request gets the same answer whether or not the account exists.
+- **Settings page** (from the landing page and the menu, needs a login):
+  - **Avatar:** one of 12 preselected pictures (drawn in `app/src/app/ui/Avatar.tsx`), or none, which shows the first letter of the name. Players can't upload pictures. The ids are listed twice, in `AVATARS` (`core/src/protocol.ts`) and `Avatar` (`backend/conquiztador/contrib/users/models.py`); keep the two in step. Avatars show in rooms, chat, the match HUD and leaderboards.
+  - **Password:** changing it needs the current one and ends the account's logins everywhere else. Wrong guesses count towards the login limit above.
+  - **Deleting the account** needs the password, happens at once and can't be undone. The player's points go with it, so they also disappear from the leaderboards. Questions they wrote stay, without an author.
 - **Point values** (human players only; bots earn nothing):
 
   | Event | Points |
@@ -140,6 +144,7 @@ Power-ups visible to everyone: each player's charges and every use (but only the
 - Points are computed by the game server, never trusted from the client, and saved to the player's account as ledger entries (with a running balance).
 - "Correct answer" counts multiple-choice answers only; a tie-breaker counts as a win only for the closer (or, if equal, faster) player.
 - Each player's points are saved once at the end of the match, with a per-event breakdown, and the game-over screen shows what they earned. A player who leaves early keeps what they earned so far but gets no victory bonus; once a bot plays their seat, the seat earns nothing more. If a player deletes their account mid-match, only their points are dropped; everyone else is still credited. If Django can't be reached, saving is retried in the background for about ten minutes; points that still can't be saved are logged. The same match is never credited twice (the ledger is unique per player, match and event).
+- The game server also says whether the match was **against humans** (§2.11), which is saved with the points.
 - Saved points will be spent on purchases later (not designed yet).
 
 ### 2.8 Multiplayer Timing & Connection Rules
@@ -174,6 +179,20 @@ The room setting `map` picks the map, and every map belongs to an **era**, which
 - Historic regions are unions of modern provinces, so their borders are approximate and don't claim to show one exact year.
 - Some regions border each other **across the sea** (drawn as dashed lines); those attacks work like any other.
 - Each historic mode has its own wording (medieval: capital → throne, round → campaign; ancient: capital → citadel, round → year; Napoleonic: capital → palace, round → war; World War I: capital → headquarters, round → offensive; World War II: capital → command post, round → operation), palette, fonts and battle / victory screens.
+
+### 2.10 Chat
+
+- Players in a room can write to each other, in the room and during the match. Single-player has no chat, and during a match it only shows if there is (or was) another person in the room.
+- A message is plain text of up to 200 characters. A player can send 5 messages per 10 seconds; the next ones are refused, and the client keeps the text so it can be sent again.
+- The game server keeps the room's last 50 messages in memory, through rematches, and sends them to anyone who joins or reconnects. They're gone when the room closes; nothing is saved to Django.
+- **The chat never gets in the way of a question:** in your own battle it's hidden from the start until you've answered. On tall screens the open chat also closes when it's your turn to choose on the map. What you were writing is kept. While the chat is closed, a new message shows for 5 seconds next to its button, which counts the unread ones.
+
+### 2.11 Leaderboards
+
+- Four boards: **games won**, **total points**, **capitals captured** and **correct answers** (multiple choice, as in §2.7). Four periods: **today**, **this week** (from Monday), **this month** and the **last 12 months**. Days start at midnight in the server's time zone (`TIME_ZONE`).
+- **Only matches against humans count:** the match started with at least two human players. It still counts if the others leave early, and everything earned in it counts, including against bots and neutral regions in the same match.
+- Each board shows the top 50; players with the same score share a place. A player's own place is always shown if they have a score. Only logged-in players can see the boards.
+- They're computed from the points ledger (`backend/conquiztador/contrib/points/leaderboards.py`), so nothing has to be reset when a period ends. For matches from before the ledger recorded who played, two accounts earning points in one match counts as a match against humans.
 
 ---
 

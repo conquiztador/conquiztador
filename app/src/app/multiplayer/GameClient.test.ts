@@ -19,6 +19,7 @@ import { en } from "app/i18n/en";
 import { localPlayerId } from "app/i18n";
 import { installMemoryStorage } from "app/testing/memoryStorage";
 
+import { chatStore, setChatDraft, setChatReading } from "./chatStore";
 import { gameClient, multiplayerStore } from "./GameClient";
 
 jest.mock("axios");
@@ -27,7 +28,7 @@ const post = axios.post as jest.MockedFunction<typeof axios.post>;
 const isAxiosError = (axios.isAxiosError as unknown) as jest.Mock;
 
 const TOKEN_KEY = "conquiztador.token";
-const USER = { uuid: "u-alice", displayName: "alice", points: 10 };
+const USER = { uuid: "u-alice", displayName: "alice", points: 10, avatar: "" };
 
 /** Records what the client sends; tests drive the server side. */
 class FakeSocket {
@@ -794,5 +795,126 @@ describe("single player", () => {
         gameClient.quitMatch();
         expect(gameClient.onExit).toHaveBeenCalled();
         expect(socket().closedWith).toBe(1000);
+    });
+});
+
+describe("settings and leaderboards", () => {
+    it("open without a connection and lead back to where they came from", () => {
+        openRooms();
+        const rooms = socket();
+
+        gameClient.openPage("leaderboard");
+        expect(rooms.closedWith).toBe(1000);
+        gameClient.openPage("settings");
+        expect(state()).toMatchObject({ screen: "settings", user: USER });
+
+        gameClient.back();
+        expect(state().screen).toBe("rooms");
+        expect(socket()).not.toBe(rooms);
+
+        gameClient.exit();
+        gameClient.openPage("settings");
+        gameClient.back();
+        expect(state().screen).toBe("closed");
+        expect(gameClient.onExit).toHaveBeenCalledTimes(2);
+    });
+
+    it("come back after logging in", async () => {
+        post.mockResolvedValue({ data: { token: "tok" } });
+        gameClient.openPage("settings");
+        expect(state().screen).toBe("login");
+
+        await gameClient.login("a@example.com", "secret");
+        expect(state().screen).toBe("settings");
+
+        gameClient.loginExpired();
+        expect(state().screen).toBe("login");
+        expect(notice()).toMatch(/logged out/);
+        expect(storage.has(TOKEN_KEY)).toBe(false);
+
+        await gameClient.login("a@example.com", "secret");
+        expect(state().screen).toBe("settings");
+    });
+
+    it("forget the login of a deleted account", () => {
+        storage.set(TOKEN_KEY, "tok");
+        gameClient.openPage("settings");
+
+        gameClient.accountDeleted();
+
+        expect(storage.has(TOKEN_KEY)).toBe(false);
+        expect(state()).toMatchObject({ screen: "login", user: null });
+        expect(notice()).toBe("Your account was deleted.");
+    });
+});
+
+describe("chat", () => {
+    const BOB = { uuid: "u-bob", displayName: "bob", avatar: "" };
+    const say = (id: number, text: string, from = BOB) =>
+        socket().receive({ type: "chat", message: { id, from, text } });
+    const texts = () => chatStore.get().messages.map((m) => m.text);
+
+    beforeEach(() => {
+        openRooms();
+        socket().receive({ type: "room", room: room({ id: "r1" }) });
+    });
+    afterEach(() => {
+        setChatReading(false);
+        enterAnotherRoom();
+    });
+    const enterAnotherRoom = () =>
+        socket().receive({ type: "room", room: room({ id: "other" }) });
+
+    it("collects messages and counts the unread ones", () => {
+        say(1, "hi");
+        say(2, "mine", USER);
+        expect(texts()).toEqual(["hi", "mine"]);
+        expect(chatStore.get().unread).toBe(1);
+
+        setChatReading(true);
+        say(3, "seen");
+        expect(chatStore.get().unread).toBe(0);
+    });
+
+    it("keeps the messages in the same room and drops them in another", () => {
+        say(1, "hi");
+        socket().receive({ type: "room", room: room({ id: "r1" }) });
+        expect(texts()).toEqual(["hi"]);
+
+        enterAnotherRoom();
+        expect(texts()).toEqual([]);
+
+        socket().receive({
+            type: "chatHistory",
+            messages: [{ id: 7, from: BOB, text: "earlier" }],
+        });
+        expect(texts()).toEqual(["earlier"]);
+        expect(chatStore.get().unread).toBe(0);
+    });
+
+    it("sends, and gives the text back when it was too fast", () => {
+        setChatDraft("hello");
+        gameClient.sendChat("hello");
+        expect(socket().sent).toContainEqual({
+            type: "sendChat",
+            text: "hello",
+        });
+        expect(chatStore.get().draft).toBe("");
+
+        socket().receive({ type: "error", code: "chat_too_fast", message: "" });
+        expect(chatStore.get()).toMatchObject({
+            draft: "hello",
+            tooFast: true,
+        });
+        expect(state().notice).toBeNull();
+    });
+
+    it("keeps the text while offline", () => {
+        setChatDraft("hello");
+        socket().readyState = 3;
+
+        gameClient.sendChat("hello");
+
+        expect(chatStore.get().draft).toBe("hello");
     });
 });

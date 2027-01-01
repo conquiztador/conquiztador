@@ -31,9 +31,9 @@ const client = () => new HttpDjangoClient("http://django", "secret");
 
 describe("HttpDjangoClient.me", () => {
     it("maps the response and sends the token", async () => {
-        const calls = stubFetch(() => ({ body: { uuid: "u1", display_name: "Ann", points: 120 } }));
+        const calls = stubFetch(() => ({ body: { uuid: "u1", display_name: "Ann", points: 120, avatar: "owl" } }));
         const user = await client().me("tok");
-        assert.deepEqual(user, { uuid: "u1", displayName: "Ann", points: 120 });
+        assert.deepEqual(user, { uuid: "u1", displayName: "Ann", points: 120, avatar: "owl" });
         assert.equal(calls[0].url, "http://django/api/users/me/");
         assert.equal((calls[0].init?.headers as Record<string, string>).Authorization, "Token tok");
     });
@@ -149,16 +149,16 @@ describe("HttpDjangoClient.award", () => {
     it("posts the match and returns balances", async () => {
         const players = [{ user: "u1", entries: [{ reason: "victory", count: 1, amount: 200 }] }];
         const calls = stubFetch(() => ({ body: { balances: { u1: 320 } } }));
-        const balances = await client().award("match-1", players);
+        const balances = await client().award({ matchId: "match-1", againstHumans: true, players });
         assert.deepEqual(balances, { u1: 320 });
         assert.equal(calls[0].init?.method, "POST");
-        assert.deepEqual(JSON.parse(String(calls[0].init?.body)), { match_id: "match-1", players });
+        assert.deepEqual(JSON.parse(String(calls[0].init?.body)), { match_id: "match-1", against_humans: true, players });
         assert.equal((calls[0].init?.headers as Record<string, string>)["X-Game-Server-Secret"], "secret");
     });
 
     it("throws on an HTTP error", async () => {
         stubFetch(() => ({ status: 500 }));
-        await assert.rejects(client().award("m", []), /500/);
+        await assert.rejects(client().award({ matchId: "m", againstHumans: false, players: [] }), /500/);
     });
 });
 
@@ -171,7 +171,7 @@ describe("HttpDjangoClient timeouts", () => {
         try {
             await assert.rejects(django.me("t"), { name: "TimeoutError" });
             await assert.rejects(django.deck("en", "any"), { name: "TimeoutError" });
-            await assert.rejects(django.award("m", []), { name: "TimeoutError" });
+            await assert.rejects(django.award({ matchId: "m", againstHumans: false, players: [] }), { name: "TimeoutError" });
         } finally {
             slow.closeAllConnections();
             slow.close();

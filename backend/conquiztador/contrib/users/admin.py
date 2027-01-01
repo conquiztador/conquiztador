@@ -9,6 +9,7 @@ class UserAdmin(BaseUserAdmin):
     form = forms.CustomUserChangeForm
     add_form = forms.CustomUserCreationForm
     list_display = ("email", "first_name", "last_name", "is_staff")
+    fieldsets = (*BaseUserAdmin.fieldsets, (None, {"fields": ("avatar",)}))
     add_fieldsets = (
         (
             None,

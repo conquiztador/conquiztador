@@ -136,6 +136,7 @@
     opacity: 0.55;
 }
 .hud-name {
+    --avatar: 22px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -176,6 +177,13 @@
 }
 .hud-footer .hud-quit {
     width: 100%;
+}
+/* Room for the chat button (multiplayer/Chat.css). */
+#screen-root:has(.match-chat) .hud-footer {
+    padding-right: 48px;
+}
+#screen-root:has(.match-chat) .hud-top .hud-message {
+    margin-right: 48px;
 }
 
 /* Phones on their side: everything on fewer lines. */

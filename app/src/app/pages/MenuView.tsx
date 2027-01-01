@@ -12,6 +12,7 @@ export interface MenuViewState {
     /** Payload: the mode to set up. */
     onNewGame: (era: MapEra) => void;
     onMultiplayer: () => void;
+    onPage: (page: "settings" | "leaderboard") => void;
     /** Back to the landing page. */
     onAbout: () => void;
 }
@@ -20,6 +21,7 @@ export const menuStore = createStore<MenuViewState>({
     visible: false,
     onNewGame: () => undefined,
     onMultiplayer: () => undefined,
+    onPage: () => undefined,
     onAbout: () => undefined,
 });
 
@@ -53,8 +55,14 @@ function MenuButton({
 }
 
 export function MenuView() {
-    const { visible, onNewGame, onMultiplayer, onAbout } = menuStore.use();
-    const { menu: m, modes } = useMessages();
+    const {
+        visible,
+        onNewGame,
+        onMultiplayer,
+        onPage,
+        onAbout,
+    } = menuStore.use();
+    const { menu: m, modes, leaderboard, profile } = useMessages();
     if (!visible) return null;
 
     return (
@@ -77,9 +85,20 @@ export function MenuView() {
                     details={m.multiplayerDetails}
                     onClick={onMultiplayer}
                 />
-                <button className="link menu-about" onClick={onAbout}>
-                    {m.about}
-                </button>
+                <div className="menu-links">
+                    <button
+                        className="link"
+                        onClick={() => onPage("leaderboard")}
+                    >
+                        {leaderboard.title}
+                    </button>
+                    <button className="link" onClick={() => onPage("settings")}>
+                        {profile.title}
+                    </button>
+                    <button className="link" onClick={onAbout}>
+                        {m.about}
+                    </button>
+                </div>
             </div>
         </main>
     );

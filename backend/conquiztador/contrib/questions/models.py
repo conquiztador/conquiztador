@@ -67,7 +67,12 @@ class Question(TimestampedModel):
         help_text=_("The correct value for numeric questions."),
     )
     author = models.ForeignKey(
-        UserModel, related_name="questions", on_delete=models.CASCADE
+        UserModel,
+        related_name="questions",
+        # Players can delete their account; what they wrote stays in the game.
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
     )
     categories = models.ManyToManyField(
         Category,
@@ -110,7 +115,12 @@ class Answer(TimestampedModel):
     uuid = models.UUIDField(default=uuid.uuid4, primary_key=True)
     text = models.CharField(_("Text"), max_length=254)
     author = models.ForeignKey(
-        UserModel, related_name="answers", on_delete=models.CASCADE
+        UserModel,
+        related_name="answers",
+        # Players can delete their account; what they wrote stays in the game.
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
     )
     question = models.ForeignKey(
         Question,

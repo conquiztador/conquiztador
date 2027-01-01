@@ -1,0 +1,176 @@
+.chat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    background: var(--sunken);
+    font-size: 14px;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.chat-messages li {
+    --avatar: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.chat-messages li > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.chat-problem {
+    margin: 0;
+    color: var(--wrong);
+    font-size: 13px;
+}
+.chat-form {
+    display: flex;
+    gap: 6px;
+}
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming into the field */
+}
+.chat-form .button {
+    flex: none;
+    width: 48px;
+    padding: 0;
+}
+/* In the room, under the seats. */
+.card > .chat .chat-messages {
+    flex: none;
+    height: 148px;
+}
+
+/* During a match. */
+.match-chat {
+    position: fixed;
+    z-index: 4; /* over the battles of others */
+}
+/* In the corner of the HUD column, next to Quit (see .hud-footer). */
+.match-chat.side {
+    right: 20px;
+    bottom: 16px;
+}
+/* At the end of the status line. */
+.match-chat.top {
+    top: 56px;
+    right: 12px;
+}
+/* A battle fills a tall screen: move from its header to its empty corner. */
+.match-chat.top.battle {
+    top: auto;
+    right: 16px;
+    bottom: max(16px, (100vh - 720px) / 2);
+}
+#screen-root:has(.match-chat.top) .battle-status {
+    padding: 0 44px;
+}
+.match-chat-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 36px;
+    border: none;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+}
+.match-chat-button:hover {
+    background: var(--ink-hover);
+}
+.match-chat-unread {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    padding: 0 5px;
+    border-radius: 99px;
+    background: var(--wrong);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+}
+.match-chat-preview {
+    position: absolute;
+    right: 0;
+    display: -webkit-box;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 24px));
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    animation: rise-in 200ms ease-out;
+}
+.side .match-chat-preview,
+.battle .match-chat-preview {
+    bottom: 48px;
+}
+.top:not(.battle) .match-chat-preview {
+    top: 44px;
+}
+.match-chat-panel {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 12px 12px;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 32px rgba(26, 33, 48, 0.3);
+}
+.match-chat-panel header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.match-chat-panel .corner-button {
+    margin-right: -8px;
+}
+.match-chat-panel .chat {
+    flex: 1;
+}
+/* Over the lower part of the HUD column, so the map stays free. */
+.side .match-chat-panel {
+    right: 8px;
+    bottom: 8px;
+    width: var(--hud);
+    height: min(340px, 100vh - 16px);
+}
+/* Under the status line, where a phone's keyboard doesn't reach. */
+.top .match-chat-panel {
+    top: 96px;
+    left: 8px;
+    right: 8px;
+    height: min(280px, 45vh);
+}

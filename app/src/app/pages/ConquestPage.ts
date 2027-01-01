@@ -36,7 +36,7 @@ import {
 import { setEra, onEraChange } from "app/era";
 import { colors, playerColors, wait } from "app/game/ui";
 import type { SceneKind } from "app/ui/Scene";
-import { gameClient } from "app/multiplayer/GameClient";
+import { gameClient, multiplayerStore } from "app/multiplayer/GameClient";
 import { sfx } from "app/audio/sfx";
 
 type PromptKind = Extract<MatchEvent, { kind: "prompt" }>["prompt"];
@@ -483,6 +483,7 @@ export class ConquestPage extends Page {
                     name: p.name,
                     color: this.colors[p.id],
                     isBot: p.kind === "bot",
+                    avatar: this.avatarOf(p.id),
                     regions: owned.length,
                     capitalHp: owned.find((t) => t.isCapital)?.hp ?? 0,
                     eliminated: p.eliminated,
@@ -494,6 +495,14 @@ export class ConquestPage extends Page {
             }),
         }));
         this.syncPowerUps();
+    }
+
+    /** From the room: the match itself knows players by name only. */
+    private avatarOf(id: PlayerId): string {
+        for (const seat of multiplayerStore.get().room?.seats ?? [])
+            if (seat.kind === "open" && seat.player?.uuid === id)
+                return seat.player.avatar;
+        return "";
     }
 
     private activeId(): PlayerId | null {

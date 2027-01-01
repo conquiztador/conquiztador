@@ -105,6 +105,8 @@ const arpeggio = (root: number, step = 0.09, wave: Wave = "square") =>
 
 export const sfx = {
     click: () => play([{ freq: 660, dur: 0.06, wave: "square", gain: 0.15 }]),
+    /** A chat message from someone else. */
+    message: () => play([{ freq: 880, to: 1175, dur: 0.1, gain: 0.15 }]),
     select: () =>
         play([{ freq: 440, to: 880, dur: 0.12, wave: "triangle", gain: 0.3 }]),
     battleStart: () => {

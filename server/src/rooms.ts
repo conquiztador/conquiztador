@@ -1,5 +1,7 @@
 import {
     ALL_POWER_UPS,
+    CHAT_HISTORY,
+    ChatMessage,
     DEFAULT_CONFIG,
     DEFAULT_MAP,
     Difficulty,
@@ -13,6 +15,7 @@ import {
     PublicUser,
     ROOM_COUNTDOWN_MS,
     RoomLeftReason,
+    RoomPlayer,
     RoomSettings,
     RoomStatus,
     RoomSummary,
@@ -23,8 +26,8 @@ import {
 } from "@conquiztador/core";
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
 
-import type { AwardPlayer, DjangoClient } from "./django.js";
-import { NoQuestionsError } from "./django.js";
+import type { Award, DjangoClient } from "./django.js";
+import { awardRequest, NoQuestionsError } from "./django.js";
 import { isAborted, Match, MatchTiming } from "./match.js";
 
 /** A logged-in user's current connection, as the lobby sees it. */
@@ -46,7 +49,7 @@ export class RoomError extends Error {
 export const BOT_NAMES = ["Asparuh", "Krum", "Simeon", "Samuil"] as const;
 
 type Seat =
-    | { kind: "open"; player: { uuid: string; displayName: string } | null }
+    | { kind: "open"; player: RoomPlayer | null }
     | { kind: "bot"; difficulty: Difficulty; name: string };
 
 export interface Room {
@@ -67,6 +70,10 @@ export interface Room {
     attempts: Map<string, { count: number; resetsAt: number }>;
     /** Players offline mid-match, with the timer that hands their seat to a bot. */
     offline: Map<string, NodeJS.Timeout>;
+    /** The last messages, oldest first. */
+    chat: ChatMessage[];
+    /** When each player's latest messages were sent, by user uuid. */
+    chatTimes: Map<string, number[]>;
 }
 
 export interface LobbyOptions {
@@ -125,6 +132,10 @@ const SHUTDOWN_MS = 8000;
 export const PASSWORD_ATTEMPTS = 5;
 const ATTEMPTS_WINDOW_MS = 60_000;
 
+/** agents.md §2.10 */
+export const CHAT_BURST = 5;
+const CHAT_WINDOW_MS = 10_000;
+
 const KEY_LENGTH = 32;
 
 function hashPassword(password: string, salt: Buffer): Promise<Buffer> {
@@ -149,7 +160,7 @@ export class Lobby {
     /** Matches being played and points being saved. */
     private readonly running = new Set<Promise<void>>();
     /** Points Django hasn't accepted yet, by match. */
-    private readonly unsaved = new Map<string, AwardPlayer[]>();
+    private readonly unsaved = new Map<string, Award>();
     /** Ends the pauses between attempts to save points. */
     private readonly retryNow = new Set<() => void>();
     private closing = false;
@@ -170,6 +181,7 @@ export class Lobby {
         const room = this.roomOf.get(member.user.uuid);
         if (room) {
             member.send({ type: "room", room: this.view(room) });
+            sendChatHistory(room, member);
             // Back within the reconnect window: pick the match up again.
             const timer = room.offline.get(member.user.uuid);
             if (timer) {
@@ -261,6 +273,8 @@ export class Lobby {
             match: null,
             attempts: new Map(),
             offline: new Map(),
+            chat: [],
+            chatTimes: new Map(),
         };
         room.seats[0] = { kind: "open", player: playerOf(member) };
         this.rooms.set(room.id, room);
@@ -314,6 +328,7 @@ export class Lobby {
         this.roomOf.set(member.user.uuid, room);
         this.watchers.delete(member.user.uuid);
         this.changed(room);
+        sendChatHistory(room, member);
         return room;
     }
 
@@ -322,6 +337,24 @@ export class Lobby {
         const room = this.roomOf.get(uuid);
         if (!room) throw new RoomError("not_in_room", "You are not in a room");
         this.removePlayer(room, uuid, reason);
+    }
+
+    // ------------------------------------------------------------ chat
+
+    /** Says something to everyone in the member's room (agents.md §2.10). */
+    chat(member: Member, text: string): void {
+        const room = this.roomOfMember(member);
+        const line = text.replace(/\p{Cc}+/gu, " ").trim();
+        if (room.private || !line) throw new RoomError("invalid", "Nobody would read that");
+        const { uuid } = member.user;
+        const now = Date.now();
+        const recent = (room.chatTimes.get(uuid) ?? []).filter((t) => t > now - CHAT_WINDOW_MS);
+        if (recent.length >= CHAT_BURST) throw new RoomError("chat_too_fast", "Too many messages");
+        room.chatTimes.set(uuid, [...recent, now]);
+
+        const message: ChatMessage = { id: (room.chat.at(-1)?.id ?? 0) + 1, from: playerOf(member), text: line };
+        room.chat = [...room.chat, message].slice(-CHAT_HISTORY);
+        for (const id of this.playersIn(room)) this.members.get(id)?.send({ type: "chat", message });
     }
 
     // ------------------------------------------------------------ author controls
@@ -473,7 +506,8 @@ export class Lobby {
         }
         if (this.closing || this.rooms.get(room.id) !== room) return; // everyone left meanwhile
 
-        const match = new Match(this.gameConfig(room), deck, {
+        const config = this.gameConfig(room);
+        const match = new Match(config, deck, {
             send: (id, event) => this.members.get(id)?.send({ type: "match", event }),
         }, { timing: this.options.matchTiming, map: room.settings.map });
         room.match = match;
@@ -486,7 +520,9 @@ export class Lobby {
         }
         room.match = null;
         // In the background: the players can go on while Django is away.
-        this.track(this.savePoints(match.id, points));
+        // Who started counts: leaving early doesn't turn it into a match against bots.
+        const againstHumans = config.players.filter((p) => p.kind === "human").length > 1;
+        this.track(this.savePoints(match.id, againstHumans, points));
         this.afterMatch(room);
     }
 
@@ -506,7 +542,7 @@ export class Lobby {
         };
     }
 
-    private async savePoints(matchId: string, points: Record<PlayerId, PointsTally>) {
+    private async savePoints(matchId: string, againstHumans: boolean, points: Record<PlayerId, PointsTally>) {
         const players = Object.entries(points)
             .map(([user, tally]) => ({
                 user,
@@ -518,12 +554,13 @@ export class Lobby {
             }))
             .filter((p) => p.entries.some((e) => e.amount > 0));
         if (players.length === 0) return;
-        this.unsaved.set(matchId, players);
+        const award: Award = { matchId, againstHumans, players };
+        this.unsaved.set(matchId, award);
         // The award is idempotent per match, so retrying is safe.
         const firstPause = this.options.awardRetryMs ?? AWARD_RETRY_MS;
         for (let attempt = 1; attempt <= AWARD_ATTEMPTS; attempt++) {
             try {
-                const balances = await this.options.django.award(matchId, players);
+                const balances = await this.options.django.award(award);
                 this.unsaved.delete(matchId);
                 for (const [uuid, balance] of Object.entries(balances))
                     this.members.get(uuid)?.send({ type: "balance", points: balance });
@@ -552,7 +589,7 @@ export class Lobby {
 
     /** Everything needed to award the points by hand. */
     private logUnsaved(matchId: string): void {
-        console.error("points: NOT SAVED", JSON.stringify({ match_id: matchId, players: this.unsaved.get(matchId) }));
+        console.error("points: NOT SAVED", JSON.stringify(awardRequest(this.unsaved.get(matchId))));
     }
 
     /** Multiplayer rooms reopen for a rematch; single-player rooms close. */
@@ -697,6 +734,11 @@ function isFilled(seat: Seat): boolean {
     return seat.kind === "bot" || seat.player !== null;
 }
 
-function playerOf(member: Member) {
-    return { uuid: member.user.uuid, displayName: member.user.displayName };
+function playerOf(member: Member): RoomPlayer {
+    const { uuid, displayName, avatar } = member.user;
+    return { uuid, displayName, avatar };
+}
+
+function sendChatHistory(room: Room, member: Member): void {
+    if (room.chat.length) member.send({ type: "chatHistory", messages: room.chat });
 }

@@ -13,6 +13,9 @@ import {
     SeatView,
 } from "@conquiztador/core";
 
+import { LeaderboardScreen } from "app/account/LeaderboardScreen";
+import { SettingsScreen } from "app/account/SettingsScreen";
+import { useRepeatedPassword } from "app/account/useRepeatedPassword";
 import { setEra } from "app/era";
 import { formatNumber, language, playerName, useMessages } from "app/i18n";
 import { DEFAULT_ROUNDS } from "app/settings/matchSettings";
@@ -25,21 +28,25 @@ import {
     RoundsField,
     Setting,
 } from "app/settings/MatchSettingsFields";
+import { Avatar } from "app/ui/Avatar";
 import { Icon } from "app/ui/Icon";
+import { ChatPanel } from "./Chat";
 import { gameClient, multiplayerStore } from "./GameClient";
 import "./Multiplayer.css";
 
-/** Login, room list and room screens, shown over the menu background. */
+/** Accounts, leaderboards, room list and room, shown over the menu background. */
 export function MultiplayerView() {
     const state = multiplayerStore.use();
     const m = useMessages();
-    // A room is shown in the style of its map; the room list is neutral.
+    // A room is shown in the style of its map; lists and settings are neutral.
     // Elsewhere the page on screen decides.
     const { screen, room } = state;
     const shown =
         screen === "room" && room
             ? MAPS[room.settings.map].era
-            : screen === "rooms"
+            : screen === "rooms" ||
+              screen === "settings" ||
+              screen === "leaderboard"
             ? "modern"
             : null;
     useEffect(() => {
@@ -59,6 +66,8 @@ export function MultiplayerView() {
         body = <ForgotPasswordForm busy={state.busy} />;
     else if (state.screen === "reset")
         body = <ResetPasswordForm busy={state.busy} />;
+    else if (state.screen === "settings") body = <SettingsScreen />;
+    else if (state.screen === "leaderboard") body = <LeaderboardScreen />;
     else if (state.lost)
         body = (
             <div className="mp-center">
@@ -94,15 +103,33 @@ export function MultiplayerView() {
                 <header className="mp-top">
                     <button
                         className="link mp-back"
-                        onClick={() => gameClient.exit()}
+                        onClick={() => gameClient.back()}
                     >
                         <Icon name="back" /> {m.account.back}
                     </button>
                     {state.user && (
                         <span className="mp-user">
+                            <Avatar
+                                id={state.user.avatar}
+                                name={state.user.displayName}
+                            />{" "}
                             {m.account.loggedInAs(state.user.displayName)} ·{" "}
                             {m.account.points(formatNumber(state.user.points))}{" "}
                             ·{" "}
+                            {(screen === "rooms" ||
+                                screen === "leaderboard") && (
+                                <>
+                                    <button
+                                        className="link"
+                                        onClick={() =>
+                                            gameClient.openPage("settings")
+                                        }
+                                    >
+                                        {m.profile.title}
+                                    </button>{" "}
+                                    ·{" "}
+                                </>
+                            )}
                             <button
                                 className="link"
                                 onClick={() => gameClient.logout()}
@@ -214,37 +241,6 @@ function AccountForm({
     );
 }
 
-/** The second password field, and whether it matches the first. */
-function useRepeatedPassword(password: string) {
-    const m = useMessages();
-    const [repeated, setRepeated] = useState("");
-    const [mismatch, setMismatch] = useState(false);
-    return {
-        check: () => {
-            setMismatch(repeated !== password);
-            return repeated === password;
-        },
-        field: (
-            <>
-                <label>
-                    {m.account.repeatPassword}
-                    <input
-                        type="password"
-                        autoComplete="new-password"
-                        required
-                        value={repeated}
-                        onChange={(e) => {
-                            setRepeated(e.target.value);
-                            setMismatch(false);
-                        }}
-                    />
-                </label>
-                {mismatch && <p role="alert">{m.account.passwordMismatch}</p>}
-            </>
-        ),
-    };
-}
-
 function ForgotPasswordForm({ busy }: { busy: boolean }) {
     const m = useMessages();
     const [email, setEmail] = useState("");
@@ -347,12 +343,20 @@ function RoomList({ rooms }: { rooms: RoomSummary[] }) {
         <>
             <div className="mp-row">
                 <h2>{m.rooms.title}</h2>
-                <button
-                    className="button primary"
-                    onClick={() => setCreating(true)}
-                >
-                    {m.rooms.create}
-                </button>
+                <div className="actions">
+                    <button
+                        className="button"
+                        onClick={() => gameClient.openPage("leaderboard")}
+                    >
+                        {m.leaderboard.title}
+                    </button>
+                    <button
+                        className="button primary"
+                        onClick={() => setCreating(true)}
+                    >
+                        {m.rooms.create}
+                    </button>
+                </div>
             </div>
             {rooms.length === 0 ? (
                 <p className="muted">{m.rooms.none}</p>
@@ -689,6 +693,7 @@ function RoomScreen({
                     </button>
                 )}
             </div>
+            <ChatPanel />
             <details className="fold">
                 <summary>
                     <span>{m.rooms.settings}</span>
@@ -767,6 +772,10 @@ function Seat({
     else if (seat.player)
         who = (
             <>
+                <Avatar
+                    id={seat.player.avatar}
+                    name={seat.player.displayName}
+                />{" "}
                 {seat.player.displayName}
                 {seat.player.uuid === me && (
                     <span className="muted"> ({m.rooms.you})</span>

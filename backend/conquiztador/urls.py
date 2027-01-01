@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from conquiztador.contrib.points.views import PointsViewSet
+from conquiztador.contrib.points.views import LeaderboardView, PointsViewSet
 from conquiztador.contrib.questions.views import (CategoryViewSet,
                                                   QuestionViewSet)
 from conquiztador.contrib.users.views import (ConfirmEmailView,
@@ -36,6 +36,7 @@ router.register(r"points", PointsViewSet, basename="points")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include(router.urls)),
+    path("api/leaderboard/", LeaderboardView.as_view(), name="leaderboard"),
     path("api/auth/", include("rest_framework.urls")),
     path("api/token/", ObtainAuthToken.as_view()),
     path("api/confirm-email/", ConfirmEmailView.as_view()),

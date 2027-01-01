@@ -28,6 +28,10 @@ export class MenuPage extends Page {
                 this.show(false);
                 gameClient.open();
             },
+            onPage: (page) => {
+                this.show(false);
+                gameClient.openPage(page);
+            },
             onAbout: () => this.goHome("landing"),
         });
         landingStore.set({
@@ -41,6 +45,10 @@ export class MenuPage extends Page {
             onMultiplayer: () => {
                 this.show(false);
                 gameClient.open();
+            },
+            onPage: (page) => {
+                this.show(false);
+                gameClient.openPage(page);
             },
         });
         this.app.stage.on(GameEvent.startMatch, () => {

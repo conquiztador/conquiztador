@@ -16,12 +16,14 @@ export interface LandingViewState {
     /** Payload: the mode to set up. */
     onNewGame: (era: MapEra) => void;
     onMultiplayer: () => void;
+    onPage: (page: "settings" | "leaderboard") => void;
 }
 
 export const landingStore = createStore<LandingViewState>({
     visible: false,
     onNewGame: () => undefined,
     onMultiplayer: () => undefined,
+    onPage: () => undefined,
 });
 
 const ERAS: MapEra[] = ["modern", ...HISTORIC_ERAS];
@@ -130,8 +132,8 @@ function Siege() {
 
 /** What the game is, for visitors; every way in starts from here. */
 export function LandingView() {
-    const { visible, onNewGame, onMultiplayer } = landingStore.use();
-    const { landing: m, menu, modes } = useMessages();
+    const { visible, onNewGame, onMultiplayer, onPage } = landingStore.use();
+    const { landing: m, menu, modes, leaderboard, profile } = useMessages();
     const how = useRef<HTMLElement>(null);
     if (!visible) return null;
 
@@ -167,6 +169,20 @@ export function LandingView() {
                             }
                         >
                             {m.seeHow}
+                        </button>
+                    </div>
+                    <div className="landing-links">
+                        <button
+                            className="link"
+                            onClick={press(() => onPage("leaderboard"))}
+                        >
+                            {leaderboard.title}
+                        </button>
+                        <button
+                            className="link"
+                            onClick={press(() => onPage("settings"))}
+                        >
+                            {profile.title}
                         </button>
                     </div>
                 </div>

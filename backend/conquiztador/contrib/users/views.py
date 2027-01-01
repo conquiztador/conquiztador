@@ -2,6 +2,7 @@ from django.contrib.auth import get_user_model
 from django.http import Http404
 from django.utils.translation import gettext_lazy as _
 from rest_framework import permissions, viewsets
+from rest_framework.authentication import TokenAuthentication
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.authtoken import views as authtoken_views
@@ -56,10 +57,67 @@ class UserViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return UserModel.objects.filter(pk=self.request.user.pk)
 
-    @action(detail=False, methods=("get",), url_path="me")
+    def destroy(self, request, *args, **kwargs):
+        user = self.get_object()
+        self.check_password(request)
+        user.delete()
+        return Response(status=204)
+
+    def check_password(self, request):
+        serializer = serializers.DeleteAccountSerializer(
+            data=request.data, context=self.get_serializer_context()
+        )
+        serializer.is_valid(raise_exception=True)
+
+    # Token only: with an admin session in the same browser, the session would
+    # win and these would act on the admin's account instead of the player's.
+    @action(
+        detail=False,
+        methods=("get",),
+        url_path="me",
+        authentication_classes=(TokenAuthentication,),
+    )
     def me(self, request):
-        """The authenticated user, incl. display name and points balance."""
+        """
+        GET    the player, incl. display name and points balance
+        PATCH  choose an avatar
+        DELETE the account, with `current_password`
+        """
         return Response(serializers.MeSerializer(request.user).data)
+
+    @me.mapping.patch
+    def update_me(self, request):
+        serializer = serializers.MeSerializer(
+            request.user, data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    @me.mapping.delete
+    def delete_me(self, request):
+        self.check_password(request)
+        request.user.delete()
+        return Response(status=204)
+
+    @action(
+        detail=False,
+        methods=("put",),
+        url_path="me/password",
+        authentication_classes=(TokenAuthentication,),
+    )
+    def password(self, request):
+        """
+        Changes the password (`current_password`, `new_password`). Ends every
+        login; the returned token keeps this one going.
+        """
+        serializer = serializers.UserUpdateSerializer(
+            request.user, data=request.data, context=self.get_serializer_context()
+        )
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        token, _created = Token.objects.get_or_create(user=user)
+        return Response({"token": token.key})
 
     def get_object(self):
         try:

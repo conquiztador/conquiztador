@@ -45,6 +45,7 @@ function player(overrides: Partial<HudPlayer> = {}): HudPlayer {
         name: "ivan",
         color: 0x2f80ed,
         isBot: false,
+        avatar: "",
         regions: 4,
         capitalHp: 3,
         eliminated: false,
@@ -93,6 +94,20 @@ describe("MatchHudView", () => {
         const { container } = render(<MatchHudView />);
 
         expect(container.innerHTML).toBe("");
+    });
+
+    it("shows the avatars players chose", () => {
+        showHud({
+            players: [
+                player({ avatar: "owl" }),
+                player({ id: "b", name: "b" }),
+            ],
+        });
+
+        const avatars = screen
+            .getAllByRole("listitem")
+            .map((li) => li.querySelectorAll(".avatar").length);
+        expect(avatars).toEqual([1, 0]);
     });
 
     it("shows the round, the status and the standings", () => {

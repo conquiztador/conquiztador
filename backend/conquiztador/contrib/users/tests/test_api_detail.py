@@ -109,8 +109,7 @@ class UserDetailTestCase(APITestCase, TestMixin):
         self.assertEqual(response.status_code, 400)
         self.assertIn("current_password", response.json())
         self.assertEqual(
-            response.json()["current_password"],
-            {"current_password": "Invalid current password"},
+            response.json()["current_password"], ["Invalid current password"]
         )
 
     def test_password_change_needs_both_passwords(self):
@@ -172,7 +171,9 @@ class UserDetailTestCase(APITestCase, TestMixin):
         old_user_count = User.objects.count()
 
         url = reverse("user-detail", args=[self.user.pk])
-        response = self.client.delete(url, format="json")
+        response = self.client.delete(
+            url, data={"current_password": "password"}, format="json"
+        )
 
         # Assert status code is correct
         self.assertEqual(response.status_code, 204)
@@ -183,6 +184,16 @@ class UserDetailTestCase(APITestCase, TestMixin):
 
         with self.assertRaises(User.DoesNotExist):
             User.objects.get(pk=self.user.pk)
+
+    def test_delete_needs_the_password(self):
+        url = reverse("user-detail", args=[self.user.pk])
+
+        for data in ({}, {"current_password": "wrong-password"}):
+            response = self.client.delete(url, data=data, format="json")
+
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(set(response.json()), {"current_password"})
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
 
     def test_cannot_delete_other_users(self):
         user = self.create_user(email="richard.roe@example.com", password="password")

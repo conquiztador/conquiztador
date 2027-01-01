@@ -1,10 +1,12 @@
 import type {
+    AvatarId,
     MapId,
     PowerUpKind,
     PowerUpMode,
     QuestionCategory,
 } from "@conquiztador/core";
 
+import type { Board, Period } from "app/services/AccountService";
 import { historicRegions } from "./historicRegions";
 import { unnamedRegions } from "./unnamedRegions";
 
@@ -249,6 +251,72 @@ export const en = {
         resetFailed: "That link is invalid or has expired. Ask for a new one.",
         newLink: "Get a new link",
         backToLogin: "Back to log in",
+    },
+
+    /** The settings page. */
+    profile: {
+        title: "Settings",
+        avatar: "Avatar",
+        avatars: {
+            knight: "Knight",
+            king: "King",
+            queen: "Queen",
+            hoplite: "Hoplite",
+            centurion: "Centurion",
+            khan: "Khan",
+            grenadier: "Grenadier",
+            admiral: "Admiral",
+            pilot: "Pilot",
+            commando: "Commando",
+            lion: "Lion",
+            owl: "Owl",
+        } as Record<AvatarId, string>,
+        noAvatar: "First letter of your name",
+        currentPassword: "Current password",
+        wrongPassword: "That isn't your current password.",
+        passwordChanged:
+            "Password changed. Your other devices have to log in again.",
+        deleteAccount: "Delete account",
+        deleteWarning:
+            "Your account, points and leaderboard results are deleted for good. This can't be undone.",
+        deleteForever: "Delete my account",
+        deleted: "Your account was deleted.",
+        loginExpired: "You've been logged out. Log in again.",
+    },
+
+    leaderboard: {
+        title: "Leaderboards",
+        board: "Ranked by",
+        boards: {
+            wins: "Games won",
+            points: "Total points",
+            capitals: "Capitals captured",
+            answers: "Correct answers",
+        } as Record<Board, string>,
+        period: "Period",
+        periods: {
+            today: "Today",
+            week: "This week",
+            month: "This month",
+            year: "Last 12 months",
+        } as Record<Period, string>,
+        onlyHumans: "Only matches against other players count.",
+        none: "Nobody is on this leaderboard yet.",
+        retry: "Try again",
+        loading: "Loading…",
+    },
+
+    chat: {
+        title: "Chat",
+        placeholder: "Write a message",
+        send: "Send",
+        empty: "No messages yet.",
+        tooFast: "You're writing too fast. Wait a few seconds.",
+        close: "Close chat",
+        open: (unread: number) =>
+            unread
+                ? `Chat, ${plural(unread, "new message", "new messages")}`
+                : "Chat",
     },
 
     rooms: {

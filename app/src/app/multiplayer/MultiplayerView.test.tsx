@@ -27,7 +27,12 @@ import { setLanguage } from "app/i18n";
 import { gameClient, MultiplayerState, multiplayerStore } from "./GameClient";
 import { MultiplayerView } from "./MultiplayerView";
 
-const ALICE = { uuid: "u-alice", displayName: "alice", points: 1234 };
+const ALICE = {
+    uuid: "u-alice",
+    displayName: "alice",
+    points: 1234,
+    avatar: "",
+};
 const SETTINGS: RoomSettings = {
     map: "bulgaria",
     rounds: 5,
@@ -85,7 +90,7 @@ function room(overrides: Partial<RoomView> = {}): RoomView {
         seats: [
             {
                 kind: "open",
-                player: { uuid: ALICE.uuid, displayName: "alice" },
+                player: { uuid: ALICE.uuid, displayName: "alice", avatar: "" },
             },
             { kind: "open", player: null },
         ],
@@ -478,6 +483,20 @@ describe("room", () => {
         }
     });
 
+    it("lets you write to the others", () => {
+        const sendChat = jest
+            .spyOn(gameClient, "sendChat")
+            .mockImplementation(() => undefined);
+        online({ screen: "room", room: room() });
+
+        fireEvent.change(screen.getByLabelText("Write a message"), {
+            target: { value: "hi" },
+        });
+        fireEvent.click(screen.getByRole("button", { name: "Send" }));
+
+        expect(sendChat.mock.calls).toEqual([["hi"]]);
+    });
+
     it("guests see read-only settings and wait for the host", () => {
         online({
             screen: "room",
@@ -487,11 +506,19 @@ describe("room", () => {
                 seats: [
                     {
                         kind: "open",
-                        player: { uuid: "u-bob", displayName: "bob" },
+                        player: {
+                            uuid: "u-bob",
+                            displayName: "bob",
+                            avatar: "",
+                        },
                     },
                     {
                         kind: "open",
-                        player: { uuid: ALICE.uuid, displayName: "alice" },
+                        player: {
+                            uuid: ALICE.uuid,
+                            displayName: "alice",
+                            avatar: "",
+                        },
                     },
                 ],
             }),

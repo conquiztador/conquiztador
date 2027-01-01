@@ -18,7 +18,7 @@ import {
 import assert from "node:assert/strict";
 import { describe, it, mock } from "node:test";
 
-import { AwardPlayer, NoQuestionsError } from "./django.js";
+import { Award, NoQuestionsError } from "./django.js";
 import { isAborted, Match, MatchTiming } from "./match.js";
 import { Lobby, LobbyOptions, Member, RoomError } from "./rooms.js";
 
@@ -51,7 +51,7 @@ class Bot implements Member {
     private lastOptions: string[] = [];
 
     constructor(
-        readonly user: { uuid: string; displayName: string; points: number },
+        readonly user: { uuid: string; displayName: string; points: number; avatar: string },
         /** The match this player is in (throws RoomError if none). */
         private readonly matchOf: (me: Bot) => Match
     ) {}
@@ -99,7 +99,7 @@ class Bot implements Member {
 }
 
 function setup(timing: Partial<MatchTiming> = FAST, reconnectMs = 50) {
-    const awards: { matchId: string; players: AwardPlayer[] }[] = [];
+    const awards: Award[] = [];
     const lobby: Lobby = new Lobby({
         countdownMs: 1,
         reconnectMs,
@@ -107,14 +107,14 @@ function setup(timing: Partial<MatchTiming> = FAST, reconnectMs = 50) {
         timeLimitMs: ANSWER_MS,
         django: {
             deck: async () => DECK,
-            award: async (matchId, players) => {
-                awards.push({ matchId, players });
-                return Object.fromEntries(players.map((p) => [p.user, 123]));
+            award: async (award) => {
+                awards.push(award);
+                return Object.fromEntries(award.players.map((p) => [p.user, 123]));
             },
         },
     });
     const human = (name: string) => {
-        const m = new Bot({ uuid: `u-${name}`, displayName: name, points: 0 }, (me) => lobby.matchOf(me));
+        const m = new Bot({ uuid: `u-${name}`, displayName: name, points: 0, avatar: "" }, (me) => lobby.matchOf(me));
         lobby.connect(m);
         return m;
     };
@@ -154,6 +154,7 @@ describe("matches", () => {
         assert.equal(awards.length, 1);
         const saved = awards[0].players[0];
         assert.equal(saved.user, "u-alice");
+        assert.equal(awards[0].againstHumans, false, "only bots to play against");
         assert.equal(
             saved.entries.reduce((s, e) => s + e.amount, 0),
             expectedTotal(tally)
@@ -208,7 +209,8 @@ describe("matches", () => {
 
         await new Promise((r) => setTimeout(r, 20));
         assert.equal(room.status, "waiting");
-        assert.equal(awards.length <= 1, true);
+        assert.equal(awards.length, 1);
+        assert.equal(awards[0].againstHumans, true, "it started against a human");
         assert.equal(lobby.roomOfUser("u-alice"), room);
     });
 
@@ -294,7 +296,7 @@ function direct(options: {
         { timing: FAST, rng: createSeededRng(options.seed ?? 1) }
     );
     for (const name of options.humans)
-        humans[`u-${name}`] = new Bot({ uuid: `u-${name}`, displayName: name, points: 0 }, () => match);
+        humans[`u-${name}`] = new Bot({ uuid: `u-${name}`, displayName: name, points: 0, avatar: "" }, () => match);
     /** Plays the match; resolves when it ends or is aborted. */
     const run = (): Promise<void> =>
         match.run().then(
@@ -652,7 +654,7 @@ describe("category and neutral forces", () => {
                 award: async () => ({}),
             },
         });
-        const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0 }, (me) => lobby.matchOf(me));
+        const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0, avatar: "" }, (me) => lobby.matchOf(me));
         lobby.connect(alice);
         await lobby.startSolo(alice, { rounds: 1, placement: "random", language: "bg", category: "science", bots: [Difficulty.Easy] });
         await until(() => asked.length > 0);
@@ -681,7 +683,7 @@ describe("Django failures", () => {
 
     function lobbyWith(django: ConstructorParameters<typeof Lobby>[0]["django"], options: LobbyOptions = {}) {
         const lobby = new Lobby({ countdownMs: 1, matchTiming: FAST, timeLimitMs: ANSWER_MS, django, ...options });
-        const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0 }, (me) => lobby.matchOf(me));
+        const alice = new Bot({ uuid: "u-alice", displayName: "alice", points: 0, avatar: "" }, (me) => lobby.matchOf(me));
         lobby.connect(alice);
         return { lobby, alice };
     }
@@ -715,7 +717,7 @@ describe("Django failures", () => {
         let calls = 0;
         const { lobby, alice } = lobbyWith({
             deck: async () => DECK,
-            award: async (_, players) => {
+            award: async ({ players }) => {
                 if (++calls === 1) throw new Error("timeout");
                 return Object.fromEntries(players.map((p) => [p.user, 77]));
             },

@@ -1,3 +1,4 @@
+from django.contrib.auth import authenticate
 from django.contrib.auth.backends import ModelBackend
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
@@ -16,6 +17,14 @@ def too_many_logins(email):
 
 def forget_failed_logins(email):
     cache.delete(_key(email))
+
+
+def is_current_password(request, user, password):
+    """
+    Whether it's the user's password. Wrong guesses count as failed logins,
+    so a stolen login token can't be used to find the password.
+    """
+    return authenticate(request, email=user.email, password=password) == user
 
 
 class LimitedLoginBackend(ModelBackend):

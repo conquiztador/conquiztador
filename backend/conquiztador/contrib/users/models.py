@@ -9,6 +9,26 @@ from .fields import LowercaseEmailField
 from .managers import UserManager
 
 
+class Avatar(models.TextChoices):
+    """
+    The pictures a player can choose from. They're drawn by the web app:
+    keep the ids in step with `AVATARS` in core/src/protocol.ts.
+    """
+
+    KNIGHT = "knight", _("Knight")
+    KING = "king", _("King")
+    QUEEN = "queen", _("Queen")
+    HOPLITE = "hoplite", _("Hoplite")
+    CENTURION = "centurion", _("Centurion")
+    KHAN = "khan", _("Khan")
+    GRENADIER = "grenadier", _("Grenadier")
+    ADMIRAL = "admiral", _("Admiral")
+    PILOT = "pilot", _("Pilot")
+    COMMANDO = "commando", _("Commando")
+    LION = "lion", _("Lion")
+    OWL = "owl", _("Owl")
+
+
 class User(AbstractUser):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
 
@@ -24,6 +44,11 @@ class User(AbstractUser):
         help_text=_("150 characters or fewer. " "Letters, digits and @/./+/-/_ only."),
         validators=[username_validator],
         error_messages={"unique": _("A user with that username already exists.")},
+    )
+
+    # Blank: players see the first letter of the name instead.
+    avatar = models.CharField(
+        _("Avatar"), max_length=32, choices=Avatar.choices, blank=True, default=""
     )
 
     points = models.IntegerField(

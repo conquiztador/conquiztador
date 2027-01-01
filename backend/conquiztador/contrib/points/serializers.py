@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from .leaderboards import BOARDS, PERIODS
 from .models import PointsEntry
 
 
@@ -28,4 +29,10 @@ class AwardPlayerSerializer(serializers.Serializer):
 
 class AwardSerializer(serializers.Serializer):
     match_id = serializers.UUIDField()
+    against_humans = serializers.BooleanField(default=False)
     players = AwardPlayerSerializer(many=True)
+
+
+class LeaderboardQuerySerializer(serializers.Serializer):
+    board = serializers.ChoiceField(choices=list(BOARDS), default="wins")
+    period = serializers.ChoiceField(choices=list(PERIODS), default="week")

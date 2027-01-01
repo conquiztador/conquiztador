@@ -6,6 +6,7 @@ const MeResponse = z.object({
     uuid: z.string(),
     display_name: z.string(),
     points: z.number().int(),
+    avatar: z.string(),
 });
 
 const DeckQuestion = z.object({
@@ -37,7 +38,20 @@ export interface DjangoClient {
     /** A match's questions, with solutions. Throws NoQuestionsError if empty. */
     deck(language: QuestionLanguage, category: QuestionCategory): Promise<QuestionDeck>;
     /** Saves a match's points; returns the new balances by user uuid. */
-    award(matchId: string, players: AwardPlayer[]): Promise<Record<string, number>>;
+    award(award: Award): Promise<Record<string, number>>;
+}
+
+/** What one match earned its players. */
+export interface Award {
+    matchId: string;
+    /** At least two humans started it: it counts on the leaderboards. */
+    againstHumans: boolean;
+    players: AwardPlayer[];
+}
+
+/** The award as Django's endpoint takes it. */
+export function awardRequest({ matchId, againstHumans, players }: Award) {
+    return { match_id: matchId, against_humans: againstHumans, players };
 }
 
 export interface AwardPlayer {
@@ -64,7 +78,7 @@ export class HttpDjangoClient implements DjangoClient {
         if (response.status === 401 || response.status === 403) return null;
         if (!response.ok) throw new Error(`Django /users/me/ returned ${response.status}`);
         const body = MeResponse.parse(await response.json());
-        return { uuid: body.uuid, displayName: body.display_name, points: body.points };
+        return { uuid: body.uuid, displayName: body.display_name, points: body.points, avatar: body.avatar };
     }
 
     async deck(language: QuestionLanguage, category: QuestionCategory): Promise<QuestionDeck> {
@@ -83,11 +97,11 @@ export class HttpDjangoClient implements DjangoClient {
         return deck;
     }
 
-    async award(matchId: string, players: AwardPlayer[]): Promise<Record<string, number>> {
+    async award(award: Award): Promise<Record<string, number>> {
         const response = await this.fetch("/api/points/award/", {
             method: "POST",
             headers: { ...this.serverHeaders(), "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ match_id: matchId, players }),
+            body: JSON.stringify(awardRequest(award)),
         });
         if (!response.ok) throw new Error(`Django /points/award/ returned ${response.status}`);
         return z.object({ balances: z.record(z.string(), z.number()) }).parse(await response.json()).balances;

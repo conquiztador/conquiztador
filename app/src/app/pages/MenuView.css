@@ -96,6 +96,12 @@
 .menu-content > :nth-child(n + 4) {
     animation-delay: 240ms;
 }
-.menu-about {
+.menu-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 20px;
+}
+.menu-links .link {
     min-height: 32px;
 }

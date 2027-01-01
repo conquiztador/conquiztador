@@ -8,6 +8,8 @@ const PATHS = {
     close: "M6 6l12 12M18 6L6 18",
     backspace: "M9 5h11v14H9l-6-7zM12.5 9.5l5 5M17.5 9.5l-5 5",
     lock: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+    chat: "M4 5h16v11H11l-5 4v-4H4z",
+    send: "M20 4L3.5 10.5l7 3zM20 4l-6.5 16.5-3-7z",
     crown: "M4 18h16M4 14.5L3 7l5 3.5L12 5l4 5.5L21 7l-1 7.5z",
     bot: "M5 9h14v10H5zM12 9V5M9.5 13v1.5M14.5 13v1.5M2.5 13v2.5M21.5 13v2.5",
     region: "M12 3l8 4.5v9L12 21l-8-4.5v-9z",

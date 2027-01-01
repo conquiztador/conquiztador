@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { BattleOverlayView } from "app/game/components/BattleOverlayView";
 import { MatchHudView, RoundBanner } from "app/game/components/MatchHudView";
 import { PowerUpToast } from "app/game/components/PowerUpBar";
+import { MatchChat } from "app/multiplayer/Chat";
 import { MultiplayerView } from "app/multiplayer/MultiplayerView";
 import { GameOverView } from "app/pages/GameOverView";
 import { LandingView } from "app/pages/LandingView";
@@ -19,6 +20,7 @@ export function mountUi(root: HTMLElement): void {
             <RoundBanner />
             <BattleOverlayView />
             <PowerUpToast />
+            <MatchChat />
             <LandingView />
             <MenuView />
             <LobbyView />

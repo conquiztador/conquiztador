@@ -138,6 +138,18 @@ export const LockRoomMessage = z.object({ type: z.literal("lockRoom") });
 /** Author only: stops the countdown and unlocks. */
 export const UnlockRoomMessage = z.object({ type: z.literal("unlockRoom") });
 
+// Chat (agents.md §2.10) ----------------------------------------------------
+
+export const CHAT_MAX_LENGTH = 200;
+/** A room keeps this many messages for players who join or reconnect. */
+export const CHAT_HISTORY = 50;
+
+/** Says something to everyone in the room, before, during or after a match. */
+export const SendChatMessage = z.object({
+    type: z.literal("sendChat"),
+    text: z.string().trim().min(1).max(CHAT_MAX_LENGTH),
+});
+
 // Matches ------------------------------------------------------------------
 
 /**
@@ -244,18 +256,51 @@ export const ClientMessage = z.discriminatedUnion("type", [
     SetSeatMessage,
     LockRoomMessage,
     UnlockRoomMessage,
+    SendChatMessage,
 ]);
 export type ClientMessage = z.infer<typeof ClientMessage>;
 
 // ---------------------------------------------------------------- server → client
+
+/**
+ * The pictures a player can choose from; the app draws them (ui/Avatar.tsx).
+ * Keep in step with `Avatar` in Django's users/models.py, which checks them.
+ */
+export const AVATARS = [
+    "knight",
+    "king",
+    "queen",
+    "hoplite",
+    "centurion",
+    "khan",
+    "grenadier",
+    "admiral",
+    "pilot",
+    "commando",
+    "lion",
+    "owl",
+] as const;
+export type AvatarId = (typeof AVATARS)[number];
 
 export const PublicUser = z.object({
     uuid: z.string(),
     /** What other players see: username, or the part of the email before @. */
     displayName: z.string(),
     points: z.number().int(),
+    /** One of `AVATARS`, or "" for none. */
+    avatar: z.string(),
 });
 export type PublicUser = z.infer<typeof PublicUser>;
+
+/** A player as the others in the room see them. */
+export type RoomPlayer = Pick<PublicUser, "uuid" | "displayName" | "avatar">;
+
+export interface ChatMessage {
+    /** Counts up within a room. */
+    id: number;
+    from: RoomPlayer;
+    text: string;
+}
 
 export const ErrorCode = z.enum([
     "bad_message",
@@ -277,6 +322,8 @@ export const ErrorCode = z.enum([
     "invalid",
     "not_your_turn",
     "no_questions",
+    /** Too many chat messages at once. */
+    "chat_too_fast",
     "internal",
 ]);
 export type ErrorCode = z.infer<typeof ErrorCode>;
@@ -299,7 +346,7 @@ export type SeatView =
     | {
           kind: "open";
           /** null while the seat is free. */
-          player: { uuid: string; displayName: string } | null;
+          player: RoomPlayer | null;
       }
     | { kind: "bot"; difficulty: Difficulty; name: string };
 
@@ -425,5 +472,8 @@ export type ServerMessage =
     | { type: "room"; room: RoomView }
     | { type: "roomLeft"; roomId: string; reason: RoomLeftReason }
     | { type: "match"; event: MatchEvent }
+    /** What was said in the room so far, after joining or reconnecting. */
+    | { type: "chatHistory"; messages: ChatMessage[] }
+    | { type: "chat"; message: ChatMessage }
     /** The account's points balance changed (points were saved). */
     | { type: "balance"; points: number };

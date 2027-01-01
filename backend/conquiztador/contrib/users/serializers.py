@@ -5,8 +5,9 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.http import urlsafe_base64_decode
 from django.utils.translation import gettext_lazy as _
 from rest_framework import exceptions, serializers
+from rest_framework.authtoken.models import Token
 
-from .backends import too_many_logins
+from .backends import is_current_password, too_many_logins
 from .emails import send_confirmation
 from .tokens import confirmation_token_generator
 
@@ -18,6 +19,25 @@ def check_password_rules(password, user, field):
         validate_password(password, user)
     except DjangoValidationError as error:
         raise serializers.ValidationError({field: error.messages})
+
+
+class CurrentPasswordField(serializers.CharField):
+    """The user's own password, asked again before a change that matters."""
+
+    def __init__(self, **kwargs):
+        # Not trimmed, like when logging in.
+        super().__init__(
+            max_length=128, write_only=True, trim_whitespace=False, **kwargs
+        )
+
+    def to_internal_value(self, data):
+        password = super().to_internal_value(data)
+        request = self.context["request"]
+        if not is_current_password(request, request.user, password):
+            if too_many_logins(request.user.email):
+                raise exceptions.Throttled()
+            raise serializers.ValidationError(_("Invalid current password"))
+        return password
 
 
 class UserSerializer(serializers.HyperlinkedModelSerializer):
@@ -55,13 +75,19 @@ class MeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserModel
-        fields = ("uuid", "email", "username", "display_name", "points")
-        read_only_fields = fields
+        fields = ("uuid", "email", "username", "display_name", "points", "avatar")
+        read_only_fields = ("uuid", "email", "username", "points")
+
+
+class DeleteAccountSerializer(serializers.Serializer):
+    current_password = CurrentPasswordField()
 
 
 class UserUpdateSerializer(serializers.HyperlinkedModelSerializer):
-    current_password = serializers.CharField(max_length=128, write_only=True)
-    new_password = serializers.CharField(max_length=128, write_only=True)
+    current_password = CurrentPasswordField()
+    new_password = serializers.CharField(
+        max_length=128, write_only=True, trim_whitespace=False
+    )
 
     class Meta:
         model = UserModel
@@ -86,16 +112,11 @@ class UserUpdateSerializer(serializers.HyperlinkedModelSerializer):
         return attrs
 
     def update(self, instance, validated_data):
-        new_password = validated_data.get("new_password")
-        instance.set_password(new_password)
+        instance.set_password(validated_data["new_password"])
         instance.save()
+        # Whoever was logged in with the old password has to log in again.
+        Token.objects.filter(user=instance).delete()
         return instance
-
-    def validate_current_password(self, value):
-        if not self.instance.check_password(value):
-            message = _("Invalid current password")
-            raise serializers.ValidationError({"current_password": message})
-        return value
 
 
 class AuthTokenSerializer(serializers.Serializer):

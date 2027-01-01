@@ -37,7 +37,8 @@ describe("LandingView", () => {
     it("starts a new game, in any mode, or opens multiplayer", () => {
         const onNewGame = jest.fn();
         const onMultiplayer = jest.fn();
-        landingStore.set({ visible: true, onNewGame, onMultiplayer });
+        const onPage = jest.fn();
+        landingStore.set({ visible: true, onNewGame, onMultiplayer, onPage });
         render(<LandingView />);
 
         screen
@@ -52,6 +53,10 @@ describe("LandingView", () => {
 
         fireEvent.click(screen.getByRole("button", { name: "Multiplayer" }));
         expect(onMultiplayer).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole("button", { name: "Leaderboards" }));
+        fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+        expect(onPage.mock.calls).toEqual([["leaderboard"], ["settings"]]);
     });
 
     it("shows text and screenshots in the player's language", () => {

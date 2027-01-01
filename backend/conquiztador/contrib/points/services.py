@@ -8,7 +8,7 @@ UserModel = get_user_model()
 
 
 @transaction.atomic
-def award_match_points(match_id, players):
+def award_match_points(match_id, players, against_humans=False):
     """
     Credit a finished (or left) match's points.
 
@@ -16,6 +16,7 @@ def award_match_points(match_id, players):
     "amount"}, ...]}. Idempotent per (user, match, reason): entries that
     already exist are skipped, so the game server can safely retry. Users who
     deleted their account during the match are skipped too.
+    `against_humans` marks a match that counts on the leaderboards.
     Returns {user uuid: new balance}.
     """
     users = {
@@ -36,7 +37,11 @@ def award_match_points(match_id, players):
                 user=user,
                 match_id=match_id,
                 reason=entry["reason"],
-                defaults={"count": entry["count"], "amount": entry["amount"]},
+                defaults={
+                    "count": entry["count"],
+                    "amount": entry["amount"],
+                    "against_humans": against_humans,
+                },
             )
             if created:
                 UserModel.objects.filter(pk=user.pk).update(

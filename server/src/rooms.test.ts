@@ -1,12 +1,12 @@
-import { ALL_POWER_UPS, Difficulty, NO_POWER_UPS, RoomSettings, RoomView, ServerMessage } from "@conquiztador/core";
+import { ALL_POWER_UPS, CHAT_HISTORY, Difficulty, NO_POWER_UPS, RoomSettings, RoomView, ServerMessage } from "@conquiztador/core";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { Lobby, Member, PASSWORD_ATTEMPTS, Room, RoomError } from "./rooms.js";
+import { CHAT_BURST, Lobby, Member, PASSWORD_ATTEMPTS, Room, RoomError } from "./rooms.js";
 
 class FakeMember implements Member {
     inbox: ServerMessage[] = [];
-    constructor(readonly user: { uuid: string; displayName: string; points: number }) {}
+    constructor(readonly user: { uuid: string; displayName: string; points: number; avatar: string }) {}
     send(m: ServerMessage) {
         this.inbox.push(m);
     }
@@ -28,7 +28,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function setup(options: ConstructorParameters<typeof Lobby>[0] = {}) {
     const lobby = new Lobby({ countdownMs: 40, ...options });
     const make = (name: string) => {
-        const m = new FakeMember({ uuid: `u-${name}`, displayName: name, points: 0 });
+        const m = new FakeMember({ uuid: `u-${name}`, displayName: name, points: 0, avatar: "" });
         lobby.connect(m);
         return m;
     };
@@ -55,7 +55,7 @@ describe("lobby rooms", () => {
         const view = alice.lastRoom()!;
         assert.equal(view.name, "Alice's room");
         assert.equal(view.seats.length, 3);
-        assert.deepEqual(view.seats[0], { kind: "open", player: { uuid: "u-alice", displayName: "alice" } });
+        assert.deepEqual(view.seats[0], { kind: "open", player: { uuid: "u-alice", displayName: "alice", avatar: "" } });
         assert.equal(view.authorUuid, "u-alice");
         const list = bob.last("rooms")!.rooms;
         assert.equal(list.length, 1);
@@ -264,5 +264,77 @@ describe("lobby rooms", () => {
         const { lobby, alice } = setup();
         await lobby.create(alice, { name: "solo", settings: SETTINGS, private: true });
         assert.deepEqual(lobby.summaries(), []);
+    });
+});
+
+describe("room chat", () => {
+    const said = (m: FakeMember) => m.inbox.flatMap((e) => (e.type === "chat" ? [`${e.message.from.displayName}: ${e.message.text}`] : []));
+
+    it("reaches everyone in the room and nobody else", async () => {
+        const { lobby, alice, bob, carol } = setup();
+        const room = await lobby.create(alice, { name: "r", settings: SETTINGS });
+        await lobby.join(bob, room.id);
+
+        lobby.chat(alice, "hi");
+        lobby.chat(bob, "two\nlines");
+
+        for (const m of [alice, bob]) assert.deepEqual(said(m), ["alice: hi", "bob: two lines"]);
+        assert.deepEqual(said(carol), []);
+        await rejects(() => lobby.chat(carol, "hello?"), "not_in_room");
+        await rejects(() => lobby.chat(alice, "\u0007"), "invalid");
+    });
+
+    it("goes on during the match", async () => {
+        const { lobby, alice, bob } = setup({ countdownMs: 1 });
+        const room = await lobby.create(alice, { name: "r", settings: { ...SETTINGS, seats: 2 } });
+        await lobby.join(bob, room.id);
+        lobby.lock(alice);
+        await wait(10);
+        assert.equal(room.status, "playing");
+
+        lobby.chat(bob, "good luck");
+
+        assert.deepEqual(said(alice), ["bob: good luck"]);
+    });
+
+    it("shows players who join or reconnect the last messages", async (t) => {
+        t.mock.timers.enable({ apis: ["Date"], now: 1000 });
+        const { lobby, alice, bob } = setup();
+        const room = await lobby.create(alice, { name: "r", settings: SETTINGS });
+        for (let i = 1; i <= CHAT_HISTORY + 2; i++) {
+            lobby.chat(alice, `m${i}`);
+            t.mock.timers.tick(10_000);
+        }
+
+        await lobby.join(bob, room.id);
+        const { messages } = bob.last("chatHistory")!;
+        assert.equal(messages.length, CHAT_HISTORY);
+        assert.deepEqual([messages[0].text, messages.at(-1)!.text], ["m3", `m${CHAT_HISTORY + 2}`]);
+        assert.equal(new Set(messages.map((m) => m.id)).size, CHAT_HISTORY);
+
+        const again = new FakeMember(alice.user);
+        lobby.connect(again);
+        assert.deepEqual(again.last("chatHistory")!.messages, messages);
+    });
+
+    it("stops a player who sends too many at once, for a while", async (t) => {
+        t.mock.timers.enable({ apis: ["Date"], now: 1000 });
+        const { lobby, alice, bob } = setup();
+        const room = await lobby.create(alice, { name: "r", settings: SETTINGS });
+        await lobby.join(bob, room.id);
+        for (let i = 0; i < CHAT_BURST; i++) lobby.chat(alice, "spam");
+
+        await rejects(() => lobby.chat(alice, "spam"), "chat_too_fast");
+        lobby.chat(bob, "stop it");
+
+        t.mock.timers.tick(10_000);
+        lobby.chat(alice, "sorry");
+        assert.equal(said(bob).length, CHAT_BURST + 2);
+    });
+
+    it("is off in single-player", async () => {
+        const { lobby, alice } = setup();
+        await lobby.startSolo(alice, { rounds: 1, placement: "random", language: "en", bots: [Difficulty.Easy] });
+        await rejects(() => lobby.chat(alice, "hi bots"), "invalid");
     });
 });

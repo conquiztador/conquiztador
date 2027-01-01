@@ -53,6 +53,16 @@ describe("MenuView", () => {
         expect(onMultiplayer).toHaveBeenCalledTimes(1);
     });
 
+    it("leads to the leaderboards and the settings", () => {
+        const onPage = jest.fn();
+        menuStore.set({ ...INITIAL, visible: true, onPage });
+        render(<MenuView />);
+
+        fireEvent.click(screen.getByRole("button", { name: "Leaderboards" }));
+        fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+        expect(onPage.mock.calls).toEqual([["leaderboard"], ["settings"]]);
+    });
+
     it("offers the historic modes, saying what they are", () => {
         const onNewGame = jest.fn();
         menuStore.set({ ...INITIAL, visible: true, onNewGame });

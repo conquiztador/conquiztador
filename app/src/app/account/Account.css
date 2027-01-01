@@ -1,0 +1,94 @@
+/* Settings and leaderboards (inside a .screen > .card). */
+.account-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+.account-section h3 {
+    font-size: 17px;
+}
+.account-problem,
+.account-done,
+.fold-body > p {
+    margin: 0;
+}
+.account-problem {
+    color: var(--wrong);
+}
+.account-done {
+    color: var(--correct);
+}
+
+.avatar-picker {
+    --avatar: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 8px;
+}
+.avatar-picker button {
+    aspect-ratio: 1;
+    padding: 3px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background: none;
+}
+.avatar-picker button:hover:not(:disabled) {
+    border-color: var(--line);
+}
+.avatar-picker button[aria-pressed="true"] {
+    border-color: var(--gold);
+}
+
+.button.danger {
+    border-color: var(--wrong);
+    background: var(--wrong);
+    color: #fff;
+}
+
+.standings p {
+    margin: 0 0 12px;
+}
+.standings ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.standings li {
+    --avatar: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 6px 10px;
+}
+.standings li + li {
+    border-top: 1px solid var(--line);
+}
+.standings li.you {
+    border-radius: 10px;
+    background: var(--gold-soft);
+}
+.standings li.apart {
+    margin-top: 12px;
+}
+.standing-place {
+    flex: none;
+    min-width: 1.6em;
+    color: var(--muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.standing-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+.standing-name .muted {
+    font-weight: 400;
+}
+.standing-score {
+    font-variant-numeric: tabular-nums;
+}

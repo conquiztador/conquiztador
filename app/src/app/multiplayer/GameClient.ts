@@ -31,7 +31,15 @@ import {
     TooManyLoginsError,
     WeakPasswordError,
 } from "app/services/AuthService";
+import { sfx } from "app/audio/sfx";
 import { createStore } from "app/ui/store";
+import {
+    addChatMessage,
+    chatRefused,
+    chatSent,
+    enterRoomChat,
+    showChatHistory,
+} from "./chatStore";
 
 /** Must match the server's CloseCode. */
 const CLOSE_AUTH_FAILED = 4001;
@@ -51,6 +59,7 @@ type Text = (m: Messages) => string;
 
 /**
  * - login/register/forgot/reset: account forms
+ * - settings/leaderboard: pages about the account, without a connection
  * - rooms/room: multiplayer room list and room
  * - solo: waiting for a single-player match to start
  * - match: a match is on screen (the PIXI pages take over)
@@ -61,6 +70,8 @@ export type Screen =
     | "register"
     | "forgot"
     | "reset"
+    | "settings"
+    | "leaderboard"
     | "rooms"
     | "room"
     | "solo"
@@ -128,6 +139,8 @@ class GameClient {
     /** From a match's start to its end, as far as the server told us. */
     private matchRunning = false;
     private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    /** Settings or leaderboards were opened from the room list. */
+    private cameFromRooms = false;
 
     /** Called when the player goes back to the main menu. */
     onExit: () => void = () => undefined;
@@ -143,6 +156,45 @@ class GameClient {
         const token = savedToken();
         patch({ ...INITIAL, mode: "multi", screen: token ? "rooms" : "login" });
         if (token) this.connect(token);
+    }
+
+    /** Opens the settings or the leaderboards, after logging in if needed. */
+    openPage(screen: "settings" | "leaderboard"): void {
+        const { user, screen: from } = multiplayerStore.get();
+        // One page can lead to the other; "Back" skips both.
+        if (from !== "settings" && from !== "leaderboard")
+            this.cameFromRooms = from === "rooms";
+        // Connecting again later also tells the game server about a new avatar.
+        this.disconnect();
+        this.withLogin(() => patch({ ...INITIAL, user, screen }));
+    }
+
+    /** Leaves the screen: to the room list if it led here, else the menu. */
+    back(): void {
+        const { screen } = multiplayerStore.get();
+        const page = screen === "settings" || screen === "leaderboard";
+        if (page && this.cameFromRooms) this.open();
+        else this.exit();
+    }
+
+    setUser(user: PublicUser): void {
+        patch({ user });
+    }
+
+    /** The saved login stopped working: back to this page after a new one. */
+    loginExpired(): void {
+        this.logout();
+        patch({ notice: (m) => m.profile.loginExpired });
+    }
+
+    accountDeleted(): void {
+        this.disconnect();
+        logout();
+        patch({
+            ...INITIAL,
+            screen: "login",
+            notice: (m) => m.profile.deleted,
+        });
     }
 
     /** Runs `action` right away with a saved login, else after logging in. */
@@ -288,8 +340,11 @@ class GameClient {
     }
 
     logout(): void {
+        const { screen } = multiplayerStore.get();
         this.disconnect();
         logout();
+        if (screen === "settings" || screen === "leaderboard")
+            this.afterLogin = () => this.openPage(screen);
         patch({
             ...INITIAL,
             mode: multiplayerStore.get().mode,
@@ -340,6 +395,13 @@ class GameClient {
 
     unlock(): void {
         this.send({ type: "unlockRoom" });
+    }
+
+    sendChat(text: string): void {
+        // Offline: it stays in the field until we're back.
+        if (this.socket?.readyState !== WebSocket.OPEN) return;
+        this.send({ type: "sendChat", text });
+        chatSent(text);
     }
 
     dismissNotice(): void {
@@ -562,6 +624,7 @@ class GameClient {
                 return;
             case "room": {
                 const room = message.room;
+                enterRoomChat(room.id);
                 const countdownEndsAt =
                     room.countdownMs === null
                         ? null
@@ -618,12 +681,25 @@ class GameClient {
                 }
                 this.onMatchEvent(message.event);
                 return;
+            case "chatHistory":
+                showChatHistory(message.messages);
+                return;
+            case "chat": {
+                const mine = message.message.from.uuid === s.user?.uuid;
+                addChatMessage(message.message, mine);
+                if (!mine) sfx.message();
+                return;
+            }
             case "balance":
                 if (s.user)
                     patch({ user: { ...s.user, points: message.points } });
                 return;
             case "error": {
                 const code = message.code;
+                if (code === "chat_too_fast") {
+                    chatRefused();
+                    return;
+                }
                 // The match screen shows its own errors briefly.
                 if (s.screen === "match") {
                     this.onMatchError(code, message.message);

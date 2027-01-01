@@ -104,6 +104,8 @@ export class Connection implements Member {
                 return lobby.lock(this);
             case "unlockRoom":
                 return lobby.unlock(this);
+            case "sendChat":
+                return lobby.chat(this, message.text);
             case "startSolo":
                 await lobby.startSolo(this, message.settings);
                 return;
